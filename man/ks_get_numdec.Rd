@@ -15,7 +15,7 @@ ks_get_numdec(data, var, by)
 }
 \value{
 \code{data} with an additional integer column \code{NUMDEC}
-  giving the group-level maximum decimal count.
+giving the group-level maximum decimal count.
 }
 \description{
 For each group defined by \code{by}, determines the maximum number of

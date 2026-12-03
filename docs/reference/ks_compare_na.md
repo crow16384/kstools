@@ -1,10 +1,10 @@
 # NA-aware element-wise comparison
 
-Element-wise \`==\` returns \`NA\` whenever either side is missing,
-which makes it unusable for comparing vectors that legitimately contain
-\`NA\`. \`ks_compare_na()\` treats \`NA\` as an ordinary value, so two
-missing entries at the same position are considered \*\*equal\*\* — the
-R twin of SAS's \`NULL=\` comparison operators.
+Element-wise `==` returns `NA` whenever either side is missing, which
+makes it unusable for comparing vectors that legitimately contain `NA`.
+`ks_compare_na()` treats `NA` as an ordinary value, so two missing
+entries at the same position are considered **equal** — the R twin of
+SAS's `NULL=` comparison operators.
 
 ## Usage
 
@@ -21,7 +21,7 @@ ks_compare_na(x, y)
 
 ## Value
 
-A logical vector with the common recycled length, never \`NA\`.
+A logical vector with the common recycled length, never `NA`.
 
 ## See also
 

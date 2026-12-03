@@ -13,9 +13,9 @@ ks_xpt_formats(data)
 Named character vector of SAS format strings (one entry per column).
 }
 \description{
-Returns the `"format.sas"` attribute of each column as a named character vector.
-Columns without a `"format.sas"` attribute are reported as the empty string.
+Returns the \code{"format.sas"} attribute of each column as a named character vector.
+Columns without a \code{"format.sas"} attribute are reported as the empty string.
 }
 \seealso{
-[ks_set_formats()], [ks_xpt_labels()], [ks_read_xpt()], [ks_write_xpt()]
+\code{\link[=ks_set_formats]{ks_set_formats()}}, \code{\link[=ks_xpt_labels]{ks_xpt_labels()}}, \code{\link[=ks_read_xpt]{ks_read_xpt()}}, \code{\link[=ks_write_xpt]{ks_write_xpt()}}
 }

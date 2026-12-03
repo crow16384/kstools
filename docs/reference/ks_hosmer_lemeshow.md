@@ -2,7 +2,7 @@
 
 Groups fitted probabilities into quantile-based bins, cross-tabulates
 observed versus expected successes/failures, and returns the chi-squared
-statistic with \`g - 2\` degrees of freedom (Hosmer & Lemeshow, 1980). A
+statistic with `g - 2` degrees of freedom (Hosmer & Lemeshow, 1980). A
 high p-value indicates no evidence of miscalibration.
 
 ## Usage
@@ -15,7 +15,7 @@ ks_hosmer_lemeshow(y, yhat, g = 10)
 
 - y:
 
-  Binary response (0/1), same length as \`yhat\`.
+  Binary response (0/1), same length as `yhat`.
 
 - yhat:
 

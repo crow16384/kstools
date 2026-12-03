@@ -10,21 +10,21 @@ ks_check_duplicates(data, ...)
 \item{data}{A data frame or tibble.}
 
 \item{...}{Unquoted (or quoted) column names forming the check key,
-e.g. `STUDYID, USUBJID, VISIT` or `"STUDYID", "USUBJID"`.}
+e.g. \verb{STUDYID, USUBJID, VISIT} or \verb{"STUDYID", "USUBJID"}.}
 }
 \value{
-`FALSE` (invisibly) when duplicates were found and a warning was
-  issued, `TRUE` (invisibly) otherwise, so the call can be embedded in
-  pipeline sanity gates.
+\code{FALSE} (invisibly) when duplicates were found and a warning was
+issued, \code{TRUE} (invisibly) otherwise, so the call can be embedded in
+pipeline sanity gates.
 }
 \description{
-Aggregates `data` by the supplied key column(s) and emits a `[DUPLICATES]`
+Aggregates \code{data} by the supplied key column(s) and emits a \verb{[DUPLICATES]}
 warning when any key group holds more than one record.
 }
 \details{
 A record is a duplicate only when ALL key columns match (joint key),
-mirroring `dplyr::summarise(.by = c(...))`. The dataset itself is never
-modified and row order is irrelevant. `NA` values group like regular
+mirroring \code{dplyr::summarise(.by = c(...))}. The dataset itself is never
+modified and row order is irrelevant. \code{NA} values group like regular
 values. The reported count is the number of duplicated KEY GROUPS, not
 the number of surplus rows: three identical keys count as one duplicate.
 }

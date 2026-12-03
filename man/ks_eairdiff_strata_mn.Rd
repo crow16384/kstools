@@ -16,8 +16,8 @@ All four vectors must have the same length.}
 }
 \value{
 A named numeric vector of length 3:
-  \code{delta} (point estimate), \code{lcl} (lower bound),
-  \code{ucl} (upper bound).
+\code{delta} (point estimate), \code{lcl} (lower bound),
+\code{ucl} (upper bound).
 }
 \description{
 Stratified version of \code{\link{ks_eairdiff_mn}}: pools evidence
@@ -57,7 +57,7 @@ ks_eairdiff_strata_mn(
 }
 \references{
 Miettinen O, Nurminen M (1985). Comparative analysis of two rates.
-  \emph{Statistics in Medicine}, 4(2), 213–226.
+\emph{Statistics in Medicine}, 4(2), 213–226.
 }
 \seealso{
 \code{\link{ks_eairdiff_mn}}

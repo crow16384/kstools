@@ -13,9 +13,9 @@ ks_xpt_labels(data)
 Named character vector of variable labels (one entry per column).
 }
 \description{
-Returns the `"label"` attribute of each column as a named character vector.
-Columns without a `"label"` attribute are reported as the empty string.
+Returns the \code{"label"} attribute of each column as a named character vector.
+Columns without a \code{"label"} attribute are reported as the empty string.
 }
 \seealso{
-[ks_set_labels()], [ks_xpt_formats()], [ks_read_xpt()], [ks_write_xpt()]
+\code{\link[=ks_set_labels]{ks_set_labels()}}, \code{\link[=ks_xpt_formats]{ks_xpt_formats()}}, \code{\link[=ks_read_xpt]{ks_read_xpt()}}, \code{\link[=ks_write_xpt]{ks_write_xpt()}}
 }

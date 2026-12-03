@@ -34,7 +34,7 @@
 #' @param x2 Integer vector of event counts for group 2 (\eqn{\ge 0}).
 #' @param n2 Integer vector of sample sizes for group 2 (\eqn{> 0}).
 #' @param alpha Significance level; scalar in \eqn{(0,1)}.  Defaults to
-#'   \code{0.05} (95\% CI).
+#'   \code{0.05} (95% CI).
 #' @return A numeric matrix with one row per input pair and three columns:
 #'   \describe{
 #'     \item{\code{delta}}{Observed difference \eqn{\hat p_1 - \hat p_2}.}
@@ -126,7 +126,7 @@ ks_newcombe_hs <- function(x1, n1, x2, n2, alpha = 0.05) {
 #' @param n2 Integer vector of sample sizes for group 2, one element per
 #'   stratum (\eqn{> 0}).
 #' @param alpha Significance level; scalar in \eqn{(0,1)}.  Defaults to
-#'   \code{0.05} (95\% CI).
+#'   \code{0.05} (95% CI).
 #' @return A named numeric vector of length 3:
 #'   \describe{
 #'     \item{\code{delta}}{Weighted pooled point estimate.}

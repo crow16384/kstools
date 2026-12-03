@@ -29,17 +29,17 @@ are keyword-only arguments (they must always be named).}
 (p-value for paired change, chosen by normality). Default \code{FALSE}.}
 
 \item{extras}{An optional \strong{named list} of functions for additional
-  per-group statistics.  Each function is called as
-  \code{f(x, na.rm = na.rm)} where \code{x} is the numeric vector of
-  \code{var} for that group.  Each function must return a single scalar
-  value.  The list names become column names in the result.
+per-group statistics.  Each function is called as
+\code{f(x, na.rm = na.rm)} where \code{x} is the numeric vector of
+\code{var} for that group.  Each function must return a single scalar
+value.  The list names become column names in the result.
 
-  Example: \code{extras = list(mad = stats::mad, sem = function(x, na.rm)
+Example: \code{extras = list(mad = stats::mad, sem = function(x, na.rm)
   sd(x, na.rm = na.rm) / sqrt(sum(!is.na(x))))}
 
-  Names that clash with built-in columns (\code{n}, \code{mean},
-  \code{sd}, \code{cv}, \code{median}, \code{q1}, \code{q3}, \code{min},
-  \code{max}, \code{p.chg}, \code{NUMDEC}) will raise an error.}
+Names that clash with built-in columns (\code{n}, \code{mean},
+\code{sd}, \code{cv}, \code{median}, \code{q1}, \code{q3}, \code{min},
+\code{max}, \code{p.chg}, \code{NUMDEC}) will raise an error.}
 
 \item{numdec}{Logical; if \code{TRUE} (the default), append a
 \code{NUMDEC} column giving the maximum number of decimal places
@@ -49,10 +49,10 @@ to suppress.}
 }
 \value{
 A tibble with one row per group and columns \code{n},
-  \code{mean}, \code{sd}, \code{median}, \code{q1},
-  \code{q3}, \code{min}, \code{max}, any \code{extras} columns,
-  \code{cv}, (if \code{numdec = TRUE}) \code{NUMDEC}, and
-  (if \code{p.change = TRUE}) \code{p.chg}.
+\code{mean}, \code{sd}, \code{median}, \code{q1},
+\code{q3}, \code{min}, \code{max}, any \code{extras} columns,
+\code{cv}, (if \code{numdec = TRUE}) \code{NUMDEC}, and
+(if \code{p.change = TRUE}) \code{p.chg}.
 }
 \description{
 Computes n, mean, SD, CV, median, Q1, Q3, min, max by group.
@@ -85,5 +85,5 @@ ks_summary(d, val, grp,
 }
 \seealso{
 \code{\link{ks_q1}}, \code{\link{ks_q3}},
-  \code{\link{ks_get_numdec}}
+\code{\link{ks_get_numdec}}
 }

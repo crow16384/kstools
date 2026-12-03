@@ -16,7 +16,7 @@ smoothing in the logit; the original implementation used \code{24}.}
 }
 \value{
 A numeric vector of length \code{length(x)} (unnamed), giving the
-  SWOE score for each row's level of \code{x}.
+SWOE score for each row's level of \code{x}.
 }
 \description{
 Encodes each level of a categorical variable with a smoothed log-odds of the

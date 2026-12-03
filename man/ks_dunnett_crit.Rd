@@ -7,27 +7,27 @@
 ks_dunnett_crit(p, df, k, rho = 0.5, type = c("two-sided", "one-sided"))
 }
 \arguments{
-\item{p}{Coverage probability (e.g. `0.95`).}
+\item{p}{Coverage probability (e.g. \code{0.95}).}
 
 \item{df}{Error degrees of freedom.}
 
-\item{k}{Number of treatments compared to the control (`k >= 2`).}
+\item{k}{Number of treatments compared to the control (\code{k >= 2}).}
 
-\item{rho}{Correlation between pairs of contrasts; `1/2` for balanced
+\item{rho}{Correlation between pairs of contrasts; \code{1/2} for balanced
 Dunnett designs.}
 
-\item{type}{`"two-sided"` (default) or `"one-sided"`.}
+\item{type}{\code{"two-sided"} (default) or \code{"one-sided"}.}
 }
 \value{
 A single numeric critical value.
 }
 \description{
-Computes the two- or one-sided Dunnett critical value for `k`
+Computes the two- or one-sided Dunnett critical value for \code{k}
 comparisons against a common control by inverting the equicorrelated
-multivariate Student-t CDF (`mnormt::sadmvt` / `mnormt::pmt` via
+multivariate Student-t CDF (\code{mnormt::sadmvt} / \code{mnormt::pmt} via
 \code{uniroot}). For balanced designs the control-correlation is
-`rho = 1/2`. Numerically equivalent to `nCDunnett::qNCDun` (2.5067 vs
-2.506845 at `p = 0.95, df = 24, k = 3`).
+\code{rho = 1/2}. Numerically equivalent to \code{nCDunnett::qNCDun} (2.5067 vs
+2.506845 at \verb{p = 0.95, df = 24, k = 3}).
 }
 \examples{
 \dontshow{if (requireNamespace("mnormt", quietly = TRUE)) withAutoprint(\{ # examplesIf}

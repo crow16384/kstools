@@ -7,7 +7,7 @@
 ks_hosmer_lemeshow(y, yhat, g = 10)
 }
 \arguments{
-\item{y}{Binary response (0/1), same length as `yhat`.}
+\item{y}{Binary response (0/1), same length as \code{yhat}.}
 
 \item{yhat}{Fitted probabilities from a logistic model.}
 
@@ -19,7 +19,7 @@ A list with components \code{chisq} and \code{p.value}.
 \description{
 Groups fitted probabilities into quantile-based bins, cross-tabulates
 observed versus expected successes/failures, and returns the chi-squared
-statistic with `g - 2` degrees of freedom (Hosmer & Lemeshow, 1980).
+statistic with \code{g - 2} degrees of freedom (Hosmer & Lemeshow, 1980).
 A high p-value indicates no evidence of miscalibration.
 }
 \examples{

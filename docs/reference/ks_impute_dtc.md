@@ -58,7 +58,7 @@ one row per element of `x` and two columns:
 
 ## Details
 
-\## Parsing
+### Parsing
 
 Each element of `x` is matched against a regular expression that
 captures year, month, day, hour, minute, and second independently. The
@@ -67,7 +67,7 @@ designators (`Z`, `+HH:MM`, `-HHMM`) are silently stripped; all output
 is placed in the timezone given by `tz`. Elements that do not match the
 pattern produce `dt = NA` and `imputation_flag = NA`.
 
-\## Completeness and imputation flags
+### Completeness and imputation flags
 
 A string is considered *complete* when year, month, and day are all
 present, and — if a time separator (`T` or space) is present — hour and
@@ -87,7 +87,7 @@ imputed:
 | `"S"`    | Minute was imputed (hour was already present).           |
 | `NA`     | No imputation was performed.                             |
 
-\## Direction
+### Direction
 
 - `"start"`:
 
@@ -106,7 +106,7 @@ imputed:
   No imputation is performed. Incomplete strings return `dt = NA` and
   `imputation_flag = NA`.
 
-\## Date-only strings with a directional imputation (Cases D and E)
+### Date-only strings with a directional imputation (Cases D and E)
 
 A date-only string such as `"2020-04-06"` contains no time separator and
 is otherwise complete. Because the time was not recorded, it is always
@@ -122,7 +122,7 @@ considered imputed when `direction != "no"`:
 
 A reference-date match (Case C) overrides both Case D and Case E.
 
-\## Reference-guided imputation
+### Reference-guided imputation
 
 When `ref` is provided and `direction != "no"`, the function first
 checks whether the parsed year (and optionally month and day) match the

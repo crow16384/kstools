@@ -22,8 +22,8 @@ ks_batch_load_from_single_xpt(
 
 \item{save_path}{For \code{action = "save"}:
 \itemize{
-  \item \code{"rdata"}: path \emph{without} extension (appended automatically).
-  \item \code{"rds"} / \code{"parquet"}: path to an existing \emph{directory}.
+\item \code{"rdata"}: path \emph{without} extension (appended automatically).
+\item \code{"rds"} / \code{"parquet"}: path to an existing \emph{directory}.
 }}
 }
 \value{
@@ -35,16 +35,16 @@ assigns them into \code{.GlobalEnv} or writes them to disk.
 }
 \details{
 \describe{
-  \item{\code{action = "load"}}{Each dataset is assigned into
-    \code{.GlobalEnv} using its lower-case member name.}
-  \item{\code{action = "save", save_type = "rdata"}}{All datasets are
-    saved together into a single \code{.RData} file at \code{save_path}
-    (the \code{.RData} extension is appended automatically).  The global
-    environment is \emph{not} modified.}
-  \item{\code{action = "save", save_type = "rds"}}{Each dataset is saved
-    as a separate \code{.rds} file inside the \code{save_path} directory.}
-  \item{\code{action = "save", save_type = "parquet"}}{Each dataset is
-    saved as a separate Parquet file (requires the \pkg{arrow} package).}
+\item{\code{action = "load"}}{Each dataset is assigned into
+\code{.GlobalEnv} using its lower-case member name.}
+\item{\code{action = "save", save_type = "rdata"}}{All datasets are
+saved together into a single \code{.RData} file at \code{save_path}
+(the \code{.RData} extension is appended automatically).  The global
+environment is \emph{not} modified.}
+\item{\code{action = "save", save_type = "rds"}}{Each dataset is saved
+as a separate \code{.rds} file inside the \code{save_path} directory.}
+\item{\code{action = "save", save_type = "parquet"}}{Each dataset is
+saved as a separate Parquet file (requires the \pkg{arrow} package).}
 }
 
 Members are extracted in parallel on non-Windows platforms

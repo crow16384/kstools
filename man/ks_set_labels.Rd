@@ -10,16 +10,16 @@ ks_set_labels(data, labels)
 \item{data}{A data frame or tibble.}
 
 \item{labels}{Named character vector. Names are column names; values are labels.
-Use `NA` or empty string to keep an existing label.}
+Use \code{NA} or empty string to keep an existing label.}
 }
 \value{
-The input `data` with `"label"` attributes updated.
+The input \code{data} with \code{"label"} attributes updated.
 }
 \description{
-Sets the `"label"` attribute of selected columns from a named character vector.
-Names of `labels` must match column names in `data`. Unknown names are warned
+Sets the \code{"label"} attribute of selected columns from a named character vector.
+Names of \code{labels} must match column names in \code{data}. Unknown names are warned
 about and skipped.
 }
 \seealso{
-[ks_xpt_labels()], [ks_set_formats()]
+\code{\link[=ks_xpt_labels]{ks_xpt_labels()}}, \code{\link[=ks_set_formats]{ks_set_formats()}}
 }

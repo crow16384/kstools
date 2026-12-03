@@ -63,29 +63,29 @@ and internally consistent <code>IDVAR</code>/<code>IDVARVAL</code> columns.</p>
     <p>A named logical vector of length 3:</p><dl><dt><code>isvalid</code></dt>
 <dd><p>Dataset passes structural checks.</p></dd>
 
-  <dt><code>noid</code></dt>
+<dt><code>noid</code></dt>
 <dd><p><code>TRUE</code> when all <code>IDVAR</code>/<code>IDVARVAL</code>
-    are blank — merge key is <code>USUBJID</code> only.</p></dd>
+are blank — merge key is <code>USUBJID</code> only.</p></dd>
 
-  <dt><code>multid</code></dt>
+<dt><code>multid</code></dt>
 <dd><p><code>TRUE</code> when more than one distinct non-blank
-    <code>IDVAR</code> value is present.</p></dd>
+<code>IDVAR</code> value is present.</p></dd>
 
 
 </dl></div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>Two structural rules are enforced:</p><ol><li><p>All seven standard SUPP columns must be present:
-    <code>STUDYID</code>, <code>USUBJID</code>, <code>IDVAR</code>, <code>IDVARVAL</code>,
-    <code>QNAM</code>, <code>QLABEL</code>, <code>QVAL</code>.</p></li>
+<code>STUDYID</code>, <code>USUBJID</code>, <code>IDVAR</code>, <code>IDVARVAL</code>,
+<code>QNAM</code>, <code>QLABEL</code>, <code>QVAL</code>.</p></li>
 <li><p>Every one of those seven columns must be of type <code>character</code>.</p></li>
 </ol><p>If both rules pass, the function further inspects
 <code>IDVAR</code>/<code>IDVARVAL</code>:</p><ul><li><p><strong>All blank</strong> (empty string or <code>NA</code>): the merge key is
-    <code>USUBJID</code> alone (<code>noid = TRUE</code>).</p></li>
+<code>USUBJID</code> alone (<code>noid = TRUE</code>).</p></li>
 <li><p><strong>All non-blank</strong>: a record-level key is available
-    (<code>noid = FALSE</code>).</p></li>
+(<code>noid = FALSE</code>).</p></li>
 <li><p><strong>Mixed</strong>: considered invalid — <code>isvalid</code> is set to
-    <code>FALSE</code>.</p></li>
+<code>FALSE</code>.</p></li>
 </ul></div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

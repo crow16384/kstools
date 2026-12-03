@@ -101,7 +101,7 @@ dt <- ks_simulate_ar1(
 )
 head(dt)
 #> Grouped Data: y ~ obs | id
-#> <environment: 0x7b6904a580>
+#> <environment: 0x7b124e8938>
 #>   id obs        y
 #> 1  1   1 5.193845
 #> 2  1   2 3.111578

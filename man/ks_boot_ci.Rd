@@ -16,32 +16,32 @@ ks_boot_ci(
 \arguments{
 \item{x}{Data resampled by row: a vector, matrix, or data frame.}
 
-\item{statistic}{Function with signature `function(data, indices)`
-returning a **single numeric value** (scalar). `indices` select rows
-of `x`.}
+\item{statistic}{Function with signature \verb{function(data, indices)}
+returning a \strong{single numeric value} (scalar). \code{indices} select rows
+of \code{x}.}
 
-\item{R}{Number of bootstrap replicates (default `2000`).}
+\item{R}{Number of bootstrap replicates (default \code{2000}).}
 
-\item{conf}{Confidence level (default `0.95`).}
+\item{conf}{Confidence level (default \code{0.95}).}
 
-\item{seed}{Integer seed for reproducibility (default `NULL`).}
+\item{seed}{Integer seed for reproducibility (default \code{NULL}).}
 
-\item{type}{Interval type: `"perc"` (percentile, default), `"basic"`,
-`"norm"`, or `"bca"`.}
+\item{type}{Interval type: \code{"perc"} (percentile, default), \code{"basic"},
+\code{"norm"}, or \code{"bca"}.}
 }
 \value{
-A list with `estimate`, `std.error`, `lcl`, `ucl`, `type`,
-  `conf.level`, the full `boot.ci` list in `$ci`, and the raw `boot`
-  object in `$replicates`.
+A list with \code{estimate}, \code{std.error}, \code{lcl}, \code{ucl}, \code{type},
+\code{conf.level}, the full \code{boot.ci} list in \verb{$ci}, and the raw \code{boot}
+object in \verb{$replicates}.
 }
 \description{
 Convenience wrapper around \pkg{boot}: resamples, computes a user
 statistic, and returns a percentile (BCa when defined) confidence
 interval plus the point estimate — one line instead of the usual
-`boot()` / `boot.ci()` plumbing in report code.
+\code{boot()} / \code{boot.ci()} plumbing in report code.
 }
 \details{
-The statistic must be scalar-valued; `ks_boot_ci()` checks the shape of
+The statistic must be scalar-valued; \code{ks_boot_ci()} checks the shape of
 the replicate matrix and aborts otherwise. BCa can be undefined (e.g.
 degenerate statistics on small samples) — the function then falls back
 to the percentile interval with a warning.

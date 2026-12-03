@@ -3,15 +3,15 @@
 denominators.  An S3 generic dispatching on the class of n:
 numeric method — formats a single vector of counts.
 data.frame method — formats one or more named count
-    columns inside a data.frame or tibble simultaneously,
-    leaving all other columns unchanged.
+columns inside a data.frame or tibble simultaneously,
+leaving all other columns unchanged.
 
 '><meta property="og:description" content='Produces formatted "n (xx.x%)" strings from absolute counts and
 denominators.  An S3 generic dispatching on the class of n:
 numeric method — formats a single vector of counts.
 data.frame method — formats one or more named count
-    columns inside a data.frame or tibble simultaneously,
-    leaving all other columns unchanged.
+columns inside a data.frame or tibble simultaneously,
+leaving all other columns unchanged.
 
 '><meta property="og:image" content="https://crow16384.github.io/kstools/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -56,8 +56,8 @@ data.frame method — formats one or more named count
     <p>Produces formatted <code>"n (xx.x%)"</code> strings from absolute counts and
 denominators.  An S3 generic dispatching on the class of <code>n</code>:</p><ul><li><p><strong>numeric method</strong> — formats a single vector of counts.</p></li>
 <li><p><strong>data.frame method</strong> — formats one or more named count
-    columns inside a <code>data.frame</code> or <code>tibble</code> simultaneously,
-    leaving all other columns unchanged.</p></li>
+columns inside a <code>data.frame</code> or <code>tibble</code> simultaneously,
+leaving all other columns unchanged.</p></li>
 </ul></div>
 
     <div class="section level2">
@@ -76,17 +76,17 @@ denominators.  An S3 generic dispatching on the class of <code>n</code>:</p><ul>
 
 <dt id="arg-totals">totals<a class="anchor" aria-label="anchor" href="#arg-totals"></a></dt>
 <dd><p>Numeric denominator(s).</p><ul><li><p><em>numeric method</em>: a scalar or a numeric vector recycled
-    against <code>n</code>.</p></li>
+against <code>n</code>.</p></li>
 <li><p><em>data.frame method</em>: a <strong>named</strong> numeric vector whose
-    names must match column names present in <code>n</code>.</p></li>
+names must match column names present in <code>n</code>.</p></li>
 </ul></dd>
 
 
 <dt id="arg-na-rep">na.rep<a class="anchor" aria-label="anchor" href="#arg-na-rep"></a></dt>
 <dd><p>Replacement string for <code>NA</code> counts.</p><ul><li><p><code>NA_character_</code> (default): propagate <code>NA</code> in the
-    output.</p></li>
+output.</p></li>
 <li><p>Any character string, e.g. <code>""</code> or
-    <code>"0 (\  0.0%)"</code>: substitute missing counts with that string.</p></li>
+<code>"0 (\  0.0%)"</code>: substitute missing counts with that string.</p></li>
 </ul></dd>
 
 </dl></div>
@@ -94,10 +94,10 @@ denominators.  An S3 generic dispatching on the class of <code>n</code>:</p><ul>
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
 
 <ul><li><p><em>numeric method</em>: a character vector of the same length as
-      <code>n</code>.</p></li>
+<code>n</code>.</p></li>
 <li><p><em>data.frame method</em>: the input <code>data.frame</code> with the
-      named count columns replaced by formatted character strings; all
-      other columns are unchanged.</p></li>
+named count columns replaced by formatted character strings; all
+other columns are unchanged.</p></li>
 </ul></div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>

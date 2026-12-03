@@ -36,8 +36,8 @@
 #'     \item{\code{geom.sd}}{Geometric standard deviation,
 #'       \eqn{\exp(\mathrm{sd}(\log x))} on the positive data used (same as
 #'       common PK notation; \code{NA} if not defined).}
-#'     \item{\code{geom.mean.lcl}}{Lower limit of the \eqn{100(1-\alpha)}\% CI.}
-#'     \item{\code{geom.mean.ucl}}{Upper limit of the \eqn{100(1-\alpha)}\% CI.}
+#'     \item{\code{geom.mean.lcl}}{Lower limit of the \eqn{100(1-\alpha)}% CI.}
+#'     \item{\code{geom.mean.ucl}}{Upper limit of the \eqn{100(1-\alpha)}% CI.}
 #'   }
 #'
 #' @references

@@ -16,7 +16,7 @@ column may appear at most once across all pairs (no overlapping swaps).}
 }
 \value{
 \code{df} with the specified column pairs exchanged (same class as
-  the input where possible).
+the input where possible).
 }
 \description{
 Exchanges column contents by name: for each named argument \code{lhs = rhs},

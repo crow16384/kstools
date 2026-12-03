@@ -1,9 +1,12 @@
 # Multivariate normality tests (Mardia, energy)
 
 Mardia's skewness and kurtosis tests are implemented in base R (verified
-against \`QuantPsyc::mult.norm\`); the energy test
-(\`energy::mvnorm.etest\`) is attached automatically when the suggested
-energy package is installed, and silently skipped otherwise.
+against
+[`QuantPsyc::mult.norm`](https://rdrr.io/pkg/QuantPsyc/man/mult.norm.html));
+the energy test
+([`energy::mvnorm.etest`](https://rdrr.io/pkg/energy/man/mvnorm-test.html))
+is attached automatically when the suggested energy package is
+installed, and silently skipped otherwise.
 
 ## Usage
 
@@ -15,7 +18,7 @@ ks_mv_normality(x, R = 999, seed = NULL)
 
 - x:
 
-  A numeric matrix or data frame (rows = observations). \`NA\` rows are
+  A numeric matrix or data frame (rows = observations). `NA` rows are
   dropped.
 
 - R:
@@ -28,16 +31,16 @@ ks_mv_normality(x, R = 999, seed = NULL)
 
 ## Value
 
-A list with \`mardia\` (a \`2 x 3\` matrix: Beta-hat, kappa, p-val;
-\`NULL\` if the sample is too small), \`energy\` (or \`NULL\` when the
-energy package is missing), and \`n\`, \`p\`.
+A list with `mardia` (a `2 x 3` matrix: Beta-hat, kappa, p-val; `NULL`
+if the sample is too small), `energy` (or `NULL` when the energy package
+is missing), and `n`, `p`.
 
 ## Details
 
-Mardia: under multivariate normality, \`A = n b1_p / 6\` is chi-squared
-with \`p(p+1)(p+2)/6\` df, and the standardized \`b2_p\` is standard
-normal. The energy test is a consistent omnibus alternative; with \`n \<
-p + 2\` Mardia's test is not defined and \`NULL\` is returned.
+Mardia: under multivariate normality, `A = n b1_p / 6` is chi-squared
+with `p(p+1)(p+2)/6` df, and the standardized `b2_p` is standard normal.
+The energy test is a consistent omnibus alternative; with `n < p + 2`
+Mardia's test is not defined and `NULL` is returned.
 
 ## Examples
 

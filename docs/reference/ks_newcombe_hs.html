@@ -86,10 +86,10 @@ then combined to yield the CI for the difference.</p>
     <p>A numeric matrix with one row per input pair and three columns:</p><dl><dt><code>delta</code></dt>
 <dd><p>Observed difference \(\hat p_1 - \hat p_2\).</p></dd>
 
-    <dt><code>lcl</code></dt>
+<dt><code>lcl</code></dt>
 <dd><p>Lower confidence limit.</p></dd>
 
-    <dt><code>ucl</code></dt>
+<dt><code>ucl</code></dt>
 <dd><p>Upper confidence limit.</p></dd>
 
 
@@ -97,11 +97,11 @@ then combined to yield the CI for the difference.</p>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p><strong>Algorithm</strong> (Newcombe, 1998):</p><ol><li><p>Compute the Wilson score CI \([l_i,\, u_i]\) for each group at
-    level \(1-\alpha\):
-    $$l_i,\, u_i = \frac{2x_i + z^2 \mp z\sqrt{z^2 + 4x_i(n_i-x_i)/n_i}}{2(n_i + z^2)}$$</p></li>
+level \(1-\alpha\):
+$$l_i,\, u_i = \frac{2x_i + z^2 \mp z\sqrt{z^2 + 4x_i(n_i-x_i)/n_i}}{2(n_i + z^2)}$$</p></li>
 <li><p>Form the CI for \(\delta = p_1 - p_2\):
-    $$\mathrm{LCL} = \hat\delta - \sqrt{(p_1-l_1)^2 + (u_2-p_2)^2}$$
-    $$\mathrm{UCL} = \hat\delta + \sqrt{(u_1-p_1)^2 + (p_2-l_2)^2}$$</p></li>
+$$\mathrm{LCL} = \hat\delta - \sqrt{(p_1-l_1)^2 + (u_2-p_2)^2}$$
+$$\mathrm{UCL} = \hat\delta + \sqrt{(u_1-p_1)^2 + (p_2-l_2)^2}$$</p></li>
 </ol><p>The function is vectorised: if vectors of length \(k\) are supplied,
 each corresponding tuple \((x_{1i}, n_{1i}, x_{2i}, n_{2i})\) is
 processed independently and the result is a \(k \times 3\) matrix.</p>
@@ -109,14 +109,14 @@ processed independently and the result is a \(k \times 3\) matrix.</p>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
     <p>Newcombe, R. G. (1998). Interval estimation for the difference between
-  independent proportions: comparison of eleven methods.
-  <em>Statistics in Medicine</em>, <strong>17</strong>(8), 873–890.
-  <a href="https://doi.org/10.1002/%28SICI%291097-0258%2819980430%2917%3A8%3C873%3A%3AAID-SIM779%3E3.0.CO%3B2-I" class="external-link">doi:10.1002/(SICI)1097-0258(19980430)17:8&lt;873::AID-SIM779&gt;3.0.CO;2-I</a></p>
+independent proportions: comparison of eleven methods.
+<em>Statistics in Medicine</em>, <strong>17</strong>(8), 873–890.
+<a href="https://doi.org/10.1002/%28SICI%291097-0258%2819980430%2917%3A8%3C873%3A%3AAID-SIM779%3E3.0.CO%3B2-I" class="external-link">doi:10.1002/(SICI)1097-0258(19980430)17:8&lt;873::AID-SIM779&gt;3.0.CO;2-I</a></p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p><code><a href="ks_newcombe_hs_strata.html">ks_newcombe_hs_strata</a></code>,
-  <code><a href="ks_eairdiff_mn.html">ks_eairdiff_mn</a></code></p></div>
+<code><a href="ks_eairdiff_mn.html">ks_eairdiff_mn</a></code></p></div>
     </div>
 
     <div class="section level2">

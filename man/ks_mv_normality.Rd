@@ -7,7 +7,7 @@
 ks_mv_normality(x, R = 999, seed = NULL)
 }
 \arguments{
-\item{x}{A numeric matrix or data frame (rows = observations). `NA` rows
+\item{x}{A numeric matrix or data frame (rows = observations). \code{NA} rows
 are dropped.}
 
 \item{R}{Number of energy-test replicates.}
@@ -15,21 +15,21 @@ are dropped.}
 \item{seed}{Integer seed for the energy permutation (reproducibility).}
 }
 \value{
-A list with `mardia` (a `2 x 3` matrix: Beta-hat, kappa, p-val;
-  `NULL` if the sample is too small), `energy` (or `NULL` when the
-  \pkg{energy} package is missing), and `n`, `p`.
+A list with \code{mardia} (a \verb{2 x 3} matrix: Beta-hat, kappa, p-val;
+\code{NULL} if the sample is too small), \code{energy} (or \code{NULL} when the
+\pkg{energy} package is missing), and \code{n}, \code{p}.
 }
 \description{
 Mardia's skewness and kurtosis tests are implemented in base R (verified
-against `QuantPsyc::mult.norm`); the energy test (`energy::mvnorm.etest`)
+against \code{QuantPsyc::mult.norm}); the energy test (\code{energy::mvnorm.etest})
 is attached automatically when the suggested \pkg{energy} package is
 installed, and silently skipped otherwise.
 }
 \details{
-Mardia: under multivariate normality, `A = n b1_p / 6` is
-chi-squared with `p(p+1)(p+2)/6` df, and the standardized `b2_p` is
+Mardia: under multivariate normality, \verb{A = n b1_p / 6} is
+chi-squared with \code{p(p+1)(p+2)/6} df, and the standardized \code{b2_p} is
 standard normal. The energy test is a consistent omnibus alternative;
-with `n < p + 2` Mardia's test is not defined and `NULL` is returned.
+with \code{n < p + 2} Mardia's test is not defined and \code{NULL} is returned.
 }
 \examples{
 \dontshow{if (requireNamespace("energy", quietly = TRUE)) withAutoprint(\{ # examplesIf}

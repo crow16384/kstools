@@ -43,7 +43,7 @@ time \code{obs = 1}.}
 }
 \value{
 An \code{\link[nlme]{groupedData}} object (also inherits from
-  \code{data.frame}) with columns \code{id}, \code{obs}, and \code{y}.
+\code{data.frame}) with columns \code{id}, \code{obs}, and \code{y}.
 }
 \description{
 Generates a random sample of subjects with random intercepts and slopes,
@@ -73,5 +73,5 @@ head(dt)
 }
 \seealso{
 \code{\link[stats]{arima.sim}}, \code{\link[MASS]{mvrnorm}},
-  \code{\link[nlme]{groupedData}}
+\code{\link[nlme]{groupedData}}
 }

@@ -20,11 +20,11 @@ ks_newcombe_hs(x1, n1, x2, n2, alpha = 0.05)
 }
 \value{
 A numeric matrix with one row per input pair and three columns:
-  \describe{
-    \item{\code{delta}}{Observed difference \eqn{\hat p_1 - \hat p_2}.}
-    \item{\code{lcl}}{Lower confidence limit.}
-    \item{\code{ucl}}{Upper confidence limit.}
-  }
+\describe{
+\item{\code{delta}}{Observed difference \eqn{\hat p_1 - \hat p_2}.}
+\item{\code{lcl}}{Lower confidence limit.}
+\item{\code{ucl}}{Upper confidence limit.}
+}
 }
 \description{
 Computes a confidence interval for \eqn{p_1 - p_2} using Newcombe's
@@ -35,12 +35,12 @@ then combined to yield the CI for the difference.
 \details{
 \strong{Algorithm} (Newcombe, 1998):
 \enumerate{
-  \item Compute the Wilson score CI \eqn{[l_i,\, u_i]} for each group at
-    level \eqn{1-\alpha}:
-    \deqn{l_i,\, u_i = \frac{2x_i + z^2 \mp z\sqrt{z^2 + 4x_i(n_i-x_i)/n_i}}{2(n_i + z^2)}}
-  \item Form the CI for \eqn{\delta = p_1 - p_2}:
-    \deqn{\mathrm{LCL} = \hat\delta - \sqrt{(p_1-l_1)^2 + (u_2-p_2)^2}}
-    \deqn{\mathrm{UCL} = \hat\delta + \sqrt{(u_1-p_1)^2 + (p_2-l_2)^2}}
+\item Compute the Wilson score CI \eqn{[l_i,\, u_i]} for each group at
+level \eqn{1-\alpha}:
+\deqn{l_i,\, u_i = \frac{2x_i + z^2 \mp z\sqrt{z^2 + 4x_i(n_i-x_i)/n_i}}{2(n_i + z^2)}}
+\item Form the CI for \eqn{\delta = p_1 - p_2}:
+\deqn{\mathrm{LCL} = \hat\delta - \sqrt{(p_1-l_1)^2 + (u_2-p_2)^2}}
+\deqn{\mathrm{UCL} = \hat\delta + \sqrt{(u_1-p_1)^2 + (p_2-l_2)^2}}
 }
 The function is vectorised: if vectors of length \eqn{k} are supplied,
 each corresponding tuple \eqn{(x_{1i}, n_{1i}, x_{2i}, n_{2i})} is
@@ -64,11 +64,11 @@ ks_newcombe_hs(
 }
 \references{
 Newcombe, R. G. (1998). Interval estimation for the difference between
-  independent proportions: comparison of eleven methods.
-  \emph{Statistics in Medicine}, \strong{17}(8), 873--890.
-  \doi{10.1002/(SICI)1097-0258(19980430)17:8<873::AID-SIM779>3.0.CO;2-I}
+independent proportions: comparison of eleven methods.
+\emph{Statistics in Medicine}, \strong{17}(8), 873--890.
+\doi{10.1002/(SICI)1097-0258(19980430)17:8<873::AID-SIM779>3.0.CO;2-I}
 }
 \seealso{
 \code{\link{ks_newcombe_hs_strata}},
-  \code{\link{ks_eairdiff_mn}}
+\code{\link{ks_eairdiff_mn}}
 }

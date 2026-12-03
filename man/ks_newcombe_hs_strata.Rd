@@ -24,11 +24,11 @@ stratum (\eqn{> 0}).}
 }
 \value{
 A named numeric vector of length 3:
-  \describe{
-    \item{\code{delta}}{Weighted pooled point estimate.}
-    \item{\code{lcl}}{Lower confidence limit.}
-    \item{\code{ucl}}{Upper confidence limit.}
-  }
+\describe{
+\item{\code{delta}}{Weighted pooled point estimate.}
+\item{\code{lcl}}{Lower confidence limit.}
+\item{\code{ucl}}{Upper confidence limit.}
+}
 }
 \description{
 Extends Newcombe's Hybrid Score method to stratified data using
@@ -40,18 +40,18 @@ single CI for the overall difference.
 \details{
 \strong{Algorithm}:
 \enumerate{
-  \item Compute Wilson CIs \eqn{[l_{1i},\,u_{1i}]} and
-    \eqn{[l_{2i},\,u_{2i}]} for each stratum \eqn{i}.
-  \item Assign stratum weights
-    \eqn{W_i = n_{1i}\,n_{2i} / (n_{1i} + n_{2i})}
-    (harmonic-mean / Mantel-Haenszel weights).
-  \item Pooled point estimate:
-    \eqn{\hat\delta = \sum W_i (p_{1i}-p_{2i}) / \sum W_i}.
-  \item Pooled lower limit:
-    \deqn{\mathrm{LCL} = \hat\delta -
+\item Compute Wilson CIs \eqn{[l_{1i},\,u_{1i}]} and
+\eqn{[l_{2i},\,u_{2i}]} for each stratum \eqn{i}.
+\item Assign stratum weights
+\eqn{W_i = n_{1i}\,n_{2i} / (n_{1i} + n_{2i})}
+(harmonic-mean / Mantel-Haenszel weights).
+\item Pooled point estimate:
+\eqn{\hat\delta = \sum W_i (p_{1i}-p_{2i}) / \sum W_i}.
+\item Pooled lower limit:
+\deqn{\mathrm{LCL} = \hat\delta -
       \sqrt{\frac{\sum W_i^2(p_{1i}-l_{1i})^2}{(\sum W_i)^2} +
             \frac{\sum W_i^2(u_{2i}-p_{2i})^2}{(\sum W_i)^2}}}
-  \item Pooled upper limit: analogously.
+\item Pooled upper limit: analogously.
 }
 A single stratum reduces to the un-stratified formula.
 }
@@ -68,9 +68,9 @@ ks_newcombe_hs(36L, 54L, 41L, 56L)  # same result
 }
 \references{
 Newcombe, R. G. (1998). Interval estimation for the difference between
-  independent proportions: comparison of eleven methods.
-  \emph{Statistics in Medicine}, \strong{17}(8), 873--890.
-  \doi{10.1002/(SICI)1097-0258(19980430)17:8<873::AID-SIM779>3.0.CO;2-I}
+independent proportions: comparison of eleven methods.
+\emph{Statistics in Medicine}, \strong{17}(8), 873--890.
+\doi{10.1002/(SICI)1097-0258(19980430)17:8<873::AID-SIM779>3.0.CO;2-I}
 }
 \seealso{
 \code{\link{ks_newcombe_hs}}

@@ -15,7 +15,7 @@ Default is \code{FALSE}.}
 }
 \value{
 A data frame with column labels set from the comment metadata
-  (when available).
+(when available).
 }
 \description{
 Read a single CSV file into R. Optionally parses KeyStat-style comment

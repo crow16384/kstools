@@ -43,23 +43,23 @@ compatibility; ignored when \code{edf} is also supplied.}
 \value{
 An object of class \code{ks_mianalyze} with components:
 \describe{
-  \item{Estimate}{Pooled estimate.}
-  \item{StdErr}{Pooled standard error.}
-  \item{m}{Number of imputations.}
-  \item{Vb}{Between-imputation variance.}
-  \item{Vw}{Within-imputation variance.}
-  \item{Vt}{Total variance.}
-  \item{df}{Degrees of freedom (adjusted when \code{edf} is finite).}
-  \item{r}{Relative increase in variance due to nonresponse.}
-  \item{lambda}{Fraction of missing information.}
-  \item{re}{Relative efficiency.}
-  \item{lcl, ucl}{Two-sided confidence limits for \code{Estimate}.}
-  \item{alpha}{Alpha used for CI.}
-  \item{theta0}{Null value used in hypothesis test.}
-  \item{edf}{Complete-data degrees of freedom used.}
-  \item{minim, maxim}{Min/max of input \code{est}.}
-  \item{t}{Test statistic for \eqn{H_0}.}
-  \item{pval}{Two-sided p-value.}
+\item{Estimate}{Pooled estimate.}
+\item{StdErr}{Pooled standard error.}
+\item{m}{Number of imputations.}
+\item{Vb}{Between-imputation variance.}
+\item{Vw}{Within-imputation variance.}
+\item{Vt}{Total variance.}
+\item{df}{Degrees of freedom (adjusted when \code{edf} is finite).}
+\item{r}{Relative increase in variance due to nonresponse.}
+\item{lambda}{Fraction of missing information.}
+\item{re}{Relative efficiency.}
+\item{lcl, ucl}{Two-sided confidence limits for \code{Estimate}.}
+\item{alpha}{Alpha used for CI.}
+\item{theta0}{Null value used in hypothesis test.}
+\item{edf}{Complete-data degrees of freedom used.}
+\item{minim, maxim}{Min/max of input \code{est}.}
+\item{t}{Test statistic for \eqn{H_0}.}
+\item{pval}{Two-sided p-value.}
 }
 }
 \description{
@@ -105,13 +105,13 @@ mianalyze(est, err, edf = 120)
 }
 \references{
 Barnard, J. and Rubin, D. B. (1999). Small-sample degrees of freedom with
-  multiple imputation. \emph{Biometrika}, 86, 948--955.
+multiple imputation. \emph{Biometrika}, 86, 948--955.
 
 Rubin, D. B. (1987). \emph{Multiple Imputation for Nonresponse in Surveys}.
-  Wiley.
+Wiley.
 
 SAS Institute Inc. (2013). \emph{SAS/STAT 12.3 User's Guide}. Chapter 58,
-  The MIANALYZE Procedure.
+The MIANALYZE Procedure.
 }
 \seealso{
 \code{vignette("mianalyze", package = "kstools")} for worked examples and

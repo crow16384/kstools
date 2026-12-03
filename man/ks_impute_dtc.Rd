@@ -30,15 +30,15 @@ the directional fallback.}
 }
 \value{
 A \code{\link[tibble:tibble]{tibble}} with one row per element of
-  \code{x} and two columns:
-  \describe{
-    \item{\code{dt}}{\code{POSIXct} in timezone \code{tz}, or \code{NA}
-      when the year is absent or imputation could not be completed.}
-    \item{\code{imputation_flag}}{\code{character}; the highest-priority
-      component that was imputed: \code{"M"} (month), \code{"D"} (day),
-      \code{"H"} (hour), \code{"S"} (minute).  \code{NA} when no imputation
-      was performed.}
-  }
+\code{x} and two columns:
+\describe{
+\item{\code{dt}}{\code{POSIXct} in timezone \code{tz}, or \code{NA}
+when the year is absent or imputation could not be completed.}
+\item{\code{imputation_flag}}{\code{character}; the highest-priority
+component that was imputed: \code{"M"} (month), \code{"D"} (day),
+\code{"H"} (hour), \code{"S"} (minute).  \code{NA} when no imputation
+was performed.}
+}
 }
 \description{
 Parses truncated ISO 8601 date or datetime character strings and imputes
@@ -46,7 +46,7 @@ missing components according to the chosen direction, returning a
 \code{tibble} with the resulting \code{POSIXct} and an imputation flag.
 }
 \details{
-## Parsing
+\subsection{Parsing}{
 
 Each element of \code{x} is matched against a regular expression that
 captures year, month, day, hour, minute, and second independently.
@@ -55,8 +55,9 @@ timezone designators (\code{Z}, \code{+HH:MM}, \code{-HHMM}) are
 silently stripped; all output is placed in the timezone given by
 \code{tz}.  Elements that do not match the pattern produce
 \code{dt = NA} and \code{imputation_flag = NA}.
+}
 
-## Completeness and imputation flags
+\subsection{Completeness and imputation flags}{
 
 A string is considered \emph{complete} when year, month, and day are all
 present, and — if a time separator (\code{T} or space) is present —
@@ -68,44 +69,47 @@ The \code{imputation_flag} records the most significant component that
 was imputed:
 
 \tabular{ll}{
-  \strong{Flag} \tab \strong{Meaning} \cr
-  \code{"M"}    \tab Month was imputed (year was the only component present). \cr
-  \code{"D"}    \tab Day was imputed (year and month were present). \cr
-  \code{"H"}    \tab Hour (and minute) were imputed. \cr
-  \code{"S"}    \tab Minute was imputed (hour was already present). \cr
-  \code{NA}     \tab No imputation was performed. \cr
+\strong{Flag} \tab \strong{Meaning} \cr
+\code{"M"}    \tab Month was imputed (year was the only component present). \cr
+\code{"D"}    \tab Day was imputed (year and month were present). \cr
+\code{"H"}    \tab Hour (and minute) were imputed. \cr
+\code{"S"}    \tab Minute was imputed (hour was already present). \cr
+\code{NA}     \tab No imputation was performed. \cr
+}
 }
 
-## Direction
+\subsection{Direction}{
 
 \describe{
-  \item{\code{"start"}}{Each missing component is filled with the
-    \emph{earliest} plausible value: month \eqn{\to} 1, day \eqn{\to} 1,
-    hour \eqn{\to} 0, minute \eqn{\to} 0.}
-  \item{\code{"end"}}{Each missing component is filled with the
-    \emph{latest} plausible value: month \eqn{\to} 12, day \eqn{\to} last
-    day of that month (correctly handling leap years), hour \eqn{\to} 23,
-    minute \eqn{\to} 59.}
-  \item{\code{"no"}}{No imputation is performed.  Incomplete strings
-    return \code{dt = NA} and \code{imputation_flag = NA}.}
+\item{\code{"start"}}{Each missing component is filled with the
+\emph{earliest} plausible value: month \eqn{\to} 1, day \eqn{\to} 1,
+hour \eqn{\to} 0, minute \eqn{\to} 0.}
+\item{\code{"end"}}{Each missing component is filled with the
+\emph{latest} plausible value: month \eqn{\to} 12, day \eqn{\to} last
+day of that month (correctly handling leap years), hour \eqn{\to} 23,
+minute \eqn{\to} 59.}
+\item{\code{"no"}}{No imputation is performed.  Incomplete strings
+return \code{dt = NA} and \code{imputation_flag = NA}.}
+}
 }
 
-## Date-only strings with a directional imputation (Cases D and E)
+\subsection{Date-only strings with a directional imputation (Cases D and E)}{
 
 A date-only string such as \code{"2020-04-06"} contains no time
 separator and is otherwise complete.  Because the time was not recorded,
 it is always considered imputed when \code{direction != "no"}:
 
 \describe{
-  \item{\strong{Case D} (\code{direction = "end"})}{Time is imputed as
-    \code{23:59:00}.  Flag: \code{"H"}.}
-  \item{\strong{Case E} (\code{direction = "start"})}{Time is imputed as
-    \code{00:00:00}.  Flag: \code{"H"}.}
+\item{\strong{Case D} (\code{direction = "end"})}{Time is imputed as
+\code{23:59:00}.  Flag: \code{"H"}.}
+\item{\strong{Case E} (\code{direction = "start"})}{Time is imputed as
+\code{00:00:00}.  Flag: \code{"H"}.}
 }
 
 A reference-date match (Case C) overrides both Case D and Case E.
+}
 
-## Reference-guided imputation
+\subsection{Reference-guided imputation}{
 
 When \code{ref} is provided and \code{direction != "no"}, the function
 first checks whether the parsed year (and optionally month and day)
@@ -113,30 +117,31 @@ match the corresponding reference value before applying the directional
 fallback.  Cases are evaluated in priority order:
 
 \describe{
-  \item{\strong{Case A} — day missing, year + month match ref}{
-    When the day (and time) are absent but year and month equal the
-    reference, day, hour, and minute are taken from \code{ref}.
-    Directional start/end values are \emph{not} used.
-    Typical flag: \code{"D"}.}
-  \item{\strong{Case B} — month missing, year matches ref}{
-    When month (and therefore day and time) are absent but the year
-    equals the reference year, month, day, hour, and minute are all
-    taken from \code{ref}.
-    Typical flag: \code{"M"}.}
-  \item{\strong{Case C} — date complete, time absent, full date matches ref}{
-    A date-only string whose year, month, \emph{and} day all equal the
-    reference has its time filled from \code{ref}.  This takes priority
-    over the Case D / Case E directional time fallback.
-    Flag: \code{"H"}.}
-  \item{\strong{Fallback}}{
-    If none of Cases A–C applies — because \code{ref} is \code{NULL},
-    the year does not match, or the month does not match — the
-    directional start/end values are used as described above.}
+\item{\strong{Case A} — day missing, year + month match ref}{
+When the day (and time) are absent but year and month equal the
+reference, day, hour, and minute are taken from \code{ref}.
+Directional start/end values are \emph{not} used.
+Typical flag: \code{"D"}.}
+\item{\strong{Case B} — month missing, year matches ref}{
+When month (and therefore day and time) are absent but the year
+equals the reference year, month, day, hour, and minute are all
+taken from \code{ref}.
+Typical flag: \code{"M"}.}
+\item{\strong{Case C} — date complete, time absent, full date matches ref}{
+A date-only string whose year, month, \emph{and} day all equal the
+reference has its time filled from \code{ref}.  This takes priority
+over the Case D / Case E directional time fallback.
+Flag: \code{"H"}.}
+\item{\strong{Fallback}}{
+If none of Cases A–C applies — because \code{ref} is \code{NULL},
+the year does not match, or the month does not match — the
+directional start/end values are used as described above.}
 }
 
 \code{ref} is recycled to \code{length(x)} via \code{rep_len()}.
 A \code{Date} ref is coerced to \code{POSIXct} in timezone \code{tz}
 before its components are extracted.
+}
 }
 \examples{
 # --- direction = "no" -------------------------------------------------------

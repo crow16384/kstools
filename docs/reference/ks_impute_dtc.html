@@ -89,21 +89,25 @@ the directional fallback.</p></dd>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A <code><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></code> with one row per element of
-  <code>x</code> and two columns:</p><dl><dt><code>dt</code></dt>
+<code>x</code> and two columns:</p><dl><dt><code>dt</code></dt>
 <dd><p><code>POSIXct</code> in timezone <code>tz</code>, or <code>NA</code>
-      when the year is absent or imputation could not be completed.</p></dd>
+when the year is absent or imputation could not be completed.</p></dd>
 
-    <dt><code>imputation_flag</code></dt>
+<dt><code>imputation_flag</code></dt>
 <dd><p><code>character</code>; the highest-priority
-      component that was imputed: <code>"M"</code> (month), <code>"D"</code> (day),
-      <code>"H"</code> (hour), <code>"S"</code> (minute).  <code>NA</code> when no imputation
-      was performed.</p></dd>
+component that was imputed: <code>"M"</code> (month), <code>"D"</code> (day),
+<code>"H"</code> (hour), <code>"S"</code> (minute).  <code>NA</code> when no imputation
+was performed.</p></dd>
 
 
 </dl></div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>## Parsing</p>
+
+<div class="section">
+<h3 id="parsing">Parsing<a class="anchor" aria-label="anchor" href="#parsing"></a></h3>
+
+
 <p>Each element of <code>x</code> is matched against a regular expression that
 captures year, month, day, hour, minute, and second independently.
 The date-time separator may be <code>T</code> or a single space.  Trailing
@@ -111,7 +115,12 @@ timezone designators (<code>Z</code>, <code>+HH:MM</code>, <code>-HHMM</code>) a
 silently stripped; all output is placed in the timezone given by
 <code>tz</code>.  Elements that do not match the pattern produce
 <code>dt = NA</code> and <code>imputation_flag = NA</code>.</p>
-<p>## Completeness and imputation flags</p>
+</div>
+
+<div class="section">
+<h3 id="completeness-and-imputation-flags">Completeness and imputation flags<a class="anchor" aria-label="anchor" href="#completeness-and-imputation-flags"></a></h3>
+
+
 <p>A string is considered <em>complete</em> when year, month, and day are all
 present, and — if a time separator (<code>T</code> or space) is present —
 hour and minute are also present.  Complete strings are assembled
@@ -119,69 +128,86 @@ directly without imputation (flag <code>NA</code>), <em>except</em> for
 date-only strings under <code>direction = "end"</code> (Case D, see below).</p>
 <p>The <code>imputation_flag</code> records the most significant component that
 was imputed:</p>
-<table class="table table"><tr><td><strong>Flag</strong></td><td><strong>Meaning</strong></td></tr><tr><td><code>"M"</code></td><td>Month was imputed (year was the only component present).</td></tr><tr><td><code>"D"</code></td><td>Day was imputed (year and month were present).</td></tr><tr><td><code>"H"</code></td><td>Hour (and minute) were imputed.</td></tr><tr><td><code>"S"</code></td><td>Minute was imputed (hour was already present).</td></tr><tr><td><code>NA</code></td><td>No imputation was performed.</td></tr></table><p>## Direction</p>
+<table class="table table"><tr><td><strong>Flag</strong></td><td><strong>Meaning</strong></td></tr><tr><td><code>"M"</code></td><td>Month was imputed (year was the only component present).</td></tr><tr><td><code>"D"</code></td><td>Day was imputed (year and month were present).</td></tr><tr><td><code>"H"</code></td><td>Hour (and minute) were imputed.</td></tr><tr><td><code>"S"</code></td><td>Minute was imputed (hour was already present).</td></tr><tr><td><code>NA</code></td><td>No imputation was performed.</td></tr></table></div>
+
+<div class="section">
+<h3 id="direction">Direction<a class="anchor" aria-label="anchor" href="#direction"></a></h3>
+
+
 <dl><dt><code>"start"</code></dt>
 <dd><p>Each missing component is filled with the
-    <em>earliest</em> plausible value: month \(\to\) 1, day \(\to\) 1,
-    hour \(\to\) 0, minute \(\to\) 0.</p></dd>
+<em>earliest</em> plausible value: month \(\to\) 1, day \(\to\) 1,
+hour \(\to\) 0, minute \(\to\) 0.</p></dd>
 
-  <dt><code>"end"</code></dt>
+<dt><code>"end"</code></dt>
 <dd><p>Each missing component is filled with the
-    <em>latest</em> plausible value: month \(\to\) 12, day \(\to\) last
-    day of that month (correctly handling leap years), hour \(\to\) 23,
-    minute \(\to\) 59.</p></dd>
+<em>latest</em> plausible value: month \(\to\) 12, day \(\to\) last
+day of that month (correctly handling leap years), hour \(\to\) 23,
+minute \(\to\) 59.</p></dd>
 
-  <dt><code>"no"</code></dt>
+<dt><code>"no"</code></dt>
 <dd><p>No imputation is performed.  Incomplete strings
-    return <code>dt = NA</code> and <code>imputation_flag = NA</code>.</p></dd>
+return <code>dt = NA</code> and <code>imputation_flag = NA</code>.</p></dd>
 
 
-</dl><p>## Date-only strings with a directional imputation (Cases D and E)</p>
+</dl></div>
+
+<div class="section">
+<h3 id="date-only-strings-with-a-directional-imputation-cases-d-and-e-">Date-only strings with a directional imputation (Cases D and E)<a class="anchor" aria-label="anchor" href="#date-only-strings-with-a-directional-imputation-cases-d-and-e-"></a></h3>
+
+
 <p>A date-only string such as <code>"2020-04-06"</code> contains no time
 separator and is otherwise complete.  Because the time was not recorded,
 it is always considered imputed when <code>direction != "no"</code>:</p>
 <dl><dt><strong>Case D</strong> (<code>direction = "end"</code>)</dt>
 <dd><p>Time is imputed as
-    <code>23:59:00</code>.  Flag: <code>"H"</code>.</p></dd>
+<code>23:59:00</code>.  Flag: <code>"H"</code>.</p></dd>
 
-  <dt><strong>Case E</strong> (<code>direction = "start"</code>)</dt>
+<dt><strong>Case E</strong> (<code>direction = "start"</code>)</dt>
 <dd><p>Time is imputed as
-    <code>00:00:00</code>.  Flag: <code>"H"</code>.</p></dd>
+<code>00:00:00</code>.  Flag: <code>"H"</code>.</p></dd>
 
 
 </dl><p>A reference-date match (Case C) overrides both Case D and Case E.</p>
-<p>## Reference-guided imputation</p>
+</div>
+
+<div class="section">
+<h3 id="reference-guided-imputation">Reference-guided imputation<a class="anchor" aria-label="anchor" href="#reference-guided-imputation"></a></h3>
+
+
 <p>When <code>ref</code> is provided and <code>direction != "no"</code>, the function
 first checks whether the parsed year (and optionally month and day)
 match the corresponding reference value before applying the directional
 fallback.  Cases are evaluated in priority order:</p>
 <dl><dt><strong>Case A</strong> — day missing, year + month match ref</dt>
 <dd><p>When the day (and time) are absent but year and month equal the
-    reference, day, hour, and minute are taken from <code>ref</code>.
-    Directional start/end values are <em>not</em> used.
-    Typical flag: <code>"D"</code>.</p></dd>
+reference, day, hour, and minute are taken from <code>ref</code>.
+Directional start/end values are <em>not</em> used.
+Typical flag: <code>"D"</code>.</p></dd>
 
-  <dt><strong>Case B</strong> — month missing, year matches ref</dt>
+<dt><strong>Case B</strong> — month missing, year matches ref</dt>
 <dd><p>When month (and therefore day and time) are absent but the year
-    equals the reference year, month, day, hour, and minute are all
-    taken from <code>ref</code>.
-    Typical flag: <code>"M"</code>.</p></dd>
+equals the reference year, month, day, hour, and minute are all
+taken from <code>ref</code>.
+Typical flag: <code>"M"</code>.</p></dd>
 
-  <dt><strong>Case C</strong> — date complete, time absent, full date matches ref</dt>
+<dt><strong>Case C</strong> — date complete, time absent, full date matches ref</dt>
 <dd><p>A date-only string whose year, month, <em>and</em> day all equal the
-    reference has its time filled from <code>ref</code>.  This takes priority
-    over the Case D / Case E directional time fallback.
-    Flag: <code>"H"</code>.</p></dd>
+reference has its time filled from <code>ref</code>.  This takes priority
+over the Case D / Case E directional time fallback.
+Flag: <code>"H"</code>.</p></dd>
 
-  <dt><strong>Fallback</strong></dt>
+<dt><strong>Fallback</strong></dt>
 <dd><p>If none of Cases A–C applies — because <code>ref</code> is <code>NULL</code>,
-    the year does not match, or the month does not match — the
-    directional start/end values are used as described above.</p></dd>
+the year does not match, or the month does not match — the
+directional start/end values are used as described above.</p></dd>
 
 
 </dl><p><code>ref</code> is recycled to <code>length(x)</code> via <code><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep_len()</a></code>.
 A <code>Date</code> ref is coerced to <code>POSIXct</code> in timezone <code>tz</code>
 before its components are extracted.</p>
+</div>
+
     </div>
 
     <div class="section level2">

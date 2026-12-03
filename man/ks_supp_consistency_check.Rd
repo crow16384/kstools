@@ -12,11 +12,11 @@ ks_supp_consistency_check(data)
 \value{
 A named logical vector of length 3:
 \describe{
-  \item{\code{isvalid}}{Dataset passes structural checks.}
-  \item{\code{noid}}{\code{TRUE} when all \code{IDVAR}/\code{IDVARVAL}
-    are blank — merge key is \code{USUBJID} only.}
-  \item{\code{multid}}{\code{TRUE} when more than one distinct non-blank
-    \code{IDVAR} value is present.}
+\item{\code{isvalid}}{Dataset passes structural checks.}
+\item{\code{noid}}{\code{TRUE} when all \code{IDVAR}/\code{IDVARVAL}
+are blank — merge key is \code{USUBJID} only.}
+\item{\code{multid}}{\code{TRUE} when more than one distinct non-blank
+\code{IDVAR} value is present.}
 }
 }
 \description{
@@ -26,21 +26,21 @@ and internally consistent \code{IDVAR}/\code{IDVARVAL} columns.
 \details{
 Two structural rules are enforced:
 \enumerate{
-  \item All seven standard SUPP columns must be present:
-    \code{STUDYID}, \code{USUBJID}, \code{IDVAR}, \code{IDVARVAL},
-    \code{QNAM}, \code{QLABEL}, \code{QVAL}.
-  \item Every one of those seven columns must be of type \code{character}.
+\item All seven standard SUPP columns must be present:
+\code{STUDYID}, \code{USUBJID}, \code{IDVAR}, \code{IDVARVAL},
+\code{QNAM}, \code{QLABEL}, \code{QVAL}.
+\item Every one of those seven columns must be of type \code{character}.
 }
 
 If both rules pass, the function further inspects
 \code{IDVAR}/\code{IDVARVAL}:
 \itemize{
-  \item \strong{All blank} (empty string or \code{NA}): the merge key is
-    \code{USUBJID} alone (\code{noid = TRUE}).
-  \item \strong{All non-blank}: a record-level key is available
-    (\code{noid = FALSE}).
-  \item \strong{Mixed}: considered invalid — \code{isvalid} is set to
-    \code{FALSE}.
+\item \strong{All blank} (empty string or \code{NA}): the merge key is
+\code{USUBJID} alone (\code{noid = TRUE}).
+\item \strong{All non-blank}: a record-level key is available
+(\code{noid = FALSE}).
+\item \strong{Mixed}: considered invalid — \code{isvalid} is set to
+\code{FALSE}.
 }
 }
 \examples{

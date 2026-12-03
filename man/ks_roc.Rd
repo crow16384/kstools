@@ -26,16 +26,16 @@ coded as 0/1.}
 \value{
 A list with elements:
 \describe{
-  \item{areas}{Data frame with AUC, standard error, and confidence bounds.}
-  \item{contrasts}{Data frame with contrast estimates, SE, CI, chi-square,
-    and p-value (1 df each row).}
-  \item{contrast_coefficients}{Contrast matrix used in the analysis.}
-  \item{overall_test}{Named numeric vector: chi-square, df, p-value for
-    simultaneous contrast test.}
-  \item{pvalue}{Overall contrast-test p-value (same as
-    \code{overall_test[["p_value"]]}).}
-  \item{details}{Only when \code{details = TRUE}: list of intermediate
-    matrices \code{t}, \code{v}, \code{nx}, \code{ny}, \code{lv}.}
+\item{areas}{Data frame with AUC, standard error, and confidence bounds.}
+\item{contrasts}{Data frame with contrast estimates, SE, CI, chi-square,
+and p-value (1 df each row).}
+\item{contrast_coefficients}{Contrast matrix used in the analysis.}
+\item{overall_test}{Named numeric vector: chi-square, df, p-value for
+simultaneous contrast test.}
+\item{pvalue}{Overall contrast-test p-value (same as
+\code{overall_test[["p_value"]]}).}
+\item{details}{Only when \code{details = TRUE}: list of intermediate
+matrices \code{t}, \code{v}, \code{nx}, \code{ny}, \code{lv}.}
 }
 }
 \description{

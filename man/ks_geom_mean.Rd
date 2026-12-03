@@ -21,14 +21,14 @@ positive values are used).}
 }
 \value{
 A list with components:
-  \describe{
-    \item{\code{geom.mean}}{Geometric mean (numeric scalar).}
-    \item{\code{geom.sd}}{Geometric standard deviation,
-      \eqn{\exp(\mathrm{sd}(\log x))} on the positive data used (same as
-      common PK notation; \code{NA} if not defined).}
-    \item{\code{geom.mean.lcl}}{Lower limit of the \eqn{100(1-\alpha)}\% CI.}
-    \item{\code{geom.mean.ucl}}{Upper limit of the \eqn{100(1-\alpha)}\% CI.}
-  }
+\describe{
+\item{\code{geom.mean}}{Geometric mean (numeric scalar).}
+\item{\code{geom.sd}}{Geometric standard deviation,
+\eqn{\exp(\mathrm{sd}(\log x))} on the positive data used (same as
+common PK notation; \code{NA} if not defined).}
+\item{\code{geom.mean.lcl}}{Lower limit of the \eqn{100(1-\alpha)}\% CI.}
+\item{\code{geom.mean.ucl}}{Upper limit of the \eqn{100(1-\alpha)}\% CI.}
+}
 }
 \description{
 Computes the geometric mean of a numeric vector and an approximate
@@ -58,7 +58,7 @@ ks_geom_mean(x)
 }
 \references{
 Kirkwood, T. B. (1979). Geometric means and measures of dispersion.
-  \emph{Biometrics}, \strong{35}(4), 908--909.
+\emph{Biometrics}, \strong{35}(4), 908--909.
 }
 \seealso{
 \code{\link[base]{log}}, \code{\link[stats]{quantile}}

@@ -11,13 +11,13 @@ ks_compare_na(x, y)
 Works for numeric, character, and factor vectors (levels need not match).}
 }
 \value{
-A logical vector with the common recycled length, never `NA`.
+A logical vector with the common recycled length, never \code{NA}.
 }
 \description{
-Element-wise `==` returns `NA` whenever either side is missing, which makes
-it unusable for comparing vectors that legitimately contain `NA`.
-`ks_compare_na()` treats `NA` as an ordinary value, so two missing entries
-at the same position are considered **equal** — the R twin of SAS's `NULL=`
+Element-wise \code{==} returns \code{NA} whenever either side is missing, which makes
+it unusable for comparing vectors that legitimately contain \code{NA}.
+\code{ks_compare_na()} treats \code{NA} as an ordinary value, so two missing entries
+at the same position are considered \strong{equal} — the R twin of SAS's \verb{NULL=}
 comparison operators.
 }
 \examples{

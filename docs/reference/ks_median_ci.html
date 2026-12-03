@@ -107,17 +107,17 @@ UNIVARIATE</code> / Hyndman &amp; Fan type 2.</p></dd>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A named numeric vector. The first element is always <code>Median</code>.
-  Remaining elements depend on <code>method</code>:</p><dl><dt><code>boot</code></dt>
+Remaining elements depend on <code>method</code>:</p><dl><dt><code>boot</code></dt>
 <dd><p><code>Basic.LCI</code>, <code>Basic.UCI</code>, <code>Normal.LCI</code>,
-      <code>Normal.UCI</code>, <code>Percent.LCI</code>, <code>Percent.UCI</code>,
-      <code>BCa.LCI</code>, <code>BCa.UCI</code> (BCa may be <code>NA</code> in small samples).</p></dd>
+<code>Normal.UCI</code>, <code>Percent.LCI</code>, <code>Percent.UCI</code>,
+<code>BCa.LCI</code>, <code>BCa.UCI</code> (BCa may be <code>NA</code> in small samples).</p></dd>
 
-    <dt><code>olive</code></dt>
+<dt><code>olive</code></dt>
 <dd><p><code>Olive.LCI</code>, <code>Olive.UCI</code>.</p></dd>
 
-    <dt><code>z</code></dt>
+<dt><code>z</code></dt>
 <dd><p><code>z.LCI</code>, <code>z.UCI</code> (limits are order statistics
-      of the sorted data).</p></dd>
+of the sorted data).</p></dd>
 
 
 </dl></div>
@@ -126,19 +126,19 @@ UNIVARIATE</code> / Hyndman &amp; Fan type 2.</p></dd>
 
 <dl><dt><code>boot</code></dt>
 <dd><p>Uses <code><a href="https://rdrr.io/pkg/boot/man/boot.html" class="external-link">boot</a></code> with the sample median as
-    the statistic and <code><a href="https://rdrr.io/pkg/boot/man/boot.ci.html" class="external-link">boot.ci</a></code> to produce Basic, Normal,
-    percentile, and BCa intervals (when BCa is defined).</p></dd>
+the statistic and <code><a href="https://rdrr.io/pkg/boot/man/boot.ci.html" class="external-link">boot.ci</a></code> to produce Basic, Normal,
+percentile, and BCa intervals (when BCa is defined).</p></dd>
 
-  <dt><code>olive</code></dt>
+<dt><code>olive</code></dt>
 <dd><p>Implements David Olive's simple median CI (order
-    statistics with a \(t\)-based multiplier). Requires at least two
-    non-missing observations.</p></dd>
+statistics with a \(t\)-based multiplier). Requires at least two
+non-missing observations.</p></dd>
 
-  <dt><code>z</code></dt>
+<dt><code>z</code></dt>
 <dd><p>Approximate CI from the normal approximation to the
-    binomial number of observations below the population median: bounds are
-    the order statistics with ranks \(n/2 \pm z_{1-\alpha/2}\sqrt{n}/2\)
-    (rounded inward). The reported <code>Median</code> uses <code>quantile(...,
+binomial number of observations below the population median: bounds are
+the order statistics with ranks \(n/2 \pm z_{1-\alpha/2}\sqrt{n}/2\)
+(rounded inward). The reported <code>Median</code> uses <code>quantile(...,
     type)</code>.</p></dd>
 
 

@@ -39,15 +39,15 @@ UNIVARIATE} / Hyndman & Fan type 2.}
 }
 \value{
 A named numeric vector. The first element is always \code{Median}.
-  Remaining elements depend on \code{method}:
-  \describe{
-    \item{\code{boot}}{\code{Basic.LCI}, \code{Basic.UCI}, \code{Normal.LCI},
-      \code{Normal.UCI}, \code{Percent.LCI}, \code{Percent.UCI},
-      \code{BCa.LCI}, \code{BCa.UCI} (BCa may be \code{NA} in small samples).}
-    \item{\code{olive}}{\code{Olive.LCI}, \code{Olive.UCI}.}
-    \item{\code{z}}{\code{z.LCI}, \code{z.UCI} (limits are order statistics
-      of the sorted data).}
-  }
+Remaining elements depend on \code{method}:
+\describe{
+\item{\code{boot}}{\code{Basic.LCI}, \code{Basic.UCI}, \code{Normal.LCI},
+\code{Normal.UCI}, \code{Percent.LCI}, \code{Percent.UCI},
+\code{BCa.LCI}, \code{BCa.UCI} (BCa may be \code{NA} in small samples).}
+\item{\code{olive}}{\code{Olive.LCI}, \code{Olive.UCI}.}
+\item{\code{z}}{\code{z.LCI}, \code{z.UCI} (limits are order statistics
+of the sorted data).}
+}
 }
 \description{
 Computes the sample median and a confidence interval using one of three
@@ -57,16 +57,16 @@ normal approximation based on the binomial distribution of ranks (the
 }
 \details{
 \describe{
-  \item{\code{boot}}{Uses \code{\link[boot]{boot}} with the sample median as
-    the statistic and \code{\link[boot]{boot.ci}} to produce Basic, Normal,
-    percentile, and BCa intervals (when BCa is defined).}
-  \item{\code{olive}}{Implements David Olive's simple median CI (order
-    statistics with a \eqn{t}-based multiplier). Requires at least two
-    non-missing observations.}
-  \item{\code{z}}{Approximate CI from the normal approximation to the
-    binomial number of observations below the population median: bounds are
-    the order statistics with ranks \eqn{n/2 \pm z_{1-\alpha/2}\sqrt{n}/2}
-    (rounded inward). The reported \code{Median} uses \code{quantile(...,
+\item{\code{boot}}{Uses \code{\link[boot]{boot}} with the sample median as
+the statistic and \code{\link[boot]{boot.ci}} to produce Basic, Normal,
+percentile, and BCa intervals (when BCa is defined).}
+\item{\code{olive}}{Implements David Olive's simple median CI (order
+statistics with a \eqn{t}-based multiplier). Requires at least two
+non-missing observations.}
+\item{\code{z}}{Approximate CI from the normal approximation to the
+binomial number of observations below the population median: bounds are
+the order statistics with ranks \eqn{n/2 \pm z_{1-\alpha/2}\sqrt{n}/2}
+(rounded inward). The reported \code{Median} uses \code{quantile(...,
     type)}.}
 }
 }

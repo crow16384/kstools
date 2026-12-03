@@ -8,8 +8,8 @@ ks_current_filename()
 }
 \value{
 A character string with the base name of the current script.
-  Returns an empty string (\code{""}) if the filename cannot be determined
-  from either source (e.g. when running interactively in the R console).
+Returns an empty string (\code{""}) if the filename cannot be determined
+from either source (e.g. when running interactively in the R console).
 }
 \description{
 Determines the filename of the currently executing R script by checking
@@ -17,11 +17,11 @@ two sources in order:
 }
 \details{
 \enumerate{
-  \item \strong{source() call} — inspects the call stack for the closest
-    \code{source()} frame and reads its \code{filename} environment variable.
-  \item \strong{CLI argument} — inspects the command-line arguments for a
-    \code{-f} or \code{--file=} flag (as used by \code{Rscript foo.R} or
-    \code{R --slave -f foo.R}).
+\item \strong{source() call} — inspects the call stack for the closest
+\code{source()} frame and reads its \code{filename} environment variable.
+\item \strong{CLI argument} — inspects the command-line arguments for a
+\code{-f} or \code{--file=} flag (as used by \code{Rscript foo.R} or
+\code{R --slave -f foo.R}).
 }
 
 Only the \code{\link[base]{basename}} of the resolved path is returned.
@@ -39,5 +39,5 @@ ks_current_filename()
 }
 \seealso{
 \code{\link[base]{basename}}, \code{\link[base]{source}},
-  \code{\link[base]{commandArgs}}
+\code{\link[base]{commandArgs}}
 }

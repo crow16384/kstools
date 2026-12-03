@@ -1,12 +1,12 @@
 # Bioequivalence: 2x2 crossover analysis
 
-Fits the standard two-period, two-sequence crossover model \`response ~
-sequence + treatment + period\` (subject nested in sequence in the
-random term, \`random = ~ seq \| subject\`) and returns the
+Fits the standard two-period, two-sequence crossover model
+`response ~ sequence + treatment + period` (subject nested in sequence
+in the random term, `random = ~ seq | subject`) and returns the
 test-minus-reference treatment difference with its confidence interval.
 The sequence main effect absorbs carryover. This is the R twin of the
-SAS \`PROC MIXED\` bioequivalence analysis in the R tricks article
-(verified: estimate 0.0145, SE 0.0142, df 7, matching SAS \`CL=DF=7\`).
+SAS `PROC MIXED` bioequivalence analysis in the R tricks article
+(verified: estimate 0.0145, SE 0.0142, df 7, matching SAS `CL=DF=7`).
 
 ## Usage
 
@@ -38,12 +38,12 @@ ks_be_2x2(
 - trt:
 
   Unquoted name of the treatment column (factor with exactly the two
-  levels named in \`test\` and \`reference\`).
+  levels named in `test` and `reference`).
 
 - test, reference:
 
   Character labels of the test and reference treatment levels (e.g.
-  \`"T"\`, \`"R"\`).
+  `"T"`, `"R"`).
 
 - seq, period, subject:
 
@@ -51,19 +51,19 @@ ks_be_2x2(
 
 - log:
 
-  Apply \`log()\` to the response before fitting (default \`TRUE\`,
-  standard for BE on concentration data). Requires all responses
-  positive.
+  Apply [`log()`](https://rdrr.io/r/base/Log.html) to the response
+  before fitting (default `TRUE`, standard for BE on concentration
+  data). Requires all responses positive.
 
 - conf.level:
 
-  Confidence level; BE conventionally uses \`0.90\`.
+  Confidence level; BE conventionally uses `0.90`.
 
 ## Value
 
-A list with \`estimate\`, \`se\`, \`df\`, \`t\`, \`p.value\`, \`lcl\`,
-\`ucl\` (log scale when \`log = TRUE\`), plus \`ratio\`, \`ratio.lcl\`,
-\`ratio.ucl\` on the original scale when \`log = TRUE\`.
+A list with `estimate`, `se`, `df`, `t`, `p.value`, `lcl`, `ucl` (log
+scale when `log = TRUE`), plus `ratio`, `ratio.lcl`, `ratio.ucl` on the
+original scale when `log = TRUE`.
 
 ## Examples
 

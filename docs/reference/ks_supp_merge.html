@@ -83,22 +83,22 @@ with <code>""</code>.  Default <code>FALSE</code>.</p></dd>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>The <code>primary</code> data frame with SUPP variables added as new
-  columns.</p>
+columns.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>The merge strategy depends on <code>IDVAR</code>/<code>IDVARVAL</code>:</p><dl><dt><strong>Subject-level</strong> (<code>noid = TRUE</code>)</dt>
 <dd><p>All
-    <code>IDVAR</code>/<code>IDVARVAL</code> are blank. The join key is
-    <code>STUDYID + USUBJID</code>.</p></dd>
+<code>IDVAR</code>/<code>IDVARVAL</code> are blank. The join key is
+<code>STUDYID + USUBJID</code>.</p></dd>
 
-  <dt><strong>Record-level</strong> (<code>noid = FALSE</code>)</dt>
+<dt><strong>Record-level</strong> (<code>noid = FALSE</code>)</dt>
 <dd><p>Each row in the SUPP
-    is tied to a specific record in the primary domain.  <code>IDVAR</code>
-    names the primary domain variable (e.g. <code>EXSEQ</code>) and
-    <code>IDVARVAL</code> holds its value.  When multiple distinct
-    <code>IDVAR</code> values are present, each is processed in a separate
-    join pass.</p></dd>
+is tied to a specific record in the primary domain.  <code>IDVAR</code>
+names the primary domain variable (e.g. <code>EXSEQ</code>) and
+<code>IDVARVAL</code> holds its value.  When multiple distinct
+<code>IDVAR</code> values are present, each is processed in a separate
+join pass.</p></dd>
 
 
 </dl><p>If <code>get_labels = TRUE</code> and the primary domain was loaded via

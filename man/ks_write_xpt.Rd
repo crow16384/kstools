@@ -20,22 +20,22 @@ ks_write_xpt(
 
 \item{file}{Output path.}
 
-\item{version}{Integer 5 or 8. Default `5L` (widest compatibility).}
+\item{version}{Integer 5 or 8. Default \code{5L} (widest compatibility).}
 
-\item{convert_dates}{Logical. If `TRUE` (default), `Date` and `POSIXct`
+\item{convert_dates}{Logical. If \code{TRUE} (default), \code{Date} and \code{POSIXct}
 columns are converted to SAS numeric (days / seconds since 1960-01-01).}
 
 \item{dataset_name}{SAS dataset name. Up to 8 characters for V5,
-up to 32 for V8. Defaults to `"DATASET"`.}
+up to 32 for V8. Defaults to \code{"DATASET"}.}
 
 \item{dataset_label}{Up to 40 characters describing the dataset.}
 
 \item{labels}{Optional named character vector of variable labels keyed
-by column name. Overrides per-column `"label"` attributes.}
+by column name. Overrides per-column \code{"label"} attributes.}
 
 \item{formats}{Optional named character vector of SAS formats
-(e.g. `"DATE9."`, `"F8.2"`) keyed by column name. Overrides per-column
-`"format.sas"` attributes.}
+(e.g. \code{"DATE9."}, \code{"F8.2"}) keyed by column name. Overrides per-column
+\code{"format.sas"} attributes.}
 }
 \value{
 The output file path, invisibly.
@@ -43,13 +43,13 @@ The output file path, invisibly.
 \description{
 Writes a data frame to a SAS XPORT V5 or V8 file using a built-in C++
 writer. Variable labels and SAS formats are taken from per-column
-attributes (`"label"`, `"format.sas"`) or the optional `labels` /
-`formats` arguments, which override attributes.
+attributes (\code{"label"}, \code{"format.sas"}) or the optional \code{labels} /
+\code{formats} arguments, which override attributes.
 }
 \details{
 Date and datetime conversion, when enabled, applies the R-to-SAS epoch
-shift to columns of class `Date` or `POSIXct`.
+shift to columns of class \code{Date} or \code{POSIXct}.
 }
 \seealso{
-[ks_read_xpt()]
+\code{\link[=ks_read_xpt]{ks_read_xpt()}}
 }

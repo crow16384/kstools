@@ -88,21 +88,21 @@ assigns them into <code>.GlobalEnv</code> or writes them to disk.</p>
 
 <dl><dt><code>action = "load"</code></dt>
 <dd><p>Each dataset is assigned into
-    <code>.GlobalEnv</code> using its lower-case member name.</p></dd>
+<code>.GlobalEnv</code> using its lower-case member name.</p></dd>
 
-  <dt><code>action = "save", save_type = "rdata"</code></dt>
+<dt><code>action = "save", save_type = "rdata"</code></dt>
 <dd><p>All datasets are
-    saved together into a single <code>.RData</code> file at <code>save_path</code>
-    (the <code>.RData</code> extension is appended automatically).  The global
-    environment is <em>not</em> modified.</p></dd>
+saved together into a single <code>.RData</code> file at <code>save_path</code>
+(the <code>.RData</code> extension is appended automatically).  The global
+environment is <em>not</em> modified.</p></dd>
 
-  <dt><code>action = "save", save_type = "rds"</code></dt>
+<dt><code>action = "save", save_type = "rds"</code></dt>
 <dd><p>Each dataset is saved
-    as a separate <code>.rds</code> file inside the <code>save_path</code> directory.</p></dd>
+as a separate <code>.rds</code> file inside the <code>save_path</code> directory.</p></dd>
 
-  <dt><code>action = "save", save_type = "parquet"</code></dt>
+<dt><code>action = "save", save_type = "parquet"</code></dt>
 <dd><p>Each dataset is
-    saved as a separate Parquet file (requires the <span class="pkg">arrow</span> package).</p></dd>
+saved as a separate Parquet file (requires the <span class="pkg">arrow</span> package).</p></dd>
 
 
 </dl><p>Members are extracted in parallel on non-Windows platforms

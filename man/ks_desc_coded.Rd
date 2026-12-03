@@ -16,13 +16,13 @@ ks_desc_coded(
 \item{data}{A data frame or tibble containing the coded event records (one
 row per event, not one row per subject).}
 
-\item{id}{<[`data-masking`][dplyr::dplyr_data_masking]> Bare name of the
+\item{id}{<\code{\link[dplyr:dplyr_data_masking]{data-masking}}> Bare name of the
 column holding the unique subject identifier.}
 
-\item{l1}{<[`data-masking`][dplyr::dplyr_data_masking]> Bare name of the
+\item{l1}{<\code{\link[dplyr:dplyr_data_masking]{data-masking}}> Bare name of the
 top-level code column (e.g. \code{meddra_soc}).}
 
-\item{l2}{<[`data-masking`][dplyr::dplyr_data_masking]> Bare name of the
+\item{l2}{<\code{\link[dplyr:dplyr_data_masking]{data-masking}}> Bare name of the
 lower-level code column (e.g. \code{meddra_pt}).}
 
 \item{tot_label}{Character string used as the label in the \code{<l1>}
@@ -30,19 +30,19 @@ column for the overall-total row.  Default: \code{"Total subjects"}.}
 }
 \value{
 A \code{\link[tibble]{tibble}} with one row per display line,
-  ordered by top-level code then lower-level code:
+ordered by top-level code then lower-level code:
 \describe{
-  \item{\code{ord0}, \code{ord}}{Integer sort keys.
-    \code{ord0 = 1} / \code{ord = 1}: overall total;
-    \code{ord0 = 2} / \code{ord = 2}: level-1 (SOC) total;
-    \code{ord0 = 2} / \code{ord = 3}: level-2 (PT) detail row.}
-  \item{\code{<l1 name>}}{Top-level code value. Contains \code{tot_label}
-    for the overall-total row; the SOC name for all other rows.}
-  \item{\code{<l2 name>}}{Lower-level code value. \code{NA} for
-    overall-total and level-1-total rows (these are the bold / header
-    rows); PT name for detail rows.}
-  \item{\code{n}}{Distinct subject count for the group.}
-  \item{\code{e}}{Event count (number of source rows for the group).}
+\item{\code{ord0}, \code{ord}}{Integer sort keys.
+\code{ord0 = 1} / \code{ord = 1}: overall total;
+\code{ord0 = 2} / \code{ord = 2}: level-1 (SOC) total;
+\code{ord0 = 2} / \code{ord = 3}: level-2 (PT) detail row.}
+\item{\code{<l1 name>}}{Top-level code value. Contains \code{tot_label}
+for the overall-total row; the SOC name for all other rows.}
+\item{\code{<l2 name>}}{Lower-level code value. \code{NA} for
+overall-total and level-1-total rows (these are the bold / header
+rows); PT name for detail rows.}
+\item{\code{n}}{Distinct subject count for the group.}
+\item{\code{e}}{Event count (number of source rows for the group).}
 }
 }
 \description{
@@ -53,15 +53,15 @@ events, medical history) or ATC group / drug (medications).
 The function counts distinct subjects (\code{n}) and total events (\code{e})
 at three levels:
 \enumerate{
-  \item \strong{Overall total} — subjects with at least one record.
-  \item \strong{Level-1 total} (e.g. SOC) — subjects in that top-level
-        group.
-  \item \strong{Level-2 detail} (e.g. PT) — subjects with that specific
-        lower-level code.
+\item \strong{Overall total} — subjects with at least one record.
+\item \strong{Level-1 total} (e.g. SOC) — subjects in that top-level
+group.
+\item \strong{Level-2 detail} (e.g. PT) — subjects with that specific
+lower-level code.
 }
 
 The function returns raw counts only; apply \code{\link{ks_n_pct}} to
-the \code{n} column afterwards to produce formatted \code{"n (pct\%)"} 
+the \code{n} column afterwards to produce formatted \code{"n (pct\%)"}
 strings.  Rows where \code{<l2>} is \code{NA} are header / SOC-total rows
 (i.e. they would be rendered bold in a report).
 
@@ -97,5 +97,5 @@ ae |>
 }
 \seealso{
 \code{\link{ks_n_pct}} for formatting \code{n} as
-  \code{"n (pct\%)"} once the population size is known.
+\code{"n (pct\%)"} once the population size is known.
 }

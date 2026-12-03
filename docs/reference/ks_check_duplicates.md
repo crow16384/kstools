@@ -1,8 +1,7 @@
 # Check duplicate records by key
 
-Aggregates \`data\` by the supplied key column(s) and emits a
-\`\[DUPLICATES\]\` warning when any key group holds more than one
-record.
+Aggregates `data` by the supplied key column(s) and emits a
+`[DUPLICATES]` warning when any key group holds more than one record.
 
 ## Usage
 
@@ -19,22 +18,21 @@ ks_check_duplicates(data, ...)
 - ...:
 
   Unquoted (or quoted) column names forming the check key, e.g.
-  \`STUDYID, USUBJID, VISIT\` or \`"STUDYID", "USUBJID"\`.
+  `STUDYID, USUBJID, VISIT` or `"STUDYID", "USUBJID"`.
 
 ## Value
 
-\`FALSE\` (invisibly) when duplicates were found and a warning was
-issued, \`TRUE\` (invisibly) otherwise, so the call can be embedded in
-pipeline sanity gates.
+`FALSE` (invisibly) when duplicates were found and a warning was issued,
+`TRUE` (invisibly) otherwise, so the call can be embedded in pipeline
+sanity gates.
 
 ## Details
 
 A record is a duplicate only when ALL key columns match (joint key),
-mirroring \`dplyr::summarise(.by = c(...))\`. The dataset itself is
-never modified and row order is irrelevant. \`NA\` values group like
-regular values. The reported count is the number of duplicated KEY
-GROUPS, not the number of surplus rows: three identical keys count as
-one duplicate.
+mirroring `dplyr::summarise(.by = c(...))`. The dataset itself is never
+modified and row order is irrelevant. `NA` values group like regular
+values. The reported count is the number of duplicated KEY GROUPS, not
+the number of surplus rows: three identical keys count as one duplicate.
 
 ## Examples
 

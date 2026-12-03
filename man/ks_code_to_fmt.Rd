@@ -18,7 +18,7 @@ ks_code_to_fmt(dt, col, name = NULL)
 }
 \value{
 Invisibly returns the result of \code{ksformat::fnew()} (called
-  for its side-effect of registering the format).
+for its side-effect of registering the format).
 }
 \description{
 Reads a column that contains \code{"code=label"} entries, splits them on

@@ -2,7 +2,7 @@
 #' Add two values ignoring NA
 #' @description
 #' Add two values ignoring NAs. Usually 5.0 + NA gives NA as a result,
-#' but here 5.0 \%+na\% NA will give 5.0. NA \%+na\% 5.0 also gives 5.0.
+#' but here 5.0 %+na% NA will give 5.0. NA %+na% 5.0 also gives 5.0.
 #' Applicable for scalars and vectors.
 #' @param x Numeric scalar or vector
 #' @param y Numeric scalar or vector

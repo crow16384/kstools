@@ -53,23 +53,23 @@ two sources in order:</p>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A character string with the base name of the current script.
-  Returns an empty string (<code>""</code>) if the filename cannot be determined
-  from either source (e.g. when running interactively in the R console).</p>
+Returns an empty string (<code>""</code>) if the filename cannot be determined
+from either source (e.g. when running interactively in the R console).</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
 
 <ol><li><p><strong>source() call</strong> — inspects the call stack for the closest
-    <code><a href="https://rdrr.io/r/base/source.html" class="external-link">source()</a></code> frame and reads its <code>filename</code> environment variable.</p></li>
+<code><a href="https://rdrr.io/r/base/source.html" class="external-link">source()</a></code> frame and reads its <code>filename</code> environment variable.</p></li>
 <li><p><strong>CLI argument</strong> — inspects the command-line arguments for a
-    <code>-f</code> or <code>--file=</code> flag (as used by <code>Rscript foo.R</code> or
-    <code>R --slave -f foo.R</code>).</p></li>
+<code>-f</code> or <code>--file=</code> flag (as used by <code>Rscript foo.R</code> or
+<code>R --slave -f foo.R</code>).</p></li>
 </ol><p>Only the <code><a href="https://rdrr.io/r/base/basename.html" class="external-link">basename</a></code> of the resolved path is returned.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p><code><a href="https://rdrr.io/r/base/basename.html" class="external-link">basename</a></code>, <code><a href="https://rdrr.io/r/base/source.html" class="external-link">source</a></code>,
-  <code><a href="https://rdrr.io/r/base/commandArgs.html" class="external-link">commandArgs</a></code></p></div>
+<code><a href="https://rdrr.io/r/base/commandArgs.html" class="external-link">commandArgs</a></code></p></div>
     </div>
 
     <div class="section level2">

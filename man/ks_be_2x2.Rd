@@ -23,33 +23,33 @@ ks_be_2x2(
 \item{response}{Unquoted name of the numeric response column.}
 
 \item{trt}{Unquoted name of the treatment column (factor with exactly
-the two levels named in `test` and `reference`).}
+the two levels named in \code{test} and \code{reference}).}
 
 \item{test, reference}{Character labels of the test and reference
-treatment levels (e.g. `"T"`, `"R"`).}
+treatment levels (e.g. \code{"T"}, \code{"R"}).}
 
 \item{seq, period, subject}{Unquoted names of sequence, period, and
 subject columns.}
 
-\item{log}{Apply `log()` to the response before fitting (default
-`TRUE`, standard for BE on concentration data). Requires all
+\item{log}{Apply \code{log()} to the response before fitting (default
+\code{TRUE}, standard for BE on concentration data). Requires all
 responses positive.}
 
-\item{conf.level}{Confidence level; BE conventionally uses `0.90`.}
+\item{conf.level}{Confidence level; BE conventionally uses \code{0.90}.}
 }
 \value{
-A list with `estimate`, `se`, `df`, `t`, `p.value`, `lcl`,
-  `ucl` (log scale when `log = TRUE`), plus `ratio`, `ratio.lcl`,
-  `ratio.ucl` on the original scale when `log = TRUE`.
+A list with \code{estimate}, \code{se}, \code{df}, \code{t}, \code{p.value}, \code{lcl},
+\code{ucl} (log scale when \code{log = TRUE}), plus \code{ratio}, \code{ratio.lcl},
+\code{ratio.ucl} on the original scale when \code{log = TRUE}.
 }
 \description{
 Fits the standard two-period, two-sequence crossover model
-`response ~ sequence + treatment + period` (subject nested in sequence
-in the random term, `random = ~ seq | subject`) and returns the
+\code{response ~ sequence + treatment + period} (subject nested in sequence
+in the random term, \code{random = ~ seq | subject}) and returns the
 test-minus-reference treatment difference with its confidence interval.
 The sequence main effect absorbs carryover. This is the R twin of the
-SAS `PROC MIXED` bioequivalence analysis in the R tricks article
-(verified: estimate 0.0145, SE 0.0142, df 7, matching SAS `CL=DF=7`).
+SAS \verb{PROC MIXED} bioequivalence analysis in the R tricks article
+(verified: estimate 0.0145, SE 0.0142, df 7, matching SAS \code{CL=DF=7}).
 }
 \examples{
 \dontshow{if (requireNamespace("nlme", quietly = TRUE)) withAutoprint(\{ # examplesIf}

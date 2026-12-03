@@ -13,7 +13,7 @@ ks_xpt_content(file, chunk_size = 5L * 80L * 1024L)
 }
 \value{
 A named list; each element corresponds to one dataset and contains
-  a named integer vector \code{c(start = <1-based pos>, stop = <1-based pos>)}.
+a named integer vector \code{c(start = <1-based pos>, stop = <1-based pos>)}.
 }
 \description{
 Scans the raw bytes of a SAS Transport Version 8 file for member
@@ -33,5 +33,5 @@ this is exceedingly unlikely for practical SDTM files.
 }
 \seealso{
 \code{\link{ks_extract_single_xpt}},
-  \code{\link{ks_batch_load_from_single_xpt}}
+\code{\link{ks_batch_load_from_single_xpt}}
 }

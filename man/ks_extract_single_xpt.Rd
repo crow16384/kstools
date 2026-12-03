@@ -16,7 +16,7 @@ ks_extract_single_xpt(name, file, content)
 }
 \value{
 A \code{\link[tibble]{tibble}} (as returned by
-  \code{\link[haven]{read_xpt}}).
+\code{\link[haven]{read_xpt}}).
 }
 \description{
 Reads a single member from the file by splicing the file-level header
@@ -36,5 +36,5 @@ ae      <- ks_extract_single_xpt("ae", "study.xpt", content)
 }
 \seealso{
 \code{\link{ks_xpt_content}},
-  \code{\link{ks_batch_load_from_single_xpt}}
+\code{\link{ks_batch_load_from_single_xpt}}
 }

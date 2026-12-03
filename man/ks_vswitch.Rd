@@ -10,24 +10,24 @@ ks_vswitch(.x, ..., .na = NULL, .default = NULL)
 \item{.x}{A vector of lookup keys (character, factor, or numeric;
 coerced with \code{as.character()} for matching).}
 
-\item{...}{Named values of a **single common type** — the names are keys,
-the values are results. `vapply()` errors when the types disagree.}
+\item{...}{Named values of a \strong{single common type} — the names are keys,
+the values are results. \code{vapply()} errors when the types disagree.}
 
-\item{.na}{Value returned where `x` is `NA`; defaults to an `NA` of the
-same type as the first value of `...`.}
+\item{.na}{Value returned where \code{x} is \code{NA}; defaults to an \code{NA} of the
+same type as the first value of \code{...}.}
 
-\item{.default}{Value returned for keys present in `x` but absent from
-`...`; defaults to an `NA` of the same type as the first value of `...`.}
+\item{.default}{Value returned for keys present in \code{x} but absent from
+\code{...}; defaults to an \code{NA} of the same type as the first value of \code{...}.}
 }
 \value{
-A vector the same length as `.x` with the storage type of the
-  values in `...`.  The key argument is named `.x` (leading dot) so
-  that bare case names like `x = ...` in dots cannot collide with it.
+A vector the same length as \code{.x} with the storage type of the
+values in \code{...}.  The key argument is named \code{.x} (leading dot) so
+that bare case names like \code{x = ...} in dots cannot collide with it.
 }
 \description{
-Looks up each element of `x` among the named values of `...` — a
-`switch()` that works on a whole vector at once, like SAS
-`select(when ...)` or a format-driven recode.
+Looks up each element of \code{x} among the named values of \code{...} — a
+\code{switch()} that works on a whole vector at once, like SAS
+\verb{select(when ...)} or a format-driven recode.
 }
 \examples{
 ks_vswitch(c("a", "b", "a", NA, "zz"), a = 10L, b = 20L)

@@ -22,10 +22,10 @@ single AUC across the whole dataset.}
 }
 \value{
 \itemize{
-    \item When \code{by = NULL}: a single numeric value.
-    \item When \code{by} is provided: a \code{data.frame} with one row
-      per group and an \code{AUC} column appended to the grouping columns.
-  }
+\item When \code{by = NULL}: a single numeric value.
+\item When \code{by} is provided: a \code{data.frame} with one row
+per group and an \code{AUC} column appended to the grouping columns.
+}
 }
 \description{
 Computes AUC from concentration–time data using the linear or

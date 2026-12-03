@@ -45,18 +45,18 @@ ks_desc_coded(
 
 - id:
 
-  \<\[\`data-masking\`\]\[dplyr::dplyr_data_masking\]\> Bare name of the
-  column holding the unique subject identifier.
+  \<[`data-masking`](https://dplyr.tidyverse.org/reference/dplyr_data_masking.html)\>
+  Bare name of the column holding the unique subject identifier.
 
 - l1:
 
-  \<\[\`data-masking\`\]\[dplyr::dplyr_data_masking\]\> Bare name of the
-  top-level code column (e.g. `meddra_soc`).
+  \<[`data-masking`](https://dplyr.tidyverse.org/reference/dplyr_data_masking.html)\>
+  Bare name of the top-level code column (e.g. `meddra_soc`).
 
 - l2:
 
-  \<\[\`data-masking\`\]\[dplyr::dplyr_data_masking\]\> Bare name of the
-  lower-level code column (e.g. `meddra_pt`).
+  \<[`data-masking`](https://dplyr.tidyverse.org/reference/dplyr_data_masking.html)\>
+  Bare name of the lower-level code column (e.g. `meddra_pt`).
 
 - tot_label:
 

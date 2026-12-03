@@ -23,14 +23,14 @@ is used.}
 \value{
 A list with:
 \describe{
-  \item{design}{Data frame of Williams sequences by period.}
-  \item{schedule}{Data frame of randomized subject assignments.}
-  \item{seed}{Seed used.}
-  \item{seed_generated}{Logical; \code{TRUE} when seed was auto-generated.}
-  \item{n_sequences}{Number of unique sequences.}
-  \item{block_num}{Number of full randomization blocks used.}
-  \item{sample_size_warning}{Logical; \code{TRUE} when
-    \code{sample_size} is not a multiple of \code{n_sequences}.}
+\item{design}{Data frame of Williams sequences by period.}
+\item{schedule}{Data frame of randomized subject assignments.}
+\item{seed}{Seed used.}
+\item{seed_generated}{Logical; \code{TRUE} when seed was auto-generated.}
+\item{n_sequences}{Number of unique sequences.}
+\item{block_num}{Number of full randomization blocks used.}
+\item{sample_size_warning}{Logical; \code{TRUE} when
+\code{sample_size} is not a multiple of \code{n_sequences}.}
 }
 }
 \description{

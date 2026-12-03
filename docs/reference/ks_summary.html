@@ -90,15 +90,15 @@ are keyword-only arguments (they must always be named).</p></dd>
 
 <dt id="arg-extras">extras<a class="anchor" aria-label="anchor" href="#arg-extras"></a></dt>
 <dd><p>An optional <strong>named list</strong> of functions for additional
-  per-group statistics.  Each function is called as
-  <code>f(x, na.rm = na.rm)</code> where <code>x</code> is the numeric vector of
-  <code>var</code> for that group.  Each function must return a single scalar
-  value.  The list names become column names in the result.</p>
+per-group statistics.  Each function is called as
+<code>f(x, na.rm = na.rm)</code> where <code>x</code> is the numeric vector of
+<code>var</code> for that group.  Each function must return a single scalar
+value.  The list names become column names in the result.</p>
 <p>Example: <code>extras = list(mad = stats::mad, sem = function(x, na.rm)
   sd(x, na.rm = na.rm) / sqrt(sum(!is.na(x))))</code></p>
 <p>Names that clash with built-in columns (<code>n</code>, <code>mean</code>,
-  <code>sd</code>, <code>cv</code>, <code>median</code>, <code>q1</code>, <code>q3</code>, <code>min</code>,
-  <code>max</code>, <code>p.chg</code>, <code>NUMDEC</code>) will raise an error.</p></dd>
+<code>sd</code>, <code>cv</code>, <code>median</code>, <code>q1</code>, <code>q3</code>, <code>min</code>,
+<code>max</code>, <code>p.chg</code>, <code>NUMDEC</code>) will raise an error.</p></dd>
 
 
 <dt id="arg-numdec">numdec<a class="anchor" aria-label="anchor" href="#arg-numdec"></a></dt>
@@ -112,10 +112,10 @@ to suppress.</p></dd>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A tibble with one row per group and columns <code>n</code>,
-  <code>mean</code>, <code>sd</code>, <code>median</code>, <code>q1</code>,
-  <code>q3</code>, <code>min</code>, <code>max</code>, any <code>extras</code> columns,
-  <code>cv</code>, (if <code>numdec = TRUE</code>) <code>NUMDEC</code>, and
-  (if <code>p.change = TRUE</code>) <code>p.chg</code>.</p>
+<code>mean</code>, <code>sd</code>, <code>median</code>, <code>q1</code>,
+<code>q3</code>, <code>min</code>, <code>max</code>, any <code>extras</code> columns,
+<code>cv</code>, (if <code>numdec = TRUE</code>) <code>NUMDEC</code>, and
+(if <code>p.change = TRUE</code>) <code>p.chg</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
@@ -127,7 +127,7 @@ Set that option in <code class="file">.Rprofile</code> to change the algorithm g
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p><code><a href="ks_q1.html">ks_q1</a></code>, <code><a href="ks_q3.html">ks_q3</a></code>,
-  <code><a href="ks_get_numdec.html">ks_get_numdec</a></code></p></div>
+<code><a href="ks_get_numdec.html">ks_get_numdec</a></code></p></div>
     </div>
 
     <div class="section level2">

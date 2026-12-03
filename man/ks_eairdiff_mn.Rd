@@ -15,9 +15,9 @@ ks_eairdiff_mn(n1, n2, T1, T2, alpha = 0.05)
 }
 \value{
 A matrix with one row per input pair and three named columns:
-  \code{delta} (point estimate), \code{lcl} (lower bound),
-  \code{ucl} (upper bound).  Bounds are \code{NA} when the score
-  equation has fewer than two roots in \code{(-1, 1)}.
+\code{delta} (point estimate), \code{lcl} (lower bound),
+\code{ucl} (upper bound).  Bounds are \code{NA} when the score
+equation has fewer than two roots in \code{(-1, 1)}.
 }
 \description{
 Computes the difference (Test \eqn{-} Control) of two exposure-adjusted
@@ -61,9 +61,9 @@ ks_eairdiff_mn(n1 = 10, n2 = 5, T1 = 100, T2 = 100, alpha = 0.10)
 }
 \references{
 Miettinen O, Nurminen M (1985). Comparative analysis of two rates.
-  \emph{Statistics in Medicine}, 4(2), 213–226.
+\emph{Statistics in Medicine}, 4(2), 213–226.
 }
 \seealso{
 \code{\link{ks_eairdiff_strata_mn}},
-  \code{\link[rootSolve]{uniroot.all}}
+\code{\link[rootSolve]{uniroot.all}}
 }

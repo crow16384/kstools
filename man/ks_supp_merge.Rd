@@ -25,7 +25,7 @@ with \code{""}.  Default \code{FALSE}.}
 }
 \value{
 The \code{primary} data frame with SUPP variables added as new
-  columns.
+columns.
 }
 \description{
 Transposes a SUPP-- dataset from long (one row per variable) to wide and
@@ -34,15 +34,15 @@ left-joins it onto the primary domain using the appropriate key columns.
 \details{
 The merge strategy depends on \code{IDVAR}/\code{IDVARVAL}:
 \describe{
-  \item{\strong{Subject-level} (\code{noid = TRUE})}{All
-    \code{IDVAR}/\code{IDVARVAL} are blank. The join key is
-    \code{STUDYID + USUBJID}.}
-  \item{\strong{Record-level} (\code{noid = FALSE})}{Each row in the SUPP
-    is tied to a specific record in the primary domain.  \code{IDVAR}
-    names the primary domain variable (e.g. \code{EXSEQ}) and
-    \code{IDVARVAL} holds its value.  When multiple distinct
-    \code{IDVAR} values are present, each is processed in a separate
-    join pass.}
+\item{\strong{Subject-level} (\code{noid = TRUE})}{All
+\code{IDVAR}/\code{IDVARVAL} are blank. The join key is
+\code{STUDYID + USUBJID}.}
+\item{\strong{Record-level} (\code{noid = FALSE})}{Each row in the SUPP
+is tied to a specific record in the primary domain.  \code{IDVAR}
+names the primary domain variable (e.g. \code{EXSEQ}) and
+\code{IDVARVAL} holds its value.  When multiple distinct
+\code{IDVAR} values are present, each is processed in a separate
+join pass.}
 }
 
 If \code{get_labels = TRUE} and the primary domain was loaded via

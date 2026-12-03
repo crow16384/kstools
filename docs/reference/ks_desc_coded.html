@@ -6,9 +6,9 @@ The function counts distinct subjects (n) and total events (e)
 at three levels:
 Overall total — subjects with at least one record.
 Level-1 total (e.g. SOC) — subjects in that top-level
-        group.
+group.
 Level-2 detail (e.g. PT) — subjects with that specific
-        lower-level code.
+lower-level code.
 
 
 The function returns raw counts only; apply ks_n_pct to
@@ -24,9 +24,9 @@ The function counts distinct subjects (n) and total events (e)
 at three levels:
 Overall total — subjects with at least one record.
 Level-1 total (e.g. SOC) — subjects in that top-level
-        group.
+group.
 Level-2 detail (e.g. PT) — subjects with that specific
-        lower-level code.
+lower-level code.
 
 
 The function returns raw counts only; apply ks_n_pct to
@@ -81,9 +81,9 @@ events, medical history) or ATC group / drug (medications).</p>
 <p>The function counts distinct subjects (<code>n</code>) and total events (<code>e</code>)
 at three levels:</p><ol><li><p><strong>Overall total</strong> — subjects with at least one record.</p></li>
 <li><p><strong>Level-1 total</strong> (e.g. SOC) — subjects in that top-level
-        group.</p></li>
+group.</p></li>
 <li><p><strong>Level-2 detail</strong> (e.g. PT) — subjects with that specific
-        lower-level code.</p></li>
+lower-level code.</p></li>
 </ol><p>The function returns raw counts only; apply <code><a href="ks_n_pct.html">ks_n_pct</a></code> to
 the <code>n</code> column afterwards to produce formatted <code>"n (pct%)"</code>
 strings.  Rows where <code>&lt;l2&gt;</code> is <code>NA</code> are header / SOC-total rows
@@ -114,17 +114,17 @@ row per event, not one row per subject).</p></dd>
 
 
 <dt id="arg-id">id<a class="anchor" aria-label="anchor" href="#arg-id"></a></dt>
-<dd><p>&lt;[`data-masking`][dplyr::dplyr_data_masking]&gt; Bare name of the
+<dd><p>&lt;<code><a href="https://dplyr.tidyverse.org/reference/dplyr_data_masking.html" class="external-link">data-masking</a></code>&gt; Bare name of the
 column holding the unique subject identifier.</p></dd>
 
 
 <dt id="arg-l-">l1<a class="anchor" aria-label="anchor" href="#arg-l-"></a></dt>
-<dd><p>&lt;[`data-masking`][dplyr::dplyr_data_masking]&gt; Bare name of the
+<dd><p>&lt;<code><a href="https://dplyr.tidyverse.org/reference/dplyr_data_masking.html" class="external-link">data-masking</a></code>&gt; Bare name of the
 top-level code column (e.g. <code>meddra_soc</code>).</p></dd>
 
 
 <dt id="arg-l-">l2<a class="anchor" aria-label="anchor" href="#arg-l-"></a></dt>
-<dd><p>&lt;[`data-masking`][dplyr::dplyr_data_masking]&gt; Bare name of the
+<dd><p>&lt;<code><a href="https://dplyr.tidyverse.org/reference/dplyr_data_masking.html" class="external-link">data-masking</a></code>&gt; Bare name of the
 lower-level code column (e.g. <code>meddra_pt</code>).</p></dd>
 
 
@@ -136,25 +136,25 @@ column for the overall-total row.  Default: <code>"Total subjects"</code>.</p></
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A <code><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></code> with one row per display line,
-  ordered by top-level code then lower-level code:</p><dl><dt><code>ord0</code>, <code>ord</code></dt>
+ordered by top-level code then lower-level code:</p><dl><dt><code>ord0</code>, <code>ord</code></dt>
 <dd><p>Integer sort keys.
-    <code>ord0 = 1</code> / <code>ord = 1</code>: overall total;
-    <code>ord0 = 2</code> / <code>ord = 2</code>: level-1 (SOC) total;
-    <code>ord0 = 2</code> / <code>ord = 3</code>: level-2 (PT) detail row.</p></dd>
+<code>ord0 = 1</code> / <code>ord = 1</code>: overall total;
+<code>ord0 = 2</code> / <code>ord = 2</code>: level-1 (SOC) total;
+<code>ord0 = 2</code> / <code>ord = 3</code>: level-2 (PT) detail row.</p></dd>
 
-  <dt><code>&lt;l1 name&gt;</code></dt>
+<dt><code>&lt;l1 name&gt;</code></dt>
 <dd><p>Top-level code value. Contains <code>tot_label</code>
-    for the overall-total row; the SOC name for all other rows.</p></dd>
+for the overall-total row; the SOC name for all other rows.</p></dd>
 
-  <dt><code>&lt;l2 name&gt;</code></dt>
+<dt><code>&lt;l2 name&gt;</code></dt>
 <dd><p>Lower-level code value. <code>NA</code> for
-    overall-total and level-1-total rows (these are the bold / header
-    rows); PT name for detail rows.</p></dd>
+overall-total and level-1-total rows (these are the bold / header
+rows); PT name for detail rows.</p></dd>
 
-  <dt><code>n</code></dt>
+<dt><code>n</code></dt>
 <dd><p>Distinct subject count for the group.</p></dd>
 
-  <dt><code>e</code></dt>
+<dt><code>e</code></dt>
 <dd><p>Event count (number of source rows for the group).</p></dd>
 
 
@@ -162,7 +162,7 @@ column for the overall-total row.  Default: <code>"Total subjects"</code>.</p></
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p><code><a href="ks_n_pct.html">ks_n_pct</a></code> for formatting <code>n</code> as
-  <code>"n (pct%)"</code> once the population size is known.</p></div>
+<code>"n (pct%)"</code> once the population size is known.</p></div>
     </div>
 
     <div class="section level2">

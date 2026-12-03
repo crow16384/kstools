@@ -12,37 +12,37 @@ ks_n_pct(n, totals, na.rep = NA_character_)
 
 \item{totals}{Numeric denominator(s).
 \itemize{
-  \item \emph{numeric method}: a scalar or a numeric vector recycled
-    against \code{n}.
-  \item \emph{data.frame method}: a \strong{named} numeric vector whose
-    names must match column names present in \code{n}.
+\item \emph{numeric method}: a scalar or a numeric vector recycled
+against \code{n}.
+\item \emph{data.frame method}: a \strong{named} numeric vector whose
+names must match column names present in \code{n}.
 }}
 
 \item{na.rep}{Replacement string for \code{NA} counts.
 \itemize{
-  \item \code{NA_character_} (default): propagate \code{NA} in the
-    output.
-  \item Any character string, e.g. \code{""} or
-    \code{"0 (\  0.0\%)"}: substitute missing counts with that string.
+\item \code{NA_character_} (default): propagate \code{NA} in the
+output.
+\item Any character string, e.g. \code{""} or
+\code{"0 (\  0.0\%)"}: substitute missing counts with that string.
 }}
 }
 \value{
 \itemize{
-    \item \emph{numeric method}: a character vector of the same length as
-      \code{n}.
-    \item \emph{data.frame method}: the input \code{data.frame} with the
-      named count columns replaced by formatted character strings; all
-      other columns are unchanged.
-  }
+\item \emph{numeric method}: a character vector of the same length as
+\code{n}.
+\item \emph{data.frame method}: the input \code{data.frame} with the
+named count columns replaced by formatted character strings; all
+other columns are unchanged.
+}
 }
 \description{
 Produces formatted \code{"n (xx.x\%)"} strings from absolute counts and
 denominators.  An S3 generic dispatching on the class of \code{n}:
 \itemize{
-  \item \strong{numeric method} — formats a single vector of counts.
-  \item \strong{data.frame method} — formats one or more named count
-    columns inside a \code{data.frame} or \code{tibble} simultaneously,
-    leaving all other columns unchanged.
+\item \strong{numeric method} — formats a single vector of counts.
+\item \strong{data.frame method} — formats one or more named count
+columns inside a \code{data.frame} or \code{tibble} simultaneously,
+leaving all other columns unchanged.
 }
 }
 \details{

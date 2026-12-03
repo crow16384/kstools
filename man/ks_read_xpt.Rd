@@ -9,34 +9,34 @@ ks_read_xpt(file, convert_dates = TRUE, warn = TRUE, n_threads = NULL)
 \arguments{
 \item{file}{Path to a SAS XPORT file.}
 
-\item{convert_dates}{Logical. If `TRUE` (default), columns formatted as
-SAS dates or datetimes are converted to R `Date` / `POSIXct`. If `FALSE`,
+\item{convert_dates}{Logical. If \code{TRUE} (default), columns formatted as
+SAS dates or datetimes are converted to R \code{Date} / \code{POSIXct}. If \code{FALSE},
 such columns are returned as numeric SAS day / second values.}
 
-\item{warn}{Logical. If `TRUE` (default), parser warnings are emitted via
-[cli::cli_warn].}
+\item{warn}{Logical. If \code{TRUE} (default), parser warnings are emitted via
+\link[cli:cli_warn]{cli::cli_warn}.}
 
-\item{n_threads}{Integer or `NULL`. Number of decoder threads to use.
-`NULL` (default) selects `max(1, parallel::detectCores() - 1)`. Set to
-`1L` for fully deterministic single-threaded decoding.}
+\item{n_threads}{Integer or \code{NULL}. Number of decoder threads to use.
+\code{NULL} (default) selects \code{max(1, parallel::detectCores() - 1)}. Set to
+\code{1L} for fully deterministic single-threaded decoding.}
 }
 \value{
 A tibble for a single-member file, or a named list of tibbles for
-  a multi-member file.
+a multi-member file.
 }
 \description{
 Reads a SAS XPORT v5 or v8/v9 file using a built-in C++ parser. Variable
 labels, formats, and informats are preserved as column attributes
-(`"label"`, `"format.sas"`, `"sas.informat"`). Multi-member files are
+(\code{"label"}, \code{"format.sas"}, \code{"sas.informat"}). Multi-member files are
 returned as a named list of tibbles, one per dataset.
 }
 \details{
 Date and datetime conversion, when enabled, applies the SAS-to-R epoch
 shift of 3653 days (315,619,200 seconds) and assigns the appropriate
-`Date` / `POSIXct` class to columns whose SAS format is recognised as a
+\code{Date} / \code{POSIXct} class to columns whose SAS format is recognised as a
 date or datetime format.
 }
 \seealso{
-[ks_write_xpt()], [ks_xpt_labels()], [ks_xpt_formats()],
-  [ks_set_labels()], [ks_set_formats()]
+\code{\link[=ks_write_xpt]{ks_write_xpt()}}, \code{\link[=ks_xpt_labels]{ks_xpt_labels()}}, \code{\link[=ks_xpt_formats]{ks_xpt_formats()}},
+\code{\link[=ks_set_labels]{ks_set_labels()}}, \code{\link[=ks_set_formats]{ks_set_formats()}}
 }

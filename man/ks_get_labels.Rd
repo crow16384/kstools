@@ -12,9 +12,9 @@ ks_get_labels(x)
 \value{
 A \code{\link[tibble]{tibble}} with columns:
 \describe{
-  \item{var}{Character. Column name taken from \code{names(x)}.}
-  \item{label}{Character. Value of the \code{"label"} attribute, or
-    \code{NA} if absent.}
+\item{var}{Character. Column name taken from \code{names(x)}.}
+\item{label}{Character. Value of the \code{"label"} attribute, or
+\code{NA} if absent.}
 }
 }
 \description{

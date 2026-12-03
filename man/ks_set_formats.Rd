@@ -10,14 +10,14 @@ ks_set_formats(data, formats)
 \item{data}{A data frame or tibble.}
 
 \item{formats}{Named character vector. Names are column names; values are
-SAS format strings (e.g. `"DATE9."`, `"F8.2"`, `"$20."`).}
+SAS format strings (e.g. \code{"DATE9."}, \code{"F8.2"}, \code{"$20."}).}
 }
 \value{
-The input `data` with `"format.sas"` attributes updated.
+The input \code{data} with \code{"format.sas"} attributes updated.
 }
 \description{
-Sets the `"format.sas"` attribute of selected columns from a named character vector.
+Sets the \code{"format.sas"} attribute of selected columns from a named character vector.
 }
 \seealso{
-[ks_xpt_formats()], [ks_set_labels()]
+\code{\link[=ks_xpt_formats]{ks_xpt_formats()}}, \code{\link[=ks_set_labels]{ks_set_labels()}}
 }
