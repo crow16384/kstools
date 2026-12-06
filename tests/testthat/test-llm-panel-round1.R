@@ -146,7 +146,7 @@ test_that("A7: ks_roc rejects non-numeric predictors with a clear error", {
   expect_error(ks_roc(d2, var = "s", response = "y"), "must be numeric")
 })
 
-test_that("A8: numeric variable with storageWidth != 8 is rejected, not garbage", {
+test_that("A8: numeric variable with an invalid storage width is rejected", {
   skip_on_cran()
   tmp <- tempfile(fileext = ".xpt")
   on.exit(unlink(tmp), add = TRUE)
@@ -170,12 +170,12 @@ test_that("A8: numeric variable with storageWidth != 8 is rejected, not garbage"
   expect_equal(as.integer(bytes[off - 2L]), 8L)   # storageWidth lo = 8
 
   bytes[off - 3L] <- as.raw(0x00)
-  bytes[off - 2L] <- as.raw(0x04)                 # claim storageWidth 4
+  bytes[off - 2L] <- as.raw(0x09)                 # claim storageWidth 9
   bad <- tempfile(fileext = ".xpt")
   on.exit(unlink(bad), add = TRUE)
   writeBin(bytes, bad)
   expect_error(suppressWarnings(ks_read_xpt(bad, warn = FALSE)),
-               "must be exactly 8 bytes")
+               "must be 3 to 8 bytes")
 })
 
 test_that("A3: ks_impute_dtc rejects out-of-range components instead of rolling over", {

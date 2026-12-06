@@ -49,6 +49,11 @@ attributes (\code{"label"}, \code{"format.sas"}) or the optional \code{labels} /
 \details{
 Date and datetime conversion, when enabled, applies the R-to-SAS epoch
 shift to columns of class \code{Date} or \code{POSIXct}.
+
+SAS special numeric missings (\code{._}, \code{.A} through \code{.Z}) can be supplied
+via \code{"sas.missing.tag"} or tagged NAs from haven. For the attribute, use a
+character vector with one entry per row and \code{""} or \code{NA} for untagged
+rows. Conflicting tags cause an error.
 }
 \seealso{
 \code{\link[=ks_read_xpt]{ks_read_xpt()}}

@@ -214,6 +214,9 @@ XptWriter::XptWriter(const std::string &path, const XptSchema &schema,
     if (opts_.version != 5 && opts_.version != 8) {
         throw std::runtime_error("WriteOptions.version must be 5 or 8");
     }
+    if (schema_.rowCount > static_cast<std::size_t>(std::numeric_limits<int>::max())) {
+        throw std::runtime_error("Observation count exceeds the R data frame row limit");
+    }
 
     rowLen_ = 0;
     for (auto &v : schema_.variables) {
@@ -396,11 +399,15 @@ void XptWriter::writeFileHeader() {
         }
     }
 
-    // OBS / OBSV8 header
-    {
-        std::array<int, 6> nums = {0, 0, 0, 0, 0, 0};
-        writeRec(makeHeaderRecord(opts_.version == 8 ? std::string_view{"OBSV8"}
-                                                       : std::string_view{"OBS"}, nums));
+    if (opts_.version == 8) {
+        auto obs = makeHeaderRecord("OBSV8", {});
+        std::fill(obs.begin() + kObsV8CountOffset, obs.end(), 0x20);
+        const auto count = std::to_string(schema_.rowCount);
+        std::copy_backward(count.begin(), count.end(),
+                           obs.begin() + kObsV8CountOffset + kObsV8CountWidth);
+        writeRec(obs);
+    } else {
+        writeRec(makeHeaderRecord("OBS", {}));
     }
 }
 

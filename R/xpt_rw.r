@@ -5,6 +5,14 @@
 #' (`"label"`, `"format.sas"`, `"sas.informat"`). Multi-member files are
 #' returned as a named list of tibbles, one per dataset.
 #'
+#' Dataset labels are stored in the tibble's `"label"` attribute. SAS special
+#' numeric missings are returned as `NA` with their codes in the column's
+#' `"sas.missing.tag"` attribute. An invalid member causes the read to fail.
+#'
+#' V8 files with an observation count preserve all rows. In V5 and older
+#' files with no usable observation count, trailing rows consisting entirely
+#' of spaces are interpreted as record padding.
+#'
 #' Date and datetime conversion, when enabled, applies the SAS-to-R epoch
 #' shift of 3653 days (315,619,200 seconds) and assigns the appropriate
 #' `Date` / `POSIXct` class to columns whose SAS format is recognised as a
@@ -66,6 +74,11 @@ ks_read_xpt <- function(file, convert_dates = TRUE, warn = TRUE, n_threads = NUL
 #'
 #' Date and datetime conversion, when enabled, applies the R-to-SAS epoch
 #' shift to columns of class `Date` or `POSIXct`.
+#'
+#' SAS special numeric missings (`._`, `.A` through `.Z`) can be supplied
+#' via `"sas.missing.tag"` or tagged NAs from haven. For the attribute, use a
+#' character vector with one entry per row and `""` or `NA` for untagged
+#' rows. Conflicting tags cause an error.
 #'
 #' @param data A data frame.
 #' @param file Output path.
@@ -173,21 +186,23 @@ ks_write_xpt <- function(data,
                  "Truncate the data explicitly before writing."))
 
   dest <- path.expand(file)
-  tryCatch(
-    .rcpp_write_xpt(data,
-                    dest,
-                    as.integer(version),
-                    isTRUE(convert_dates),
-                    ds_name,
-                    ds_label,
-                    labels,
-                    formats),
-    error = function(e) {
-      ## A failed write leaves a truncated/partial transport file behind;
-      ## remove it so downstream steps cannot pick up a corrupt artifact.
-      unlink(dest)
-      stop(e)
-    }
-  )
+  # Stage the file in the same directory so a failed write preserves any
+  # existing destination and a successful write can replace it atomically.
+  if (file.exists(dest)) {
+    dest <- normalizePath(dest, mustWork = TRUE)
+    if (dir.exists(dest) || file.access(dest, 2L) != 0L)
+      cli::cli_abort("Cannot write XPT destination: {.path {dest}}.")
+    mode <- file.info(dest, extra_cols = FALSE)$mode
+  } else {
+    mode <- NA
+  }
+  staging <- tempfile(".kstools-xpt-", tmpdir = dirname(dest))
+  on.exit(unlink(staging), add = TRUE)
+  if (!is.na(mode) && (!file.create(staging) || !Sys.chmod(staging, mode, use_umask = FALSE)))
+    cli::cli_abort("Cannot prepare XPT destination: {.path {dest}}.")
+  .rcpp_write_xpt(data, staging, as.integer(version), isTRUE(convert_dates),
+                  ds_name, ds_label, labels, formats)
+  if (!file.rename(staging, dest))
+    cli::cli_abort("Cannot replace XPT destination: {.path {dest}}.")
   invisible(file)
 }

@@ -6,6 +6,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
+#include <limits>
 #include <span>
 #include <sstream>
 #include <string>
@@ -130,6 +131,7 @@ private:
         error = "header name is empty";
         return false;
     }
+    if (header.name == "OBSV8") return true;  // A single 15-byte count field.
 
     const std::size_t numbersStart = kPrefix.size() + 8 + kMiddle.size();
     for (std::size_t i = 0; i < header.numbers.size(); ++i) {
@@ -236,12 +238,6 @@ private:
         error = "unexpected EOF while aligning after LABELV8 section";
         return false;
     }
-    HeaderRecord obs;
-    if (!readHeaderRecord(cur, obs, error)) return false;
-    if (obs.name != "OBSV8") {
-        error = "expected OBSV8 after LABELV8 section";
-        return false;
-    }
     return true;
 }
 
@@ -274,12 +270,37 @@ private:
         error = "unexpected EOF while aligning after LABELV9 section";
         return false;
     }
-    HeaderRecord obs;
-    if (!readHeaderRecord(cur, obs, error)) return false;
-    if (obs.name != "OBSV8") {
-        error = "expected OBSV8 after LABELV9 section";
+    return true;
+}
+
+bool setObservationExtent(std::string_view fields, const std::uint8_t *data,
+                          XptSchema &schema, std::string &error) {
+    const auto count = trimBothSpacesView(fields.substr(0, kObsV8CountWidth));
+    const auto trailing = fields.substr(kObsV8CountWidth);
+    std::size_t n = 0;
+    const auto parsed = std::from_chars(count.data(), count.data() + count.size(), n);
+    if (parsed.ec != std::errc{} || parsed.ptr != count.data() + count.size() ||
+        trailing.find_first_not_of(' ') != std::string_view::npos ||
+        n > static_cast<std::size_t>(std::numeric_limits<int>::max())) {
+        error = "invalid OBSV8 observation count";
         return false;
     }
+
+    const std::size_t available = schema.dataEnd - schema.dataOffset;
+    const std::size_t rowLen = schema.rowLen;
+    if ((rowLen == 0 && n != 0) || (rowLen != 0 && n > available / rowLen)) {
+        error = "OBSV8 observation count exceeds the member data size";
+        return false;
+    }
+    const std::size_t dataBytes = n * rowLen;
+    const std::size_t padding = (kRecordLen - dataBytes % kRecordLen) % kRecordLen;
+    const std::size_t end = schema.dataOffset + dataBytes;
+    if (available - dataBytes != padding || !isBlankRow(data + end, padding)) {
+        error = "OBSV8 observation count does not match the member data and padding";
+        return false;
+    }
+    schema.rowCount = n;
+    schema.dataEnd = end;
     return true;
 }
 
@@ -316,9 +337,8 @@ bool parseSchema(const std::uint8_t *data,
     schema.fileSize = size;
 
     // Single-member files start with the LIBRARY/LIBV8 prelude (3 records, 240 B)
-    // followed by the MEMBER/MEMBV8 record. Multi-member callers point us
-    // directly at the MEMBER record and hand us the version separately via
-    // schema.version (set non-zero before calling).
+    // followed by the MEMBER/MEMBV8 record. For subsequent members the
+    // caller points directly at the MEMBER/MEMBV8 record.
     Cursor cur(data, size, memberPrefixOffset);
 
     bool sawLibraryPrelude = false;
@@ -427,11 +447,11 @@ bool parseSchema(const std::uint8_t *data,
               << "; treating non-2 as numeric";
             schema.warnings.push_back(w.str());
         }
-        if (!v.isString && v.storageWidth != 8) {
+        if (!v.isString && (v.storageWidth < 3 || v.storageWidth > 8)) {
             std::ostringstream e;
             e << "numeric variable index " << (i + 1)
               << " has storageWidth=" << v.storageWidth
-              << " (XPORT numeric variables must be exactly 8 bytes)";
+              << " (XPORT numeric variables must be 3 to 8 bytes)";
             error = e.str();
             return false;
         }
@@ -454,14 +474,15 @@ bool parseSchema(const std::uint8_t *data,
             return false;
         }
     } else {
-        if (post.name == "OBSV8") {
-            // ready for data
-        } else if (post.name == "LABELV8") {
+        if (post.name == "LABELV8") {
             if (!parseLabelV8Section(cur, schema, post.numbers[0], error)) return false;
+            if (!readHeaderRecord(cur, post, error)) return false;
         } else if (post.name == "LABELV9") {
             if (!parseLabelV9Section(cur, schema, post.numbers[0], error)) return false;
-        } else {
-            error = "expected OBSV8/LABELV8/LABELV9 header, found: " + post.name;
+            if (!readHeaderRecord(cur, post, error)) return false;
+        }
+        if (post.name != "OBSV8") {
+            error = "expected OBSV8 header, found: " + post.name;
             return false;
         }
     }
@@ -481,12 +502,18 @@ bool parseSchema(const std::uint8_t *data,
     // range of this member.
     schema.dataEnd = size;
 
-    // Strip trailing all-space records from the row-count tally.
-    schema.trailingBlankRows = countTrailingBlankRows(data, schema.dataOffset, schema.dataEnd, rowLen);
+    if (post.name == "OBSV8") {
+        const auto fields = std::string_view(post.raw).substr(kObsV8CountOffset);
+        // Distinguish an explicit zero count from the placeholder headers
+        // used by older kstools releases and shown in the SAS layout.
+        if (fields != "    0    0    0    0    0    0  " &&
+            fields != "000000000000000000000000000000  ") {
+            return setObservationExtent(fields, data, schema, error);
+        }
+    }
 
-    if (rowLen == 0) {
-        schema.rowCount = 0;
-    } else {
+    // V5 and placeholder OBSV8 headers have no usable observation count.
+    if (rowLen != 0) {
         const std::size_t totalBytes = schema.dataEnd - schema.dataOffset;
         const std::size_t fullRows = totalBytes / rowLen;
         const std::size_t trailingPartial = totalBytes - fullRows * rowLen;
@@ -496,7 +523,11 @@ bool parseSchema(const std::uint8_t *data,
               << " trailing byte(s) after row parsing (likely record padding)";
             schema.warnings.push_back(w.str());
         }
-        schema.rowCount = fullRows - schema.trailingBlankRows;
+        schema.rowCount = fullRows - countTrailingBlankRows(data, schema.dataOffset, size, rowLen);
+        if (schema.rowCount > static_cast<std::size_t>(std::numeric_limits<int>::max())) {
+            error = "observation count exceeds the R data frame row limit";
+            return false;
+        }
         // Adjust dataEnd to exclude the stripped trailing blanks so the row
         // decoder treats the file as ending exactly at row N.
         schema.dataEnd = schema.dataOffset + schema.rowCount * rowLen;

@@ -1,3 +1,13 @@
+# kstools 0.6.4
+
+## Bug fixes
+
+- `ks_read_xpt()` accepts abbreviated SAS numeric fields, returns dataset
+  labels, and reports corrupt members as errors. V8 reads and writes preserve
+  the observation count, including trailing blank rows.
+- `ks_write_xpt()` preserves SAS special numeric missing codes from
+  `sas.missing.tag` and haven tagged NAs.
+
 # kstools 0.6.3
 
 ## Enhancements

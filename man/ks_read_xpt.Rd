@@ -31,6 +31,14 @@ labels, formats, and informats are preserved as column attributes
 returned as a named list of tibbles, one per dataset.
 }
 \details{
+Dataset labels are stored in the tibble's \code{"label"} attribute. SAS special
+numeric missings are returned as \code{NA} with their codes in the column's
+\code{"sas.missing.tag"} attribute. An invalid member causes the read to fail.
+
+V8 files with an observation count preserve all rows. In V5 and older
+files with no usable observation count, trailing rows consisting entirely
+of spaces are interpreted as record padding.
+
 Date and datetime conversion, when enabled, applies the SAS-to-R epoch
 shift of 3653 days (315,619,200 seconds) and assigns the appropriate
 \code{Date} / \code{POSIXct} class to columns whose SAS format is recognised as a

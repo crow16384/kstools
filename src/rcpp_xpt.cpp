@@ -18,6 +18,7 @@
 
 #include <algorithm>
 #include <atomic>
+#include <bit>
 #include <cmath>
 #include <cstdint>
 #include <cstring>
@@ -314,6 +315,7 @@ SEXP buildColumns(const cxpt::MappedFile &mf,
     cols.attr("names") = names;
     cols.attr("class") = "data.frame";
     cols.attr("row.names") = IntegerVector::create(NA_INTEGER, -static_cast<int>(nrow));
+    if (!schema.fileLabel.empty()) cols.attr("label") = schema.fileLabel;
     return cols;
 }
 
@@ -356,6 +358,60 @@ std::string lookupNamed(SEXP namedVec, const std::string &key) {
         }
     }
     return "";
+}
+
+char sasMissingTag(unsigned char tag) noexcept {
+    if (tag >= 'a' && tag <= 'z') tag -= 'a' - 'A';
+    return (tag == '_' || (tag >= 'A' && tag <= 'Z')) ? static_cast<char>(tag) : '\0';
+}
+
+// haven stores a one-byte tag in bits 32–39 of R's IEEE 754 NA payload.
+// Ignore the quiet bit because copying a signaling NaN can set it.
+char havenMissingTag(double value, const cxpt::XptVariable &var, R_xlen_t row) {
+    constexpr std::uint64_t tagMask = std::uint64_t{0xff} << 32;
+    constexpr std::uint64_t quietBit = std::uint64_t{1} << 51;
+    const auto naBits = std::bit_cast<std::uint64_t>(NA_REAL) & ~quietBit;
+    const auto bits = std::bit_cast<std::uint64_t>(value);
+    if ((bits & ~(tagMask | quietBit)) != naBits) return 0;
+    const auto embedded = static_cast<unsigned char>((bits & tagMask) >> 32);
+    const char tag = sasMissingTag(embedded);
+    if (embedded && !tag) {
+        stop("Invalid SAS missing tag in column '%s', row %lld",
+             var.name.c_str(), static_cast<long long>(row + 1));
+    }
+    return tag;
+}
+
+std::vector<TagEntry> collectMissingTags(SEXP col, const cxpt::XptVariable &var) {
+    const SEXP attr = Rf_getAttrib(col, Rf_install("sas.missing.tag"));
+    if (attr == R_NilValue) return {};
+    const int type = TYPEOF(col);
+    const auto n = Rf_xlength(col);
+    if (var.isString || (type != REALSXP && type != INTSXP && type != LGLSXP) ||
+        TYPEOF(attr) != STRSXP || Rf_xlength(attr) != n) {
+        stop("Invalid sas.missing.tag for column '%s': expected one character entry per numeric row",
+             var.name.c_str());
+    }
+
+    const double *doubles = type == REALSXP ? REAL(col) : nullptr;
+    const int *integers = type == INTSXP ? INTEGER(col) : type == LGLSXP ? LOGICAL(col) : nullptr;
+    std::vector<TagEntry> tags;
+    for (R_xlen_t r = 0; r < n; ++r) {
+        const auto code = STRING_ELT(attr, r);
+        if (code == NA_STRING || LENGTH(code) == 0) continue;
+        const char attrTag = LENGTH(code) == 1 ? sasMissingTag(CHAR(code)[0]) : 0;
+        if (!attrTag || !(doubles ? std::isnan(doubles[r]) : integers[r] == NA_INTEGER)) {
+            stop("Invalid sas.missing.tag in column '%s', row %lld: expected a SAS tag on a missing value",
+                 var.name.c_str(), static_cast<long long>(r + 1));
+        }
+        const char havenTag = doubles ? havenMissingTag(doubles[r], var, r) : 0;
+        if (havenTag && attrTag != havenTag) {
+            stop("Conflicting SAS missing tags in column '%s', row %lld",
+                 var.name.c_str(), static_cast<long long>(r + 1));
+        }
+        tags.push_back({static_cast<std::uint32_t>(r), attrTag});
+    }
+    return tags;
 }
 
 }  // namespace
@@ -415,11 +471,11 @@ Rcpp::List rcpp_read_xpt(const std::string &path,
                                        : size;
         cxpt::XptSchema schema;
         std::string err;
-        // For non-leading members, parseSchema is given a window that begins at
-        // the MEMBER record itself; it will skip the LIBRARY prelude logic.
-        if (!cxpt::parseSchema(data, endOff, startOff, schema, err)) {
-            warnings.push_back(std::string("member ") + std::to_string(k + 1) + ": " + err);
-            continue;
+        const std::size_t parseOffset = k == 0 ? 0 : startOff;
+        if (!cxpt::parseSchema(data, endOff, parseOffset, schema, err)) {
+            const std::string name = schema.tableName.empty() ? "" : " (" + schema.tableName + ")";
+            stop("XPORT parse error in member %zu%s at byte offset %zu: %s",
+                 k + 1, name.c_str(), startOff, err.c_str());
         }
         for (const auto &w : schema.warnings) warnings.push_back(w);
 
@@ -470,6 +526,7 @@ void rcpp_write_xpt(Rcpp::List df,
     // ---- Build schema (no row data!) ----
     cxpt::XptSchema schema;
     schema.version = version;
+    schema.rowCount = static_cast<std::size_t>(nrow);
     if (dataset_label.isNotNull()) schema.fileLabel = as<std::string>(dataset_label);
 
     schema.variables.reserve(ncol);
@@ -539,16 +596,17 @@ void rcpp_write_xpt(Rcpp::List df,
         }
     }
 
-    cxpt::XptWriter writer(path, schema, opts);
-
     // ---- Stream rows ----
     // Cache column SEXPs and types once.
     std::vector<SEXP> colSexps(ncol);
     std::vector<int> colTypes(ncol);  // 1=numeric, 2=character, 3=factor
     std::vector<bool> isDate(ncol, false);
     std::vector<bool> isDateTime(ncol, false);
+    std::vector<std::vector<TagEntry>> tags(ncol);
+    std::vector<std::size_t> nextTag(ncol, 0);
     for (std::size_t i = 0; i < ncol; ++i) {
         colSexps[i] = df[static_cast<R_xlen_t>(i)];
+        tags[i] = collectMissingTags(colSexps[i], schema.variables[i]);
         if (schema.variables[i].isString) {
             colTypes[i] = (TYPEOF(colSexps[i]) == STRSXP) ? 2 : 3;
         } else {
@@ -560,6 +618,7 @@ void rcpp_write_xpt(Rcpp::List df,
         }
     }
 
+    cxpt::XptWriter writer(path, schema, opts);
     std::uint8_t *rowBuf = writer.rowBuffer();
     for (R_xlen_t r = 0; r < nrow; ++r) {
         for (std::size_t i = 0; i < ncol; ++i) {
@@ -587,7 +646,15 @@ void rcpp_write_xpt(Rcpp::List df,
                 }
                 std::uint8_t enc[8] = {0};
                 if (isNA) {
-                    enc[0] = 0x2E;  // '.'
+                    const auto &columnTags = tags[i];
+                    auto &next = nextTag[i];
+                    char tag = 0;
+                    if (next < columnTags.size() && columnTags[next].row == r) {
+                        tag = columnTags[next++].tag;
+                    } else if (tp == REALSXP) {
+                        tag = havenMissingTag(d, var, r);
+                    }
+                    enc[0] = tag ? tag : '.';
                 } else {
                     if (isDate[i]) d = kstools::rDateToSas(d);
                     else if (isDateTime[i]) d = kstools::rDatetimeToSas(d);

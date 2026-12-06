@@ -14,8 +14,8 @@ namespace cxpt {
 //
 // `memberPrefixOffset` points either at the start of the file (single-member)
 // or at the MEMBER/MEMBV8 header record of a non-leading member (multi-member).
-// On success populates `schema` (variables, dataOffset, dataEnd, rowCount,
-// trailingBlankRows). Returns true on success; on failure returns false and
+// On success populates `schema` (variables, dataOffset, dataEnd, rowCount).
+// Returns true on success; on failure returns false and
 // fills `error`.
 [[nodiscard]] bool parseSchema(const std::uint8_t *data,
                                std::size_t size,

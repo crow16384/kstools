@@ -18,6 +18,8 @@ namespace cxpt {
 
 constexpr std::size_t kRecordLen = 80;
 constexpr std::size_t kNameStrLen = 140;
+constexpr std::size_t kObsV8CountOffset = 48;
+constexpr std::size_t kObsV8CountWidth = 15;
 
 struct HeaderRecord {
     std::string name;
@@ -56,8 +58,7 @@ struct XptSchema {
     std::size_t dataOffset = 0;   // file offset where row data begins
     std::size_t dataEnd = 0;      // file offset where row data ends (excl. trailing blank padding)
     std::size_t rowLen = 0;       // bytes per row record
-    std::size_t rowCount = 0;     // number of non-blank rows
-    std::size_t trailingBlankRows = 0;  // rows of all-space padding stripped at EOF
+    std::size_t rowCount = 0;     // number of observations
 };
 
 }  // namespace cxpt

@@ -156,3 +156,150 @@ test_that("V8 (long-name) format round-trips", {
   expect_equal(unname(ks_xpt_labels(back)[["LongVariableName"]]),
                "A label that is fairly long indeed")
 })
+
+xpt_test_header <- function(bytes, name) {
+  header <- sprintf("HEADER RECORD*******%-8sHEADER RECORD!!!!!!!", name)
+  grepRaw(header, bytes, fixed = TRUE)
+}
+
+test_that("V5 decodes numbers stored in 3 to 8 bytes", {
+  file <- withr::local_tempfile(fileext = ".xpt")
+  x <- data.frame(X = c(1, -2.5, 0, NA_real_))
+  ks_write_xpt(x, file)
+  bytes <- readBin(file, "raw", file.size(file))
+  namestr <- xpt_test_header(bytes, "NAMESTR") + 80L
+  obs <- xpt_test_header(bytes, "OBS")
+  cells <- matrix(bytes[obs + 80L + seq_len(8L * nrow(x)) - 1L], nrow = 8L)
+  for (width in 3:8) {
+    bytes[namestr + 5L] <- as.raw(width)
+    padding <- (80L - (width * nrow(x)) %% 80L) %% 80L
+    data <- c(as.vector(cells[seq_len(width), ]), rep(as.raw(32), padding))
+    writeBin(c(bytes[seq_len(obs + 79L)], data), file)
+    expect_identical(ks_read_xpt(file)$X, x$X)
+  }
+})
+
+test_that("OBSV8 counts preserve blank rows and distinguish explicit zero", {
+  file <- withr::local_tempfile(fileext = ".xpt")
+  x <- data.frame(TXT = c("Headache", "", "Nausea", ""))
+  datasets <- list(
+    x,
+    data.frame(LongTextColumn = rep("", 4L)),
+    data.frame(TXT = character()),
+    data.frame(TXT = rep("x", 100001L))
+  )
+  for (dataset in datasets) {
+    ks_write_xpt(dataset, file, version = 8L, dataset_name = "ROWS")
+    expect_identical(ks_read_xpt(file)[[1L]], dataset[[1L]])
+  }
+  ks_write_xpt(x, file, version = 8L, formats = c(TXT = "$CHAR8."))
+  bytes <- readBin(file, "raw", file.size(file))
+  expect_gt(xpt_test_header(bytes, "LABELV9"), 0L)
+  expect_identical(as.character(ks_read_xpt(file)$TXT), x$TXT)
+
+  obs <- xpt_test_header(bytes, "OBSV8")
+  counter <- obs + 48:79
+  bytes[counter] <- charToRaw("    0    0    0    0    0    0  ")
+  writeBin(bytes, file)
+  expect_identical(as.character(ks_read_xpt(file)$TXT), x$TXT[1:3])
+  bytes[counter] <- charToRaw(sprintf("%15d%17s", 10000L, ""))
+  writeBin(bytes, file)
+  expect_error(ks_read_xpt(file), "OBSV8 observation count exceeds")
+  bytes[counter] <- charToRaw(sprintf("%15d%17s", 1L, ""))
+  writeBin(bytes, file)
+  expect_error(ks_read_xpt(file), "OBSV8 observation count does not match")
+})
+
+test_that("V8 blank rows survive exchanges with haven", {
+  skip_if_not_installed("haven")
+  file <- withr::local_tempfile(fileext = ".xpt")
+  for (x in list(c("Headache", "", "Nausea", ""), rep("", 4L), character(),
+                 rep_len(c("x", ""), 100002L))) {
+    data <- data.frame(TXT = x)
+    haven::write_xpt(data, file, version = 8L, name = "ROWS")
+    expect_identical(ks_read_xpt(file)$TXT, x)
+    ks_write_xpt(data, file, version = 8L, dataset_name = "ROWS")
+    expect_identical(as.character(haven::read_xpt(file)$TXT), x)
+  }
+})
+
+test_that("SAS special missing codes survive exchanges with haven", {
+  skip_if_not_installed("haven")
+  file <- withr::local_tempfile(fileext = ".xpt")
+  x <- data.frame(X = c(2.5, haven::tagged_na("a"), haven::tagged_na("z"),
+                        haven::tagged_na("_"), NA_real_, NaN))
+  expected <- c(NA_character_, "a", "z", "_", NA_character_, NA_character_)
+  for (version in c(5L, 8L)) {
+    haven::write_xpt(x, file, version = version, name = "TAGS")
+    from_haven <- haven::read_xpt(file)
+    from_kstools <- ks_read_xpt(file)
+    expect_identical(attr(from_kstools$X, "sas.missing.tag"), c("", "A", "Z", "_", "", ""))
+    for (input in list(x, from_haven, from_kstools)) {
+      ks_write_xpt(input, file, version = version)
+      actual <- haven::read_xpt(file)$X
+      expect_identical(haven::na_tag(actual), expected)
+      expect_identical(actual[1L], 2.5)
+    }
+  }
+})
+
+test_that("invalid special missing tags preserve the destination", {
+  file <- withr::local_tempfile(fileext = ".xpt")
+  original <- charToRaw("original file")
+  writeBin(original, file)
+  x <- data.frame(X = c(1L, NA_integer_))
+  attr(x$X, "sas.missing.tag") <- c("A", "")
+  expect_error(ks_write_xpt(x, file), "column 'X', row 1")
+  attr(x$X, "sas.missing.tag") <- "A"
+  expect_error(ks_write_xpt(x, file), "one character entry per numeric row")
+  attr(x$X, "sas.missing.tag") <- c("", "1")
+  expect_error(ks_write_xpt(x, file), "column 'X', row 2")
+  attr(x$X, "sas.missing.tag") <- c(NA_character_, "z")
+  valid <- withr::local_tempfile(fileext = ".xpt")
+  ks_write_xpt(x, valid)
+  expect_identical(attr(ks_read_xpt(valid)$X, "sas.missing.tag"), c("", "Z"))
+  expect_identical(readBin(file, "raw", length(original)), original)
+
+  skip_if_not_installed("haven")
+  x$X <- c(1, haven::tagged_na("a"))
+  attr(x$X, "sas.missing.tag") <- c("", "Z")
+  expect_error(ks_write_xpt(x, file), "Conflicting SAS missing tags in column 'X', row 2")
+  x$X <- c(1, haven::tagged_na("1"))
+  expect_error(ks_write_xpt(x, file), "Invalid SAS missing tag in column 'X', row 2")
+  expect_identical(readBin(file, "raw", length(original)), original)
+})
+
+test_that("a replacement XPT retains the destination's file permissions", {
+  skip_on_os("windows")
+  file <- withr::local_tempfile(fileext = ".xpt")
+  ks_write_xpt(data.frame(X = 1), file)
+  Sys.chmod(file, "0600")
+  ks_write_xpt(data.frame(X = 2), file)
+  expect_equal(as.character(file.info(file)$mode), "600")
+  expect_identical(ks_read_xpt(file)$X, 2)
+})
+
+test_that("multi-member reading reports a corrupt member and preserves valid empty members", {
+  file <- withr::local_tempfile(fileext = ".xpt")
+  for (version in c(5L, 8L)) {
+    ks_write_xpt(data.frame(X = 1), file, version, dataset_name = "DM", dataset_label = "Subjects")
+    dm <- readBin(file, "raw", file.size(file))
+    expect_identical(attr(ks_read_xpt(file), "label"), "Subjects")
+    ks_write_xpt(data.frame(X = numeric()), file, version, dataset_name = "AE", dataset_label = "Events")
+    ae <- readBin(file, "raw", file.size(file))
+    member <- xpt_test_header(ae, if (version == 8L) "MEMBV8" else "MEMBER")
+    writeBin(c(dm, ae[seq.int(member, length(ae))]), file)
+    actual <- ks_read_xpt(file)
+    expect_named(actual, c("DM", "AE"))
+    expect_identical(actual$DM$X, 1)
+    expect_identical(actual$AE$X, numeric())
+    expect_identical(attr(actual$DM, "label"), "Subjects")
+    expect_identical(attr(actual$AE, "label"), "Events")
+
+    namestr <- xpt_test_header(ae, if (version == 8L) "NAMSTV8" else "NAMESTR") + 80L
+    ae[namestr + 5L] <- as.raw(9L)
+    writeBin(c(dm, ae[seq.int(member, length(ae))]), file)
+    expect_error(ks_read_xpt(file, warn = FALSE),
+                 "member 2 \\(AE\\) at byte offset [0-9]+: .*storageWidth=9")
+  }
+})
