@@ -28,7 +28,7 @@ read.csv3 <- function(file, with_length = FALSE) {
   while (TRUE) {
     line <- readLines(con, n = 1)
     if (length(line) == 0 || !grepl("^#", line)) break
-    if (!grepl("^#[^$,]+\\$[^$,]+(\\$|$)", line)) next
+    if (!grepl("^#[^$,]+\\$[^$,]+\\$", line)) next
     line  <- sub("^#", "", line)
     sline <- strsplit(line, "\\$")
     vclass <- tolower(sline[[1]][2])

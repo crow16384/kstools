@@ -130,6 +130,20 @@ test_that("plain CSV is read in both CSV modes with literal number signs", {
   expect_identical(ks_get_data(dm, path = tmp, type = "csvks"), tibble::as_tibble(expected))
 })
 
+test_that("a dollar sign in a plain CSV header does not start KeyStat metadata", {
+  tmp <- withr::local_tempdir()
+  file <- file.path(tmp, "dm.csv")
+  for (header in c("#ID$USD", "#ID$numeric")) {
+    writeLines(c(header, "1", "2"), file)
+    expected <- utils::read.csv(file)
+
+    expect_identical(read.csv3(file), expected)
+    expect_identical(read.csv3(file, with_length = TRUE), expected)
+    expect_identical(ks_get_data(dm, path = tmp, type = "csv"), tibble::as_tibble(expected))
+    expect_identical(ks_get_data(dm, path = tmp, type = "csvks"), tibble::as_tibble(expected))
+  }
+})
+
 test_that("KeyStat CSV preserves declared types and labels", {
   tmp <- withr::local_tempdir()
   file <- file.path(tmp, "dm.csv")
