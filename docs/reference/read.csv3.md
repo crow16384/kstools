@@ -18,8 +18,8 @@ read.csv3(file, with_length = FALSE)
 
 - with_length:
 
-  If `TRUE`, the CSV file contains KeyStat metadata comments with types
-  and lengths. Default is `FALSE`.
+  If `TRUE`, strip lengths from character types declared in KeyStat
+  metadata comments. Default is `FALSE`.
 
 ## Value
 
@@ -29,10 +29,9 @@ available).
 ## Details
 
 File encoding should be UTF-8. Readable comments in the CSV file:
-`#NAME$character(length)|numeric$Label`.
-
-This function was written for correct reading of CSV files. Some CSV
-files without metadata in comments cannot be read correctly into R.
+`#NAME$character(length)|numeric$Label`. Files without KeyStat comments
+are read as ordinary CSV with automatic column type detection, including
+when `with_length = TRUE`.
 
 ## See also
 

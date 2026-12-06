@@ -1,9 +1,49 @@
+.ks_macos_online_cpus <- function() {
+  if (!identical(Sys.info()[["sysname"]], "Darwin")) {
+    return(NA_integer_)
+  }
+
+  output <- tryCatch(
+    suppressWarnings(system2(
+      "/usr/bin/getconf", "_NPROCESSORS_ONLN", stdout = TRUE, stderr = FALSE
+    )),
+    error = function(e) character()
+  )
+
+  if (length(output) != 1L || !is.null(attr(output, "status"))) {
+    return(NA_integer_)
+  }
+
+  count <- trimws(output)
+  if (!grepl("^[1-9][0-9]*$", count)) {
+    return(NA_integer_)
+  }
+
+  suppressWarnings(as.integer(count))
+}
+
+.ks_load_workers <- function(task_count, logical = TRUE) {
+  if (.Platform$OS.type == "windows" || task_count < 2L) {
+    return(1L)
+  }
+
+  available <- parallel::detectCores(logical = logical)
+  if (is.na(available) || available < 1L) {
+    available <- .ks_macos_online_cpus()
+  }
+  min(task_count, max(1L, available, na.rm = TRUE))
+}
+
 #' Batch load files from a directory or ZIP
 #'
 #' Loads all files of one type from a directory (or \code{.zip}) in batch.
 #' Supported types are \code{csv}, \code{xlsx}, \code{xpt}, and \code{rds}.
 #' Results can be returned as a named list, assigned to \code{.GlobalEnv},
 #' saved as individual \code{.rds}, and/or saved as one \code{.RData}.
+#' Files are read sequentially on Windows and when the CPU core count
+#' is unavailable. On macOS, `getconf` supplies the online logical CPU
+#' count if R cannot determine a core count. Read errors are reported
+#' by file before any output is saved or assigned.
 #' @param data Path to a directory or a \code{.zip} file.
 #' @param type One of \code{"csv"}, \code{"xlsx"}, \code{"xpt"}, \code{"rds"}.
 #' @param save.path Optional directory where loaded objects are saved as \code{.rds}.
@@ -98,33 +138,39 @@ ks_batch_load <- function(data,
     }
   )
 
-  num_cores <- max(1L, parallel::detectCores())
-  if (.Platform$OS.type == "windows") {
-    res <- lapply(files, load_one)
+  read_file <- function(path) {
+    tryCatch(
+      list(data = load_one(path)),
+      error = function(e) list(error = conditionMessage(e))
+    )
+  }
+
+  num_cores <- .ks_load_workers(length(files))
+  if (num_cores == 1L) {
+    results <- lapply(files, read_file)
   } else {
-    res <- parallel::mclapply(
+    results <- parallel::mclapply(
       files,
-      load_one,
+      read_file,
       mc.silent = TRUE,
       mc.cores = num_cores,
       mc.cleanup = TRUE
     )
   }
-  names(res) <- nm
-
-  ## mclapply() returns try-error objects for failed reads; without this
-  ## sweep they are silently carried on (and saved/assigned by
-  ## save.path/keep) as if they were data.
-  bad <- vapply(res, inherits, logical(1L), "try-error")
+  errors <- vapply(results, function(result) {
+    if (is.null(result)) return("Worker returned no result.")
+    if (inherits(result, "try-error")) return(as.character(result)[1L])
+    result$error %||% NA_character_
+  }, character(1L))
+  bad <- !is.na(errors)
   if (any(bad)) {
-    msgs <- vapply(res[bad],
-                   function(e) conditionMessage(attr(e, "condition")),
-                   character(1))
     cli::cli_abort(c(
       "{sum(bad)} file{?s} failed to load:",
-      stats::setNames(paste0(files[bad], ": ", msgs), "*")
+      stats::setNames(paste0(files[bad], ": ", errors[bad]), "*")
     ))
   }
+
+  res <- stats::setNames(lapply(results, `[[`, "data"), nm)
 
   if (!is.null(save.path)) {
     dir.create(save.path, recursive = TRUE, showWarnings = FALSE)

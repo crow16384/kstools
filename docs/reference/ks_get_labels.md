@@ -19,8 +19,7 @@ ks_get_labels(x)
 
 ## Value
 
-A [`tibble`](https://tibble.tidyverse.org/reference/tibble.html) with
-columns:
+A [`tibble`](https://rdrr.io/pkg/tibble/man/tibble.html) with columns:
 
 - var:
 

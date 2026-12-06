@@ -92,8 +92,6 @@ test_that("A5: ks_auc returns NA (not 0) for groups with < 2 usable points", {
 })
 
 test_that("A6: ks_batch_load aborts when any member fails to read", {
-  skip_on_cran()
-  skip_if(.Platform$OS.type == "windows", "mclapply path not exercised here")
   td <- tempfile(); dir.create(td); on.exit(unlink(td, recursive = TRUE), add = TRUE)
   saveRDS(data.frame(a = 1), file.path(td, "good.rds"))
   writeBin(charToRaw("definitely not an rds"), file.path(td, "broken.rds"))
@@ -103,6 +101,42 @@ test_that("A6: ks_batch_load aborts when any member fails to read", {
   sp <- file.path(td, "out"); dir.create(sp)
   expect_error(ks_batch_load(td, type = "rds", save.path = sp), "failed to load")
   expect_length(list.files(sp), 0L)
+})
+
+test_that("ks_batch_load falls back to sequential reads for an unknown core count", {
+  local_mocked_bindings(.ks_macos_online_cpus = function() NA_integer_)
+  local_mocked_bindings(
+    detectCores = function(...) NA_integer_,
+    mclapply = function(...) stop("Unexpected parallel read"),
+    .package = "parallel"
+  )
+  td <- withr::local_tempdir()
+  dm <- data.frame(x = 1)
+  ae <- data.frame(x = 2)
+  saveRDS(dm, file.path(td, "dm.rds"))
+  saveRDS(ae, file.path(td, "ae.rds"))
+
+  expect_identical(ks_batch_load(td, type = "rds"), list(ae = ae, dm = dm))
+
+  writeBin(charToRaw("broken"), file.path(td, "dm.rds"))
+  out <- file.path(td, "out")
+  error <- expect_error(ks_batch_load(td, type = "rds", save.path = out), "1 file failed to load")
+  expect_match(conditionMessage(error), "dm.rds", fixed = TRUE)
+  expect_false(dir.exists(out))
+})
+
+test_that("batch worker count uses the macOS fallback when needed and caps it by task count", {
+  skip_if(.Platform$OS.type == "windows", "Windows always loads sequentially")
+  detected <- NA_integer_
+  local_mocked_bindings(detectCores = function(...) detected, .package = "parallel")
+  local_mocked_bindings(.ks_macos_online_cpus = function() 10L)
+
+  expect_identical(.ks_load_workers(20L), 10L)
+  expect_identical(.ks_load_workers(3L, logical = FALSE), 3L)
+
+  detected <- 2L
+  expect_identical(.ks_load_workers(20L), 2L)
+  expect_identical(.ks_load_workers(1L), 1L)
 })
 
 test_that("A7: ks_roc rejects non-numeric predictors with a clear error", {

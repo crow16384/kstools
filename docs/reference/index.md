@@ -83,6 +83,7 @@ SDTM helpers and supplemental-domain workflows.
 File readers, batch loaders, and report writers.
 
 - [`ks_get_data()`](https://crow16384.github.io/kstools/reference/ks_get_data.md)
+  [`ks_get_data_cache_clear()`](https://crow16384.github.io/kstools/reference/ks_get_data.md)
   : Load domain files and return them
 
 - [`read.csv3()`](https://crow16384.github.io/kstools/reference/read.csv3.md)

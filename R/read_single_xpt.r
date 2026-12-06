@@ -189,9 +189,10 @@ ks_extract_single_xpt <- function(name, file, content) {
 #'     saved as a separate Parquet file (requires the \pkg{arrow} package).}
 #' }
 #'
-#' Members are extracted in parallel on non-Windows platforms
-#' (\code{\link[parallel]{mclapply}}); \code{\link[base]{lapply}} is used
-#' on Windows.
+#' Members are extracted in parallel when multiple workers are available
+#' on non-Windows platforms. Extraction runs sequentially on Windows and
+#' when the CPU core count is unavailable. On macOS, `getconf` supplies
+#' the online logical CPU count if R cannot determine a core count.
 #'
 #' @param file Path to the XPORT file.
 #' @param action \code{"load"} (assign to \code{.GlobalEnv}) or
@@ -256,10 +257,9 @@ ks_batch_load_from_single_xpt <- function(file,
   cont    <- ks_xpt_content(file)
   tnames  <- names(cont)
 
-  ## Extract members -- parallel on non-Windows, sequential on Windows
-  num_cores <- max(1L, parallel::detectCores(logical = FALSE))
+  num_cores <- .ks_load_workers(length(tnames), logical = FALSE)
 
-  res <- if (.Platform$OS.type == "windows") {
+  res <- if (num_cores == 1L) {
     lapply(tnames, ks_extract_single_xpt, file = file, content = cont)
   } else {
     parallel::mclapply(tnames, ks_extract_single_xpt,

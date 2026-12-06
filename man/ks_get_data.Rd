@@ -2,14 +2,19 @@
 % Please edit documentation in R/get_data.r
 \name{ks_get_data}
 \alias{ks_get_data}
+\alias{ks_get_data_cache_clear}
 \title{Load domain files and return them}
 \usage{
 ks_get_data(
   ...,
   path = getOption("path.data", "."),
   type = c("auto", "rds", "xpt", "xlsx", "csv", "csvks"),
-  xpt_reader = getOption("kstools.xpt.reader", "haven")
+  xpt_reader = getOption("kstools.xpt.reader", "haven"),
+  cache = getOption("kstools.get_data.cache", FALSE),
+  refresh = FALSE
 )
+
+ks_get_data_cache_clear()
 }
 \arguments{
 \item{...}{Unquoted (or quoted) domain names, e.g. \code{dm, ae, lb}.}
@@ -24,10 +29,20 @@ Defaults to \code{getOption("path.data", ".")}.}
 \item{xpt_reader}{Reader to use for \code{.xpt} files: \code{"haven"}
 (default) or \code{"internal"} (use \code{\link{ks_read_xpt}}).
 Defaults to \code{getOption("kstools.xpt.reader", "haven")}.}
+
+\item{cache}{Whether to use the in-memory cache. Defaults to
+\code{getOption("kstools.get_data.cache", FALSE)}. With \code{FALSE},
+the call reads from disk and leaves existing cache entries alone.}
+
+\item{refresh}{Whether to reread the requested files when caching is
+enabled. Eligible results replace their cache entries.}
 }
 \value{
-For a single domain, a tibble. For two or more domains, a named
-list of tibbles keyed by the lowercased domain name.
+\code{ks_get_data()} returns a tibble for a single domain or a
+named list for multiple domains, keyed by lowercased domain names.
+With the internal XPT reader, each multi-member file returns a named
+list of tibbles. \code{ks_get_data_cache_clear()} returns
+\code{NULL} invisibly.
 }
 \description{
 Reads one or more data files from \code{path} and returns them as
@@ -39,6 +54,7 @@ lowercased domain names).
 Supported formats: \code{.rds} (R native), \code{.xpt} (SAS XPORT),
 \code{.xlsx} (Microsoft Excel), \code{.csv} (plain CSV),
 \code{.csv} with KeyStat comments (\code{type = "csvks"}).
+Files without KeyStat metadata are read as plain CSV in either CSV mode.
 
 Domain names can be passed as bare names (\code{dm, ae}) or as quoted
 strings (\code{"dm", "ae"}); both forms are accepted. Lookup against the
@@ -82,6 +98,20 @@ candidates.}
 \item{\code{"upper"}}{require a candidate whose file stem equals the
 domain in full uppercase (extension case-insensitive); otherwise abort.}
 }
+
+With \code{cache = TRUE}, successfully read datasets are cached in memory
+for the current R process. Each entry is keyed by the resolved absolute
+file path and reader. File selection runs on every call, and a change in
+size or modification time triggers a new read. Use \code{refresh = TRUE}
+if a file may have changed while keeping both metadata values.
+Reads that warn, fail, or encounter a change in file metadata during
+reading do not populate the cache.
+
+The option \code{kstools.get_data.cache.max_bytes} controls the cache size
+in bytes, estimated from the sizes of the stored data objects. It defaults
+to 256 MiB. The least recently used entries are evicted first. A dataset
+larger than the limit is returned without caching it. Use
+\code{ks_get_data_cache_clear()} to remove all entries.
 }
 \examples{
 \dontrun{
@@ -112,6 +142,13 @@ dm <- ks_get_data(dm, type = "xpt")
 
 ## Or override per call without changing the global option
 dm <- ks_get_data(dm, type = "xpt", xpt_reader = "internal")
+
+## Reuse previously read datasets in this R process
+options(kstools.get_data.cache = TRUE)
+dat <- ks_get_data(dm, ae)
+dm <- ks_get_data(DM)
+dm <- ks_get_data(dm, refresh = TRUE)
+ks_get_data_cache_clear()
 }
 }
 \seealso{

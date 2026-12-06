@@ -9,7 +9,7 @@ assigns them into .GlobalEnv or writes them to disk."><meta property="og:image" 
 
     <a class="navbar-brand me-2" href="../index.html">kstools</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -24,6 +24,7 @@ assigns them into .GlobalEnv or writes them to disk."><meta property="og:image" 
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/getting-started.html">Getting Started</a></li>
     <li><a class="dropdown-item" href="../articles/mianalyze.html">Multiple Imputation Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/clinical-workflows.html">Clinical Workflows</a></li>
+    <li><a class="dropdown-item" href="../articles/ks-get-data-cache.html">Loading and Caching Study Datasets</a></li>
     <li><a class="dropdown-item" href="../articles/impute-dtc.html">Imputing Incomplete Dates</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -105,9 +106,10 @@ as a separate <code>.rds</code> file inside the <code>save_path</code> directory
 saved as a separate Parquet file (requires the <span class="pkg">arrow</span> package).</p></dd>
 
 
-</dl><p>Members are extracted in parallel on non-Windows platforms
-(<code><a href="https://rdrr.io/r/parallel/mclapply.html" class="external-link">mclapply</a></code>); <code><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></code> is used
-on Windows.</p>
+</dl><p>Members are extracted in parallel when multiple workers are available
+on non-Windows platforms. Extraction runs sequentially on Windows and
+when the CPU core count is unavailable. On macOS, <code>getconf</code> supplies
+the online logical CPU count if R cannot determine a core count.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

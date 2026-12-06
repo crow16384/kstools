@@ -5,16 +5,16 @@
 #' labels.
 #'
 #' @param file Path to the source CSV file.
-#' @param with_length If \code{TRUE}, the CSV file contains KeyStat metadata
-#'   comments with types and lengths.
+#' @param with_length If \code{TRUE}, strip lengths from character types
+#'   declared in KeyStat metadata comments.
 #'   Default is \code{FALSE}.
 #' @details
 #' File encoding should be UTF-8.
 #' Readable comments in the CSV file:
 #' \code{#NAME$character(length)|numeric$Label}.
+#' Files without KeyStat comments are read as ordinary CSV with automatic
+#' column type detection, including when \code{with_length = TRUE}.
 #'
-#' This function was written for correct reading of CSV files. Some CSV files
-#' without metadata in comments cannot be read correctly into R.
 #' @return A data frame with column labels set from the comment metadata
 #'   (when available).
 #' @seealso \code{\link{ks_get_data}}
@@ -28,7 +28,8 @@ read.csv3 <- function(file, with_length = FALSE) {
   while (TRUE) {
     line <- readLines(con, n = 1)
     if (length(line) == 0 || !grepl("^#", line)) break
-    line  <- gsub("^#", "", line)
+    if (!grepl("^#[^$,]+\\$[^$,]+(\\$|$)", line)) next
+    line  <- sub("^#", "", line)
     sline <- strsplit(line, "\\$")
     vclass <- tolower(sline[[1]][2])
     if (with_length) {
@@ -36,6 +37,10 @@ read.csv3 <- function(file, with_length = FALSE) {
     }
     classes <- append(classes, vclass)
     labels  <- append(labels, sline[[1]][3])
+  }
+
+  if (!length(classes)) {
+    return(read.csv(file = file, fileEncoding = "UTF-8"))
   }
 
   data <- read.csv(file = file, header = TRUE, comment.char = "#",
@@ -112,6 +117,67 @@ read.csv3 <- function(file, with_length = FALSE) {
 }
 
 
+.ks_data_cache <- new.env(parent = emptyenv())
+.ks_data_cache$entries <- list()
+
+.ks_trim_data_cache <- function(entries, max_bytes) {
+  sizes <- vapply(entries, function(entry) entry$bytes, numeric(1L))
+  entries[cumsum(sizes) <= max_bytes]
+}
+
+.ks_data_file_signature <- function(path) {
+  info <- file.info(path, extra_cols = FALSE)
+  if (is.na(info$size) || is.na(info$mtime) || !isFALSE(info$isdir) ||
+      file.access(path, mode = 4L) != 0L) {
+    return(NULL)
+  }
+
+  list(
+    path = normalizePath(path, winslash = "/", mustWork = FALSE),
+    size = info$size,
+    mtime = info$mtime
+  )
+}
+
+.ks_read_cached_data <- function(path, reader_id, read_data, refresh, max_bytes) {
+  before <- .ks_data_file_signature(path)
+  if (is.null(before)) {
+    return(read_data(path))
+  }
+
+  key <- paste0(reader_id, ":", before$path)
+  entries <- .ks_data_cache$entries
+  entry <- entries[[key]]
+  entries[[key]] <- NULL
+
+  if (!refresh && !is.null(entry) && identical(entry$signature, before)) {
+    .ks_data_cache$entries <- c(stats::setNames(list(entry), key), entries)
+    return(entry$data)
+  }
+
+  .ks_data_cache$entries <- entries
+  warned <- FALSE
+  value <- withCallingHandlers(
+    read_data(path),
+    warning = function(w) warned <<- TRUE
+  )
+
+  if (!warned && identical(before, .ks_data_file_signature(path))) {
+    bytes <- as.numeric(utils::object.size(value))
+    if (bytes <= max_bytes) {
+      entry <- list(signature = before, bytes = bytes, data = value)
+      entries <- .ks_data_cache$entries
+      entries[[key]] <- NULL
+      .ks_data_cache$entries <- .ks_trim_data_cache(
+        c(stats::setNames(list(entry), key), entries), max_bytes
+      )
+    }
+  }
+
+  value
+}
+
+
 #' Load domain files and return them
 #'
 #' Reads one or more data files from \code{path} and returns them as
@@ -122,6 +188,7 @@ read.csv3 <- function(file, with_length = FALSE) {
 #' Supported formats: \code{.rds} (R native), \code{.xpt} (SAS XPORT),
 #' \code{.xlsx} (Microsoft Excel), \code{.csv} (plain CSV),
 #' \code{.csv} with KeyStat comments (\code{type = "csvks"}).
+#' Files without KeyStat metadata are read as plain CSV in either CSV mode.
 #'
 #' @details
 #' Domain names can be passed as bare names (\code{dm, ae}) or as quoted
@@ -167,6 +234,20 @@ read.csv3 <- function(file, with_length = FALSE) {
 #'     domain in full uppercase (extension case-insensitive); otherwise abort.}
 #' }
 #'
+#' With \code{cache = TRUE}, successfully read datasets are cached in memory
+#' for the current R process. Each entry is keyed by the resolved absolute
+#' file path and reader. File selection runs on every call, and a change in
+#' size or modification time triggers a new read. Use \code{refresh = TRUE}
+#' if a file may have changed while keeping both metadata values.
+#' Reads that warn, fail, or encounter a change in file metadata during
+#' reading do not populate the cache.
+#'
+#' The option \code{kstools.get_data.cache.max_bytes} controls the cache size
+#' in bytes, estimated from the sizes of the stored data objects. It defaults
+#' to 256 MiB. The least recently used entries are evicted first. A dataset
+#' larger than the limit is returned without caching it. Use
+#' \code{ks_get_data_cache_clear()} to remove all entries.
+#'
 #' @param ... Unquoted (or quoted) domain names, e.g. \code{dm, ae, lb}.
 #' @param path Directory containing the data files.
 #'   Defaults to \code{getOption("path.data", ".")}.
@@ -176,8 +257,16 @@ read.csv3 <- function(file, with_length = FALSE) {
 #' @param xpt_reader Reader to use for \code{.xpt} files: \code{"haven"}
 #'   (default) or \code{"internal"} (use \code{\link{ks_read_xpt}}).
 #'   Defaults to \code{getOption("kstools.xpt.reader", "haven")}.
-#' @return For a single domain, a tibble. For two or more domains, a named
-#'   list of tibbles keyed by the lowercased domain name.
+#' @param cache Whether to use the in-memory cache. Defaults to
+#'   \code{getOption("kstools.get_data.cache", FALSE)}. With \code{FALSE},
+#'   the call reads from disk and leaves existing cache entries alone.
+#' @param refresh Whether to reread the requested files when caching is
+#'   enabled. Eligible results replace their cache entries.
+#' @return \code{ks_get_data()} returns a tibble for a single domain or a
+#'   named list for multiple domains, keyed by lowercased domain names.
+#'   With the internal XPT reader, each multi-member file returns a named
+#'   list of tibbles. \code{ks_get_data_cache_clear()} returns
+#'   \code{NULL} invisibly.
 #' @seealso \code{\link{ks_batch_load}}, \code{\link{read.csv3}}
 #' @examples
 #' \dontrun{
@@ -208,6 +297,13 @@ read.csv3 <- function(file, with_length = FALSE) {
 #'
 #' ## Or override per call without changing the global option
 #' dm <- ks_get_data(dm, type = "xpt", xpt_reader = "internal")
+#'
+#' ## Reuse previously read datasets in this R process
+#' options(kstools.get_data.cache = TRUE)
+#' dat <- ks_get_data(dm, ae)
+#' dm <- ks_get_data(DM)
+#' dm <- ks_get_data(dm, refresh = TRUE)
+#' ks_get_data_cache_clear()
 #' }
 #' @name ks_get_data
 #' @importFrom cli cli_abort
@@ -218,10 +314,16 @@ ks_get_data <- function(...,
                         path = getOption("path.data", "."),
                         type = c("auto", "rds", "xpt", "xlsx",
                                  "csv", "csvks"),
-                        xpt_reader = getOption("kstools.xpt.reader",
-                                               "haven")) {
+                        xpt_reader = getOption("kstools.xpt.reader", "haven"),
+                        cache = getOption("kstools.get_data.cache", FALSE),
+                        refresh = FALSE) {
 
   type <- match.arg(type)
+
+  if (!isTRUE(cache) && !isFALSE(cache))
+    cli::cli_abort("{.arg cache} must be TRUE or FALSE.")
+  if (!isTRUE(refresh) && !isFALSE(refresh))
+    cli::cli_abort("{.arg refresh} must be TRUE or FALSE.")
 
   if (!is.character(xpt_reader) || length(xpt_reader) != 1L ||
       !xpt_reader %in% c("haven", "internal"))
@@ -298,16 +400,41 @@ ks_get_data <- function(...,
     if (is.data.frame(x)) dplyr::as_tibble(x) else x
   }
 
+  read_data <- function(file) finalise(read_fn(file))
+  load_data <- read_data
+  if (cache) {
+    max_bytes <- getOption("kstools.get_data.cache.max_bytes", 256 * 1024^2)
+    if (!is.numeric(max_bytes) || length(max_bytes) != 1L ||
+        !is.finite(max_bytes) || max_bytes < 0) {
+      cli::cli_abort(
+        "{.code kstools.get_data.cache.max_bytes} must be a finite, non-negative number of bytes."
+      )
+    }
+
+    .ks_data_cache$entries <- .ks_trim_data_cache(.ks_data_cache$entries, max_bytes)
+    reader_id <- if (effective_type == "xpt") paste0("xpt-", xpt_reader) else effective_type
+    load_data <- function(file) {
+      .ks_read_cached_data(file, reader_id, read_data, refresh, max_bytes)
+    }
+  }
+
   out <- vector("list", length(nm_vec))
   names(out) <- tolower(nm_vec)
-  out[[1L]] <- finalise(read_fn(first_res$path))
+  out[[1L]] <- load_data(first_res$path)
 
   if (length(nm_vec) > 1L) {
     for (i in seq.int(2L, length(nm_vec))) {
       res <- .ks_resolve_domain_file(nm_vec[i], one_ext, path, strategy)
-      out[[i]] <- finalise(read_fn(res$path))
+      out[[i]] <- load_data(res$path)
     }
   }
 
   if (length(out) == 1L) out[[1L]] else out
+}
+
+#' @rdname ks_get_data
+#' @export
+ks_get_data_cache_clear <- function() {
+  .ks_data_cache$entries <- list()
+  invisible(NULL)
 }

@@ -11,7 +11,7 @@ labels."><meta property="og:image" content="https://crow16384.github.io/kstools/
 
     <a class="navbar-brand me-2" href="../index.html">kstools</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -26,6 +26,7 @@ labels."><meta property="og:image" content="https://crow16384.github.io/kstools/
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/getting-started.html">Getting Started</a></li>
     <li><a class="dropdown-item" href="../articles/mianalyze.html">Multiple Imputation Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/clinical-workflows.html">Clinical Workflows</a></li>
+    <li><a class="dropdown-item" href="../articles/ks-get-data-cache.html">Loading and Caching Study Datasets</a></li>
     <li><a class="dropdown-item" href="../articles/impute-dtc.html">Imputing Incomplete Dates</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -62,8 +63,8 @@ labels.</p>
 
 
 <dt id="arg-with-length">with_length<a class="anchor" aria-label="anchor" href="#arg-with-length"></a></dt>
-<dd><p>If <code>TRUE</code>, the CSV file contains KeyStat metadata
-comments with types and lengths.
+<dd><p>If <code>TRUE</code>, strip lengths from character types
+declared in KeyStat metadata comments.
 Default is <code>FALSE</code>.</p></dd>
 
 </dl></div>
@@ -76,9 +77,9 @@ Default is <code>FALSE</code>.</p></dd>
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>File encoding should be UTF-8.
 Readable comments in the CSV file:
-<code>#NAME$character(length)|numeric$Label</code>.</p>
-<p>This function was written for correct reading of CSV files. Some CSV files
-without metadata in comments cannot be read correctly into R.</p>
+<code>#NAME$character(length)|numeric$Label</code>.
+Files without KeyStat comments are read as ordinary CSV with automatic
+column type detection, including when <code>with_length = TRUE</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

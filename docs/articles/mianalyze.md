@@ -557,7 +557,7 @@ A common workflow with the **mice** package:
 \
 [`library`](https://rdrr.io/r/base/library.html)`(`[`mice`](https://github.com/amices/mice)`)`\
 \
-`imp`` ``<-`` `[`mice`](https://amices.org/mice/reference/mice.html)`(``adsl``, m ``=`` ``20``)`\
+`imp`` ``<-`` `[`mice`](https://rdrr.io/pkg/mice/man/mice.html)`(``adsl``, m ``=`` ``20``)`\
 \
 `fits`` ``<-`` `[`with`](https://rdrr.io/r/base/with.html)`(`\
 `  ``imp``,`\

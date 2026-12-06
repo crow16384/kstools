@@ -64,9 +64,10 @@ Invisibly returns a named list of all extracted datasets.
   Each dataset is saved as a separate Parquet file (requires the arrow
   package).
 
-Members are extracted in parallel on non-Windows platforms
-([`mclapply`](https://rdrr.io/r/parallel/mclapply.html));
-[`lapply`](https://rdrr.io/r/base/lapply.html) is used on Windows.
+Members are extracted in parallel when multiple workers are available on
+non-Windows platforms. Extraction runs sequentially on Windows and when
+the CPU core count is unavailable. On macOS, `getconf` supplies the
+online logical CPU count if R cannot determine a core count.
 
 ## See also
 

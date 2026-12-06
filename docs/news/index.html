@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">kstools</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -22,6 +22,7 @@
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/getting-started.html">Getting Started</a></li>
     <li><a class="dropdown-item" href="../articles/mianalyze.html">Multiple Imputation Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/clinical-workflows.html">Clinical Workflows</a></li>
+    <li><a class="dropdown-item" href="../articles/ks-get-data-cache.html">Loading and Caching Study Datasets</a></li>
     <li><a class="dropdown-item" href="../articles/impute-dtc.html">Imputing Incomplete Dates</a></li>
   </ul></li>
 <li class="active nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -37,6 +38,21 @@
       <small>Source: <a href="https://github.com/crow16384/kstools/blob/HEAD/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.6.3" id="kstools-063">kstools 0.6.3<a class="anchor" aria-label="anchor" href="#kstools-063"></a></h2>
+<div class="section level3">
+<h3 id="enhancements-0-6-3">Enhancements<a class="anchor" aria-label="anchor" href="#enhancements-0-6-3"></a></h3>
+<ul><li>
+<code><a href="../reference/ks_get_data.html">ks_get_data()</a></code> can reuse datasets in a session-local, opt-in memory cache. Use <code>refresh = TRUE</code> to reread the requested files and <code><a href="../reference/ks_get_data.html">ks_get_data_cache_clear()</a></code> to clear the cache. The new <em>Loading and Caching Study Datasets</em> vignette shows examples.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="bug-fixes-0-6-3">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-6-3"></a></h3>
+<ul><li>Batch loaders use <code>getconf</code> on macOS when R cannot determine the CPU core count. They fall back to sequential reads when the count is unavailable. <code><a href="../reference/ks_batch_load.html">ks_batch_load()</a></code> reports per-file read errors before writing or assigning results in either execution mode.</li>
+<li>
+<code><a href="../reference/read.csv3.html">read.csv3()</a></code> and <code><a href="../reference/ks_get_data.html">ks_get_data()</a></code> read ordinary CSV files without KeyStat metadata, including in <code>type = "csvks"</code> mode.</li>
+<li>The internal XPT reader recognizes ISO 8601 SAS date and datetime formats such as <code>E8601DA</code> and <code>E8601DT</code>.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.6.2" id="kstools-062">kstools 0.6.2<a class="anchor" aria-label="anchor" href="#kstools-062"></a></h2>
 <div class="section level3">
@@ -154,7 +170,7 @@
 <li>
 <code><a href="../reference/ks_get_numdec.html">ks_get_numdec()</a></code>: groups where every value of <code>var</code> is <code>NA</code> now yield <code>NA_integer_</code> instead of <code>-Inf</code> (double), preserving the integer column type of <code>NUMDEC</code>.</li>
 <li>
-<code><a href="../reference/ks_batch_load.html">ks_batch_load()</a></code> (type <code>"xpt"</code>): now calls <code><a href="../reference/ks_read_xpt.html">ks_read_xpt()</a></code> instead of <code><a href="https://haven.tidyverse.org/reference/read_xpt.html" class="external-link">haven::read_xpt()</a></code>, restoring date conversion and SAS-attribute handling that were bypassed in the previous implementation.</li>
+<code><a href="../reference/ks_batch_load.html">ks_batch_load()</a></code> (type <code>"xpt"</code>): now calls <code><a href="../reference/ks_read_xpt.html">ks_read_xpt()</a></code> instead of <code><a href="https://rdrr.io/pkg/haven/man/read_xpt.html" class="external-link">haven::read_xpt()</a></code>, restoring date conversion and SAS-attribute handling that were bypassed in the previous implementation.</li>
 <li>
 <code><a href="../reference/ks_williams.html">ks_williams()</a></code>: the treatment-name whitespace check used a double-escaped regex (<code>"\\\\s"</code>) that matched a literal <code>\s</code> instead of actual whitespace. Fixed to <code>"\\s"</code>.</li>
 </ul></div>
@@ -185,7 +201,7 @@
 <div class="section level3">
 <h3 id="new-features-0-5-2">New features<a class="anchor" aria-label="anchor" href="#new-features-0-5-2"></a></h3>
 <ul><li>
-<code><a href="../reference/ks_impute_dtc.html">ks_impute_dtc()</a></code>: new function that parses truncated ISO 8601 date/datetime strings and imputes missing components. Accepts <code>direction = "start"</code>, <code>"end"</code>, or <code>"no"</code> and an optional <code>ref</code> reference date/datetime vector for same-period guided imputation (Cases A / B / C). Returns a <code>tibble(dt = POSIXct, imputation_flag = chr)</code> for direct use with <code><a href="https://dplyr.tidyverse.org/reference/bind_cols.html" class="external-link">dplyr::bind_cols()</a></code>.</li>
+<code><a href="../reference/ks_impute_dtc.html">ks_impute_dtc()</a></code>: new function that parses truncated ISO 8601 date/datetime strings and imputes missing components. Accepts <code>direction = "start"</code>, <code>"end"</code>, or <code>"no"</code> and an optional <code>ref</code> reference date/datetime vector for same-period guided imputation (Cases A / B / C). Returns a <code>tibble(dt = POSIXct, imputation_flag = chr)</code> for direct use with <code><a href="https://rdrr.io/pkg/dplyr/man/bind_cols.html" class="external-link">dplyr::bind_cols()</a></code>.</li>
 </ul><hr></div>
 </div>
     <div class="section level2">

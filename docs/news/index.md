@@ -1,5 +1,32 @@
 # Changelog
 
+## kstools 0.6.3
+
+### Enhancements
+
+- [`ks_get_data()`](https://crow16384.github.io/kstools/reference/ks_get_data.md)
+  can reuse datasets in a session-local, opt-in memory cache. Use
+  `refresh = TRUE` to reread the requested files and
+  [`ks_get_data_cache_clear()`](https://crow16384.github.io/kstools/reference/ks_get_data.md)
+  to clear the cache. The new *Loading and Caching Study Datasets*
+  vignette shows examples.
+
+### Bug fixes
+
+- Batch loaders use `getconf` on macOS when R cannot determine the CPU
+  core count. They fall back to sequential reads when the count is
+  unavailable.
+  [`ks_batch_load()`](https://crow16384.github.io/kstools/reference/ks_batch_load.md)
+  reports per-file read errors before writing or assigning results in
+  either execution mode.
+- [`read.csv3()`](https://crow16384.github.io/kstools/reference/read.csv3.md)
+  and
+  [`ks_get_data()`](https://crow16384.github.io/kstools/reference/ks_get_data.md)
+  read ordinary CSV files without KeyStat metadata, including in
+  `type = "csvks"` mode.
+- The internal XPT reader recognizes ISO 8601 SAS date and datetime
+  formats such as `E8601DA` and `E8601DT`.
+
 ## kstools 0.6.2
 
 ### New functions
@@ -191,7 +218,7 @@
   (type `"xpt"`): now calls
   [`ks_read_xpt()`](https://crow16384.github.io/kstools/reference/ks_read_xpt.md)
   instead of
-  [`haven::read_xpt()`](https://haven.tidyverse.org/reference/read_xpt.html),
+  [`haven::read_xpt()`](https://rdrr.io/pkg/haven/man/read_xpt.html),
   restoring date conversion and SAS-attribute handling that were
   bypassed in the previous implementation.
 - [`ks_williams()`](https://crow16384.github.io/kstools/reference/ks_williams.md):
@@ -246,7 +273,7 @@
   `"no"` and an optional `ref` reference date/datetime vector for
   same-period guided imputation (Cases A / B / C). Returns a
   `tibble(dt = POSIXct, imputation_flag = chr)` for direct use with
-  [`dplyr::bind_cols()`](https://dplyr.tidyverse.org/reference/bind_cols.html).
+  [`dplyr::bind_cols()`](https://rdrr.io/pkg/dplyr/man/bind_cols.html).
 
 ------------------------------------------------------------------------
 

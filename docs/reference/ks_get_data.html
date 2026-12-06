@@ -13,7 +13,7 @@ lowercased domain names)."><meta property="og:image" content="https://crow16384.
 
     <a class="navbar-brand me-2" href="../index.html">kstools</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -28,6 +28,7 @@ lowercased domain names)."><meta property="og:image" content="https://crow16384.
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/getting-started.html">Getting Started</a></li>
     <li><a class="dropdown-item" href="../articles/mianalyze.html">Multiple Imputation Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/clinical-workflows.html">Clinical Workflows</a></li>
+    <li><a class="dropdown-item" href="../articles/ks-get-data-cache.html">Loading and Caching Study Datasets</a></li>
     <li><a class="dropdown-item" href="../articles/impute-dtc.html">Imputing Incomplete Dates</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -46,7 +47,7 @@ lowercased domain names)."><meta property="og:image" content="https://crow16384.
 
     <div class="ref-description section level2">
     <p>Reads one or more data files from <code>path</code> and returns them as
-<code><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></code>s. A single-domain call returns a tibble; a
+<code><a href="https://rdrr.io/pkg/tibble/man/tibble.html" class="external-link">tibble</a></code>s. A single-domain call returns a tibble; a
 multi-domain call returns a named list of tibbles (names are the
 lowercased domain names).</p>
     </div>
@@ -57,8 +58,12 @@ lowercased domain names).</p>
 <span>  <span class="va">...</span>,</span>
 <span>  path <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">getOption</a></span><span class="op">(</span><span class="st">"path.data"</span>, <span class="st">"."</span><span class="op">)</span>,</span>
 <span>  type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"auto"</span>, <span class="st">"rds"</span>, <span class="st">"xpt"</span>, <span class="st">"xlsx"</span>, <span class="st">"csv"</span>, <span class="st">"csvks"</span><span class="op">)</span>,</span>
-<span>  xpt_reader <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">getOption</a></span><span class="op">(</span><span class="st">"kstools.xpt.reader"</span>, <span class="st">"haven"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span></code></pre></div>
+<span>  xpt_reader <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">getOption</a></span><span class="op">(</span><span class="st">"kstools.xpt.reader"</span>, <span class="st">"haven"</span><span class="op">)</span>,</span>
+<span>  cache <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">getOption</a></span><span class="op">(</span><span class="st">"kstools.get_data.cache"</span>, <span class="cn">FALSE</span><span class="op">)</span>,</span>
+<span>  refresh <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">ks_get_data_cache_clear</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -85,17 +90,32 @@ Defaults to <code>getOption("path.data", ".")</code>.</p></dd>
 (default) or <code>"internal"</code> (use <code><a href="ks_read_xpt.html">ks_read_xpt</a></code>).
 Defaults to <code>getOption("kstools.xpt.reader", "haven")</code>.</p></dd>
 
+
+<dt id="arg-cache">cache<a class="anchor" aria-label="anchor" href="#arg-cache"></a></dt>
+<dd><p>Whether to use the in-memory cache. Defaults to
+<code>getOption("kstools.get_data.cache", FALSE)</code>. With <code>FALSE</code>,
+the call reads from disk and leaves existing cache entries alone.</p></dd>
+
+
+<dt id="arg-refresh">refresh<a class="anchor" aria-label="anchor" href="#arg-refresh"></a></dt>
+<dd><p>Whether to reread the requested files when caching is
+enabled. Eligible results replace their cache entries.</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>For a single domain, a tibble. For two or more domains, a named
-list of tibbles keyed by the lowercased domain name.</p>
+    <p><code>ks_get_data()</code> returns a tibble for a single domain or a
+named list for multiple domains, keyed by lowercased domain names.
+With the internal XPT reader, each multi-member file returns a named
+list of tibbles. <code>ks_get_data_cache_clear()</code> returns
+<code>NULL</code> invisibly.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>Supported formats: <code>.rds</code> (R native), <code>.xpt</code> (SAS XPORT),
 <code>.xlsx</code> (Microsoft Excel), <code>.csv</code> (plain CSV),
-<code>.csv</code> with KeyStat comments (<code>type = "csvks"</code>).</p>
+<code>.csv</code> with KeyStat comments (<code>type = "csvks"</code>).
+Files without KeyStat metadata are read as plain CSV in either CSV mode.</p>
 <p>Domain names can be passed as bare names (<code>dm, ae</code>) or as quoted
 strings (<code>"dm", "ae"</code>); both forms are accepted. Lookup against the
 directory is <strong>case-insensitive</strong> for both stem and extension, so
@@ -112,7 +132,7 @@ format.</p>
 <p>For <code>.xpt</code> (SAS XPORT) files, the reader is selected by the
 <code>xpt_reader</code> argument (default from option
 <code>kstools.xpt.reader</code>, fallback <code>"haven"</code>):</p><dl><dt><code>"haven"</code></dt>
-<dd><p>(default) use <code><a href="https://haven.tidyverse.org/reference/read_xpt.html" class="external-link">haven::read_xpt()</a></code>.</p></dd>
+<dd><p>(default) use <code><a href="https://rdrr.io/pkg/haven/man/read_xpt.html" class="external-link">haven::read_xpt()</a></code>.</p></dd>
 
 <dt><code>"internal"</code></dt>
 <dd><p>use the package-internal
@@ -142,7 +162,19 @@ candidates.</p></dd>
 domain in full uppercase (extension case-insensitive); otherwise abort.</p></dd>
 
 
-</dl></div>
+</dl><p>With <code>cache = TRUE</code>, successfully read datasets are cached in memory
+for the current R process. Each entry is keyed by the resolved absolute
+file path and reader. File selection runs on every call, and a change in
+size or modification time triggers a new read. Use <code>refresh = TRUE</code>
+if a file may have changed while keeping both metadata values.
+Reads that warn, fail, or encounter a change in file metadata during
+reading do not populate the cache.</p>
+<p>The option <code>kstools.get_data.cache.max_bytes</code> controls the cache size
+in bytes, estimated from the sizes of the stored data objects. It defaults
+to 256 MiB. The least recently used entries are evicted first. A dataset
+larger than the limit is returned without caching it. Use
+<code>ks_get_data_cache_clear()</code> to remove all entries.</p>
+    </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p><code><a href="ks_batch_load.html">ks_batch_load</a></code>, <code><a href="read.csv3.html">read.csv3</a></code></p></div>
@@ -178,6 +210,13 @@ domain in full uppercase (extension case-insensitive); otherwise abort.</p></dd>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## Or override per call without changing the global option</span></span></span>
 <span class="r-in"><span><span class="va">dm</span> <span class="op">&lt;-</span> <span class="fu">ks_get_data</span><span class="op">(</span><span class="va">dm</span>, type <span class="op">=</span> <span class="st">"xpt"</span>, xpt_reader <span class="op">=</span> <span class="st">"internal"</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co">## Reuse previously read datasets in this R process</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">options</a></span><span class="op">(</span>kstools.get_data.cache <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">dat</span> <span class="op">&lt;-</span> <span class="fu">ks_get_data</span><span class="op">(</span><span class="va">dm</span>, <span class="va">ae</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">dm</span> <span class="op">&lt;-</span> <span class="fu">ks_get_data</span><span class="op">(</span><span class="va">DM</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">dm</span> <span class="op">&lt;-</span> <span class="fu">ks_get_data</span><span class="op">(</span><span class="va">dm</span>, refresh <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">ks_get_data_cache_clear</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

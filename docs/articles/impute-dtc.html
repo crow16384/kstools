@@ -26,7 +26,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">kstools</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -43,6 +43,7 @@
 <li><a class="dropdown-item" href="../articles/getting-started.html">Getting Started</a></li>
     <li><a class="dropdown-item" href="../articles/mianalyze.html">Multiple Imputation Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/clinical-workflows.html">Clinical Workflows</a></li>
+    <li><a class="dropdown-item" href="../articles/ks-get-data-cache.html">Loading and Caching Study Datasets</a></li>
     <li><a class="dropdown-item" href="../articles/impute-dtc.html">Imputing Incomplete Dates</a></li>
   </ul>
 </li>
@@ -87,7 +88,7 @@ the truncated value must be <strong>imputed</strong> before use.</p>
 tidyverse- compatible way. It returns a two-column tibble —
 <code>dt</code> (<code>POSIXct</code>) and <code>imputation_flag</code>
 (<code>character</code>) — that can be appended to a data frame with
-<code><a href="https://dplyr.tidyverse.org/reference/bind_cols.html" class="external-link">dplyr::bind_cols()</a></code> or
+<code><a href="https://rdrr.io/pkg/dplyr/man/bind_cols.html" class="external-link">dplyr::bind_cols()</a></code> or
 <code>tidyr::unpack(mutate(...))</code>.</p>
 <hr>
 </div>
@@ -377,7 +378,7 @@ evaluated in order:</p>
 <h2 id="leap-year-end-of-month">Leap-Year End-of-Month<a class="anchor" aria-label="anchor" href="#leap-year-end-of-month"></a>
 </h2>
 <p>The last day of the month is calculated per-year using
-<code><a href="https://lubridate.tidyverse.org/reference/days_in_month.html" class="external-link">lubridate::days_in_month()</a></code>, so leap years are always
+<code><a href="https://rdrr.io/pkg/lubridate/man/days_in_month.html" class="external-link">lubridate::days_in_month()</a></code>, so leap years are always
 handled correctly:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/ks_impute_dtc.html">ks_impute_dtc</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2020-02"</span>,   <span class="co"># leap year  → 2020-02-29</span></span>
@@ -468,10 +469,10 @@ reference, the reference time is used instead of 23:59.</p>
 <h2 id="vectorised-use-with-dplyr">Vectorised Use with dplyr<a class="anchor" aria-label="anchor" href="#vectorised-use-with-dplyr"></a>
 </h2>
 <p><code><a href="../reference/ks_impute_dtc.html">ks_impute_dtc()</a></code> returns a tibble, so it integrates
-naturally with <code><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">dplyr::mutate()</a></code> +
-<code><a href="https://tidyr.tidyverse.org/reference/pack.html" class="external-link">tidyr::unpack()</a></code>:</p>
+naturally with <code><a href="https://rdrr.io/pkg/dplyr/man/mutate.html" class="external-link">dplyr::mutate()</a></code> +
+<code><a href="https://rdrr.io/pkg/tidyr/man/pack.html" class="external-link">tidyr::unpack()</a></code>:</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">adsl_dtc</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span></span>
+<code class="sourceCode R"><span><span class="va">adsl_dtc</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/tibble/man/tibble.html" class="external-link">tibble</a></span><span class="op">(</span></span>
 <span>  USUBJID  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"01-%03d"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">6</span><span class="op">)</span>,</span>
 <span>  RFSTDTC  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2020-03-15T08:00"</span>,  <span class="co"># complete</span></span>
 <span>               <span class="st">"2020-03-15"</span>,        <span class="co"># date-only → Case D</span></span>
@@ -488,9 +489,9 @@ naturally with <code><a href="https://dplyr.tidyverse.org/reference/mutate.html"
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">adsl_dtc</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>imp <span class="op">=</span> <span class="fu"><a href="../reference/ks_impute_dtc.html">ks_impute_dtc</a></span><span class="op">(</span><span class="va">RFSTDTC</span>, <span class="st">"start"</span>, ref <span class="op">=</span> <span class="va">RFSTREF</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">tidyr</span><span class="fu">::</span><span class="fu"><a href="https://tidyr.tidyverse.org/reference/pack.html" class="external-link">unpack</a></span><span class="op">(</span><span class="va">imp</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">USUBJID</span>, <span class="va">RFSTDTC</span>, <span class="va">dt</span>, <span class="va">imputation_flag</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>imp <span class="op">=</span> <span class="fu"><a href="../reference/ks_impute_dtc.html">ks_impute_dtc</a></span><span class="op">(</span><span class="va">RFSTDTC</span>, <span class="st">"start"</span>, ref <span class="op">=</span> <span class="va">RFSTREF</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">tidyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/tidyr/man/pack.html" class="external-link">unpack</a></span><span class="op">(</span><span class="va">imp</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">USUBJID</span>, <span class="va">RFSTDTC</span>, <span class="va">dt</span>, <span class="va">imputation_flag</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 4</span></span></span>
 <span><span class="co">#&gt;   USUBJID RFSTDTC          dt                  imputation_flag</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;dttm&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          </span></span>
@@ -504,10 +505,10 @@ naturally with <code><a href="https://dplyr.tidyverse.org/reference/mutate.html"
 records for medical review or to drive sensitivity analyses:</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">adsl_dtc</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>imp <span class="op">=</span> <span class="fu"><a href="../reference/ks_impute_dtc.html">ks_impute_dtc</a></span><span class="op">(</span><span class="va">RFSTDTC</span>, <span class="st">"start"</span>, ref <span class="op">=</span> <span class="va">RFSTREF</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">tidyr</span><span class="fu">::</span><span class="fu"><a href="https://tidyr.tidyverse.org/reference/pack.html" class="external-link">unpack</a></span><span class="op">(</span><span class="va">imp</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">imputation_flag</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">USUBJID</span>, <span class="va">RFSTDTC</span>, <span class="va">imputation_flag</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>imp <span class="op">=</span> <span class="fu"><a href="../reference/ks_impute_dtc.html">ks_impute_dtc</a></span><span class="op">(</span><span class="va">RFSTDTC</span>, <span class="st">"start"</span>, ref <span class="op">=</span> <span class="va">RFSTREF</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">tidyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/tidyr/man/pack.html" class="external-link">unpack</a></span><span class="op">(</span><span class="va">imp</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">imputation_flag</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">USUBJID</span>, <span class="va">RFSTDTC</span>, <span class="va">imputation_flag</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3 × 3</span></span></span>
 <span><span class="co">#&gt;   USUBJID RFSTDTC    imputation_flag</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          </span></span>

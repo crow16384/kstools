@@ -37,4 +37,8 @@ Loads all files of one type from a directory (or \code{.zip}) in batch.
 Supported types are \code{csv}, \code{xlsx}, \code{xpt}, and \code{rds}.
 Results can be returned as a named list, assigned to \code{.GlobalEnv},
 saved as individual \code{.rds}, and/or saved as one \code{.RData}.
+Files are read sequentially on Windows and when the CPU core count
+is unavailable. On macOS, \code{getconf} supplies the online logical CPU
+count if R cannot determine a core count. Read errors are reported
+by file before any output is saved or assigned.
 }

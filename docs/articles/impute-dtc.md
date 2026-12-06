@@ -16,8 +16,8 @@ truncated value must be **imputed** before use.
 handles this imputation in a vectorised, tidyverse- compatible way. It
 returns a two-column tibble — `dt` (`POSIXct`) and `imputation_flag`
 (`character`) — that can be appended to a data frame with
-[`dplyr::bind_cols()`](https://dplyr.tidyverse.org/reference/bind_cols.html)
-or `tidyr::unpack(mutate(...))`.
+[`dplyr::bind_cols()`](https://rdrr.io/pkg/dplyr/man/bind_cols.html) or
+`tidyr::unpack(mutate(...))`.
 
 ------------------------------------------------------------------------
 
@@ -154,7 +154,7 @@ component extraction.
 ## Leap-Year End-of-Month
 
 The last day of the month is calculated per-year using
-[`lubridate::days_in_month()`](https://lubridate.tidyverse.org/reference/days_in_month.html),
+[`lubridate::days_in_month()`](https://rdrr.io/pkg/lubridate/man/days_in_month.html),
 so leap years are always handled correctly:
 
 \
@@ -245,11 +245,11 @@ reference, the reference time is used instead of 23:59.
 
 [`ks_impute_dtc()`](https://crow16384.github.io/kstools/reference/ks_impute_dtc.md)
 returns a tibble, so it integrates naturally with
-[`dplyr::mutate()`](https://dplyr.tidyverse.org/reference/mutate.html) +
-[`tidyr::unpack()`](https://tidyr.tidyverse.org/reference/pack.html):
+[`dplyr::mutate()`](https://rdrr.io/pkg/dplyr/man/mutate.html) +
+[`tidyr::unpack()`](https://rdrr.io/pkg/tidyr/man/pack.html):
 
 \
-`adsl_dtc`` ``<-`` ``tibble``::`[`tibble`](https://tibble.tidyverse.org/reference/tibble.html)`(`\
+`adsl_dtc`` ``<-`` ``tibble``::`[`tibble`](https://rdrr.io/pkg/tibble/man/tibble.html)`(`\
 `  USUBJID  ``=`` `[`sprintf`](https://rdrr.io/r/base/sprintf.html)`(``"01-%03d"``, ``1``:``6``)``,`\
 `  RFSTDTC  ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"2020-03-15T08:00"``,  ``# complete`\
 `               ``"2020-03-15"``,        ``# date-only → Case D`\
@@ -266,9 +266,9 @@ returns a tibble, so it integrates naturally with
 `)`\
 \
 `adsl_dtc`` ``|>`\
-`  `[`mutate`](https://dplyr.tidyverse.org/reference/mutate.html)`(``imp ``=`` `[`ks_impute_dtc`](https://crow16384.github.io/kstools/reference/ks_impute_dtc.md)`(``RFSTDTC``, ``"start"``, ref ``=`` ``RFSTREF``)``)`` ``|>`\
-`  ``tidyr``::`[`unpack`](https://tidyr.tidyverse.org/reference/pack.html)`(``imp``)`` ``|>`\
-`  `[`select`](https://dplyr.tidyverse.org/reference/select.html)`(``USUBJID``, ``RFSTDTC``, ``dt``, ``imputation_flag``)`\
+`  `[`mutate`](https://rdrr.io/pkg/dplyr/man/mutate.html)`(``imp ``=`` `[`ks_impute_dtc`](https://crow16384.github.io/kstools/reference/ks_impute_dtc.md)`(``RFSTDTC``, ``"start"``, ref ``=`` ``RFSTREF``)``)`` ``|>`\
+`  ``tidyr``::`[`unpack`](https://rdrr.io/pkg/tidyr/man/pack.html)`(``imp``)`` ``|>`\
+`  `[`select`](https://rdrr.io/pkg/dplyr/man/select.html)`(``USUBJID``, ``RFSTDTC``, ``dt``, ``imputation_flag``)`\
 `#> ``# A tibble: 6 × 4`\
 `#>   USUBJID RFSTDTC          dt                  imputation_flag`\
 `#>   ``<chr>``   ``<chr>``            ``<dttm>``              ``<chr>``          `\
@@ -284,10 +284,10 @@ medical review or to drive sensitivity analyses:
 
 \
 `adsl_dtc`` ``|>`\
-`  `[`mutate`](https://dplyr.tidyverse.org/reference/mutate.html)`(``imp ``=`` `[`ks_impute_dtc`](https://crow16384.github.io/kstools/reference/ks_impute_dtc.md)`(``RFSTDTC``, ``"start"``, ref ``=`` ``RFSTREF``)``)`` ``|>`\
-`  ``tidyr``::`[`unpack`](https://tidyr.tidyverse.org/reference/pack.html)`(``imp``)`` ``|>`\
-`  `[`filter`](https://dplyr.tidyverse.org/reference/filter.html)`(``!`[`is.na`](https://rdrr.io/r/base/NA.html)`(``imputation_flag``)``)`` ``|>`\
-`  `[`select`](https://dplyr.tidyverse.org/reference/select.html)`(``USUBJID``, ``RFSTDTC``, ``imputation_flag``)`\
+`  `[`mutate`](https://rdrr.io/pkg/dplyr/man/mutate.html)`(``imp ``=`` `[`ks_impute_dtc`](https://crow16384.github.io/kstools/reference/ks_impute_dtc.md)`(``RFSTDTC``, ``"start"``, ref ``=`` ``RFSTREF``)``)`` ``|>`\
+`  ``tidyr``::`[`unpack`](https://rdrr.io/pkg/tidyr/man/pack.html)`(``imp``)`` ``|>`\
+`  `[`filter`](https://rdrr.io/pkg/dplyr/man/filter.html)`(``!`[`is.na`](https://rdrr.io/r/base/NA.html)`(``imputation_flag``)``)`` ``|>`\
+`  `[`select`](https://rdrr.io/pkg/dplyr/man/select.html)`(``USUBJID``, ``RFSTDTC``, ``imputation_flag``)`\
 `#> ``# A tibble: 3 × 3`\
 `#>   USUBJID RFSTDTC    imputation_flag`\
 `#>   ``<chr>``   ``<chr>``      ``<chr>``          `\

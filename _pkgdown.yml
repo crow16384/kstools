@@ -34,6 +34,8 @@ navbar:
           href: articles/mianalyze.html
         - text: Clinical Workflows
           href: articles/clinical-workflows.html
+        - text: Loading and Caching Study Datasets
+          href: articles/ks-get-data-cache.html
         - text: Imputing Incomplete Dates
           href: articles/impute-dtc.html
     news:
@@ -130,4 +132,5 @@ articles:
       - getting-started
       - mianalyze
       - clinical-workflows
+      - ks-get-data-cache
       - impute-dtc

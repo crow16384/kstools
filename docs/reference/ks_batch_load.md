@@ -3,7 +3,11 @@
 Loads all files of one type from a directory (or `.zip`) in batch.
 Supported types are `csv`, `xlsx`, `xpt`, and `rds`. Results can be
 returned as a named list, assigned to `.GlobalEnv`, saved as individual
-`.rds`, and/or saved as one `.RData`.
+`.rds`, and/or saved as one `.RData`. Files are read sequentially on
+Windows and when the CPU core count is unavailable. On macOS, `getconf`
+supplies the online logical CPU count if R cannot determine a core
+count. Read errors are reported by file before any output is saved or
+assigned.
 
 ## Usage
 

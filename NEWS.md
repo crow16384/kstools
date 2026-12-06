@@ -1,3 +1,23 @@
+# kstools 0.6.3
+
+## Enhancements
+
+- `ks_get_data()` can reuse datasets in a session-local, opt-in memory cache.
+  Use `refresh = TRUE` to reread the requested files and
+  `ks_get_data_cache_clear()` to clear the cache.
+  The new *Loading and Caching Study Datasets* vignette shows examples.
+
+## Bug fixes
+
+- Batch loaders use `getconf` on macOS when R cannot determine the CPU core
+  count. They fall back to sequential reads when the count is unavailable.
+  `ks_batch_load()` reports per-file read errors before writing or assigning
+  results in either execution mode.
+- `read.csv3()` and `ks_get_data()` read ordinary CSV files without KeyStat
+  metadata, including in `type = "csvks"` mode.
+- The internal XPT reader recognizes ISO 8601 SAS date and datetime formats
+  such as `E8601DA` and `E8601DT`.
+
 # kstools 0.6.2
 
 ## New functions

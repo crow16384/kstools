@@ -12,7 +12,7 @@ tools.
 [`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"."``, repos ``=`` ``NULL``, type ``=`` ``"source"``)`\
 \
 `# from GitHub`\
-`remotes``::`[`install_github`](https://remotes.r-lib.org/reference/install_github.html)`(``"crow16384/kstools"``)`
+`remotes``::`[`install_github`](https://rdrr.io/pkg/remotes/man/install_github.html)`(``"crow16384/kstools"``)`
 
 ## Descriptive Summary
 

@@ -26,7 +26,7 @@ ks_read_xpt(file, convert_dates = TRUE, warn = TRUE, n_threads = NULL)
 - warn:
 
   Logical. If `TRUE` (default), parser warnings are emitted via
-  [cli::cli_warn](https://cli.r-lib.org/reference/cli_abort.html).
+  [cli::cli_warn](https://rdrr.io/pkg/cli/man/cli_abort.html).
 
 - n_threads:
 

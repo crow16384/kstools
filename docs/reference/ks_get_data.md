@@ -1,9 +1,9 @@
 # Load domain files and return them
 
 Reads one or more data files from `path` and returns them as
-[`tibble`](https://tibble.tidyverse.org/reference/tibble.html)s. A
-single-domain call returns a tibble; a multi-domain call returns a named
-list of tibbles (names are the lowercased domain names).
+[`tibble`](https://rdrr.io/pkg/tibble/man/tibble.html)s. A single-domain
+call returns a tibble; a multi-domain call returns a named list of
+tibbles (names are the lowercased domain names).
 
 ## Usage
 
@@ -12,8 +12,12 @@ ks_get_data(
   ...,
   path = getOption("path.data", "."),
   type = c("auto", "rds", "xpt", "xlsx", "csv", "csvks"),
-  xpt_reader = getOption("kstools.xpt.reader", "haven")
+  xpt_reader = getOption("kstools.xpt.reader", "haven"),
+  cache = getOption("kstools.get_data.cache", FALSE),
+  refresh = FALSE
 )
+
+ks_get_data_cache_clear()
 ```
 
 ## Arguments
@@ -39,16 +43,30 @@ ks_get_data(
   [`ks_read_xpt`](https://crow16384.github.io/kstools/reference/ks_read_xpt.md)).
   Defaults to `getOption("kstools.xpt.reader", "haven")`.
 
+- cache:
+
+  Whether to use the in-memory cache. Defaults to
+  `getOption("kstools.get_data.cache", FALSE)`. With `FALSE`, the call
+  reads from disk and leaves existing cache entries alone.
+
+- refresh:
+
+  Whether to reread the requested files when caching is enabled.
+  Eligible results replace their cache entries.
+
 ## Value
 
-For a single domain, a tibble. For two or more domains, a named list of
-tibbles keyed by the lowercased domain name.
+`ks_get_data()` returns a tibble for a single domain or a named list for
+multiple domains, keyed by lowercased domain names. With the internal
+XPT reader, each multi-member file returns a named list of tibbles.
+`ks_get_data_cache_clear()` returns `NULL` invisibly.
 
 ## Details
 
 Supported formats: `.rds` (R native), `.xpt` (SAS XPORT), `.xlsx`
 (Microsoft Excel), `.csv` (plain CSV), `.csv` with KeyStat comments
-(`type = "csvks"`).
+(`type = "csvks"`). Files without KeyStat metadata are read as plain CSV
+in either CSV mode.
 
 Domain names can be passed as bare names (`dm, ae`) or as quoted strings
 (`"dm", "ae"`); both forms are accepted. Lookup against the directory is
@@ -71,7 +89,7 @@ argument (default from option `kstools.xpt.reader`, fallback `"haven"`):
 - `"haven"`:
 
   (default) use
-  [`haven::read_xpt()`](https://haven.tidyverse.org/reference/read_xpt.html).
+  [`haven::read_xpt()`](https://rdrr.io/pkg/haven/man/read_xpt.html).
 
 - `"internal"`:
 
@@ -104,6 +122,20 @@ controlled by the global option `kstools.get_data.case`:
 
   require a candidate whose file stem equals the domain in full
   uppercase (extension case-insensitive); otherwise abort.
+
+With `cache = TRUE`, successfully read datasets are cached in memory for
+the current R process. Each entry is keyed by the resolved absolute file
+path and reader. File selection runs on every call, and a change in size
+or modification time triggers a new read. Use `refresh = TRUE` if a file
+may have changed while keeping both metadata values. Reads that warn,
+fail, or encounter a change in file metadata during reading do not
+populate the cache.
+
+The option `kstools.get_data.cache.max_bytes` controls the cache size in
+bytes, estimated from the sizes of the stored data objects. It defaults
+to 256 MiB. The least recently used entries are evicted first. A dataset
+larger than the limit is returned without caching it. Use
+`ks_get_data_cache_clear()` to remove all entries.
 
 ## See also
 
@@ -141,5 +173,12 @@ dm <- ks_get_data(dm, type = "xpt")
 
 ## Or override per call without changing the global option
 dm <- ks_get_data(dm, type = "xpt", xpt_reader = "internal")
+
+## Reuse previously read datasets in this R process
+options(kstools.get_data.cache = TRUE)
+dat <- ks_get_data(dm, ae)
+dm <- ks_get_data(DM)
+dm <- ks_get_data(dm, refresh = TRUE)
+ks_get_data_cache_clear()
 } # }
 ```

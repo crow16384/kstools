@@ -110,6 +110,34 @@ test_that("ks_read_xpt errors on missing file", {
   expect_error(ks_read_xpt(tempfile()), "does not exist")
 })
 
+test_that("multi-member XPT extraction works with an unknown core count", {
+  local_mocked_bindings(.ks_macos_online_cpus = function() NA_integer_)
+  local_mocked_bindings(
+    detectCores = function(...) NA_integer_,
+    mclapply = function(...) stop("Unexpected parallel extraction"),
+    .package = "parallel"
+  )
+  tmp <- withr::local_tempdir()
+  dm_file <- file.path(tmp, "dm.xpt")
+  ae_file <- file.path(tmp, "ae.xpt")
+  multi_file <- file.path(tmp, "study.xpt")
+  ks_write_xpt(data.frame(X = 1), dm_file, version = 8L, dataset_name = "DM")
+  ks_write_xpt(data.frame(X = 2), ae_file, version = 8L, dataset_name = "AE")
+
+  dm_bytes <- readBin(dm_file, "raw", file.size(dm_file))
+  ae_bytes <- readBin(ae_file, "raw", file.size(ae_file))
+  ae_start <- ks_xpt_content(ae_file)$ae[["start"]]
+  writeBin(c(dm_bytes, ae_bytes[seq.int(ae_start, length(ae_bytes))]), multi_file)
+
+  out <- file.path(tmp, "out")
+  domains <- ks_batch_load_from_single_xpt(multi_file, "save", "rds", out)
+  expect_named(domains, c("dm", "ae"))
+  expect_equal(as.numeric(domains$dm$X), 1)
+  expect_equal(as.numeric(domains$ae$X), 2)
+  expect_identical(readRDS(file.path(out, "dm.rds")), domains$dm)
+  expect_identical(readRDS(file.path(out, "ae.rds")), domains$ae)
+})
+
 test_that("V8 (long-name) format round-trips", {
   skip_on_cran()
   df <- data.frame(

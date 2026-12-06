@@ -43,7 +43,7 @@ population or treatment arm and join the results on the &amp;lt;l1&amp;gt;,
 
     <a class="navbar-brand me-2" href="../index.html">kstools</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -58,6 +58,7 @@ population or treatment arm and join the results on the &amp;lt;l1&amp;gt;,
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/getting-started.html">Getting Started</a></li>
     <li><a class="dropdown-item" href="../articles/mianalyze.html">Multiple Imputation Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/clinical-workflows.html">Clinical Workflows</a></li>
+    <li><a class="dropdown-item" href="../articles/ks-get-data-cache.html">Loading and Caching Study Datasets</a></li>
     <li><a class="dropdown-item" href="../articles/impute-dtc.html">Imputing Incomplete Dates</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -114,17 +115,17 @@ row per event, not one row per subject).</p></dd>
 
 
 <dt id="arg-id">id<a class="anchor" aria-label="anchor" href="#arg-id"></a></dt>
-<dd><p>&lt;<code><a href="https://dplyr.tidyverse.org/reference/dplyr_data_masking.html" class="external-link">data-masking</a></code>&gt; Bare name of the
+<dd><p>&lt;<code><a href="https://rdrr.io/pkg/dplyr/man/dplyr_data_masking.html" class="external-link">data-masking</a></code>&gt; Bare name of the
 column holding the unique subject identifier.</p></dd>
 
 
 <dt id="arg-l-">l1<a class="anchor" aria-label="anchor" href="#arg-l-"></a></dt>
-<dd><p>&lt;<code><a href="https://dplyr.tidyverse.org/reference/dplyr_data_masking.html" class="external-link">data-masking</a></code>&gt; Bare name of the
+<dd><p>&lt;<code><a href="https://rdrr.io/pkg/dplyr/man/dplyr_data_masking.html" class="external-link">data-masking</a></code>&gt; Bare name of the
 top-level code column (e.g. <code>meddra_soc</code>).</p></dd>
 
 
 <dt id="arg-l-">l2<a class="anchor" aria-label="anchor" href="#arg-l-"></a></dt>
-<dd><p>&lt;<code><a href="https://dplyr.tidyverse.org/reference/dplyr_data_masking.html" class="external-link">data-masking</a></code>&gt; Bare name of the
+<dd><p>&lt;<code><a href="https://rdrr.io/pkg/dplyr/man/dplyr_data_masking.html" class="external-link">data-masking</a></code>&gt; Bare name of the
 lower-level code column (e.g. <code>meddra_pt</code>).</p></dd>
 
 
@@ -135,7 +136,7 @@ column for the overall-total row.  Default: <code>"Total subjects"</code>.</p></
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A <code><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></code> with one row per display line,
+    <p>A <code><a href="https://rdrr.io/pkg/tibble/man/tibble.html" class="external-link">tibble</a></code> with one row per display line,
 ordered by top-level code then lower-level code:</p><dl><dt><code>ord0</code>, <code>ord</code></dt>
 <dd><p>Integer sort keys.
 <code>ord0 = 1</code> / <code>ord = 1</code>: overall total;
@@ -187,7 +188,7 @@ rows); PT name for detail rows.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 7    2        Nervous   3  Head 2 2</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## Add formatted value column once pop is known</span></span></span>
-<span class="r-in"><span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span><span class="va">res</span>, value <span class="op">=</span> <span class="fu"><a href="ks_n_pct.html">ks_n_pct</a></span><span class="op">(</span><span class="va">n</span>, totals <span class="op">=</span> <span class="fl">10</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html" class="external-link">mutate</a></span><span class="op">(</span><span class="va">res</span>, value <span class="op">=</span> <span class="fu"><a href="ks_n_pct.html">ks_n_pct</a></span><span class="op">(</span><span class="va">n</span>, totals <span class="op">=</span> <span class="fl">10</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ord0            soc ord    pt n e      value</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1    1 Total subjects   1  &lt;NA&gt; 4 6 4 ( 40.0%)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2    2        Cardiac   2  &lt;NA&gt; 2 3 2 ( 20.0%)</span>
@@ -201,12 +202,12 @@ rows); PT name for detail rows.</p></dd>
 <span class="r-in"><span><span class="va">pop</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>A <span class="op">=</span> <span class="fl">5</span>, B <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">ae</span><span class="op">$</span><span class="va">trt</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"A"</span>,<span class="st">"B"</span><span class="op">)</span>, each <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">ae</span> <span class="op">|&gt;</span></span></span>
-<span class="r-in"><span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">trt</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
-<span class="r-in"><span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_map.html" class="external-link">group_modify</a></span><span class="op">(</span></span></span>
+<span class="r-in"><span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">trt</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
+<span class="r-in"><span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/group_map.html" class="external-link">group_modify</a></span><span class="op">(</span></span></span>
 <span class="r-in"><span>    <span class="op">~</span> <span class="fu">ks_desc_coded</span><span class="op">(</span><span class="va">.x</span>, id <span class="op">=</span> <span class="va">usubjid</span>, l1 <span class="op">=</span> <span class="va">soc</span>, l2 <span class="op">=</span> <span class="va">pt</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
-<span class="r-in"><span>      <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>value <span class="op">=</span> <span class="fu"><a href="ks_n_pct.html">ks_n_pct</a></span><span class="op">(</span><span class="va">n</span>, <span class="va">pop</span><span class="op">[</span><span class="va">.y</span><span class="op">$</span><span class="va">trt</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span>      <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>value <span class="op">=</span> <span class="fu"><a href="ks_n_pct.html">ks_n_pct</a></span><span class="op">(</span><span class="va">n</span>, <span class="va">pop</span><span class="op">[</span><span class="va">.y</span><span class="op">$</span><span class="va">trt</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span>  <span class="op">)</span> <span class="op">|&gt;</span></span></span>
-<span class="r-in"><span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">ungroup</a></span><span class="op">(</span><span class="op">)</span></span></span>
+<span class="r-in"><span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/dplyr/man/group_by.html" class="external-link">ungroup</a></span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 12 × 8</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    trt    ord0 soc              ord pt        n     e value     </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     </span>

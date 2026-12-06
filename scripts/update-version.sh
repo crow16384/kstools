@@ -78,10 +78,10 @@ fi
 # Final grep for the PREVIOUS version: every surviving hit must be
 # legitimately historical (changelog section titles). Fail loudly otherwise.
 if [[ "$NEW_VERSION" != "$OLD_VERSION" ]]; then
-    HITS=$(grep -rIn --exclude-dir=.git --exclude-dir=docs --exclude-dir=renv \
+    HITS=$(grep -rInF --exclude-dir=.git --exclude-dir=docs --exclude-dir=renv \
                --exclude-dir=*.Rcheck "$OLD_VERSION" . 2>/dev/null || true)
     # NEWS.md history sections legitimately keep old version numbers
-    HITS=$(echo "$HITS" | grep -v '^NEWS\.md:' || true)
+    HITS=$(echo "$HITS" | grep -v '^\./NEWS\.md:' || true)
     if [[ -n "$HITS" ]]; then
         echo -e "${YELLOW}Stale references to $OLD_VERSION outside NEWS.md — REVIEW:${NC}"
         echo "$HITS"

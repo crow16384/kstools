@@ -42,8 +42,8 @@ ks_impute_dtc(x, direction = "no", tz = "UTC", ref = NULL)
 
 ## Value
 
-A [`tibble`](https://tibble.tidyverse.org/reference/tibble.html) with
-one row per element of `x` and two columns:
+A [`tibble`](https://rdrr.io/pkg/tibble/man/tibble.html) with one row
+per element of `x` and two columns:
 
 - `dt`:
 

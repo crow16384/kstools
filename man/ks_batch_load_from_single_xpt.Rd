@@ -47,9 +47,10 @@ as a separate \code{.rds} file inside the \code{save_path} directory.}
 saved as a separate Parquet file (requires the \pkg{arrow} package).}
 }
 
-Members are extracted in parallel on non-Windows platforms
-(\code{\link[parallel]{mclapply}}); \code{\link[base]{lapply}} is used
-on Windows.
+Members are extracted in parallel when multiple workers are available
+on non-Windows platforms. Extraction runs sequentially on Windows and
+when the CPU core count is unavailable. On macOS, \code{getconf} supplies
+the online logical CPU count if R cannot determine a core count.
 }
 \examples{
 \dontrun{

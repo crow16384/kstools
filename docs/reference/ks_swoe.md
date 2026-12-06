@@ -4,7 +4,7 @@ Encodes each level of a categorical variable with a smoothed log-odds of
 the response, relative to the overall response rate. Useful as a numeric
 replacement for a factor when screening logistic-type models. Designed
 for use inside
-[`dplyr::mutate()`](https://dplyr.tidyverse.org/reference/mutate.html).
+[`dplyr::mutate()`](https://rdrr.io/pkg/dplyr/man/mutate.html).
 
 ## Usage
 
