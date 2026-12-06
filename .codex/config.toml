@@ -1,0 +1,7 @@
+default_permissions = "kstools-git"
+
+[permissions.kstools-git]
+extends = ":workspace"
+
+[permissions.kstools-git.filesystem."/Users/meguty/Develop/R/kstools"]
+".git" = "write"
