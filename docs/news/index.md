@@ -1,5 +1,17 @@
 # Changelog
 
+## kstools 0.6.4
+
+### Bug fixes
+
+- [`ks_read_xpt()`](https://crow16384.github.io/kstools/reference/ks_read_xpt.md)
+  accepts abbreviated SAS numeric fields, returns dataset labels, and
+  reports corrupt members as errors. V8 reads and writes preserve the
+  observation count, including trailing blank rows.
+- [`ks_write_xpt()`](https://crow16384.github.io/kstools/reference/ks_write_xpt.md)
+  preserves SAS special numeric missing codes from `sas.missing.tag` and
+  haven tagged NAs.
+
 ## kstools 0.6.3
 
 ### Enhancements
@@ -218,7 +230,7 @@
   (type `"xpt"`): now calls
   [`ks_read_xpt()`](https://crow16384.github.io/kstools/reference/ks_read_xpt.md)
   instead of
-  [`haven::read_xpt()`](https://rdrr.io/pkg/haven/man/read_xpt.html),
+  [`haven::read_xpt()`](https://haven.tidyverse.org/reference/read_xpt.html),
   restoring date conversion and SAS-attribute handling that were
   bypassed in the previous implementation.
 - [`ks_williams()`](https://crow16384.github.io/kstools/reference/ks_williams.md):
@@ -273,7 +285,7 @@
   `"no"` and an optional `ref` reference date/datetime vector for
   same-period guided imputation (Cases A / B / C). Returns a
   `tibble(dt = POSIXct, imputation_flag = chr)` for direct use with
-  [`dplyr::bind_cols()`](https://rdrr.io/pkg/dplyr/man/bind_cols.html).
+  [`dplyr::bind_cols()`](https://dplyr.tidyverse.org/reference/bind_cols.html).
 
 ------------------------------------------------------------------------
 

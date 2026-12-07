@@ -13,7 +13,7 @@ returned as a named list of tibbles, one per dataset.'><meta property="og:image"
 
     <a class="navbar-brand me-2" href="../index.html">kstools</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -73,7 +73,7 @@ such columns are returned as numeric SAS day / second values.</p></dd>
 
 <dt id="arg-warn">warn<a class="anchor" aria-label="anchor" href="#arg-warn"></a></dt>
 <dd><p>Logical. If <code>TRUE</code> (default), parser warnings are emitted via
-<a href="https://rdrr.io/pkg/cli/man/cli_abort.html" class="external-link">cli::cli_warn</a>.</p></dd>
+<a href="https://cli.r-lib.org/reference/cli_abort.html" class="external-link">cli::cli_warn</a>.</p></dd>
 
 
 <dt id="arg-n-threads">n_threads<a class="anchor" aria-label="anchor" href="#arg-n-threads"></a></dt>
@@ -89,7 +89,13 @@ a multi-member file.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>Date and datetime conversion, when enabled, applies the SAS-to-R epoch
+    <p>Dataset labels are stored in the tibble's <code>"label"</code> attribute. SAS special
+numeric missings are returned as <code>NA</code> with their codes in the column's
+<code>"sas.missing.tag"</code> attribute. An invalid member causes the read to fail.</p>
+<p>V8 files with an observation count preserve all rows. In V5 and older
+files with no usable observation count, trailing rows consisting entirely
+of spaces are interpreted as record padding.</p>
+<p>Date and datetime conversion, when enabled, applies the SAS-to-R epoch
 shift of 3653 days (315,619,200 seconds) and assigns the appropriate
 <code>Date</code> / <code>POSIXct</code> class to columns whose SAS format is recognised as a
 date or datetime format.</p>

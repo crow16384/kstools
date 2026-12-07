@@ -68,6 +68,11 @@ The output file path, invisibly.
 Date and datetime conversion, when enabled, applies the R-to-SAS epoch
 shift to columns of class `Date` or `POSIXct`.
 
+SAS special numeric missings (`._`, `.A` through `.Z`) can be supplied
+via `"sas.missing.tag"` or tagged NAs from haven. For the attribute, use
+a character vector with one entry per row and `""` or `NA` for untagged
+rows. Conflicting tags cause an error.
+
 ## See also
 
 [`ks_read_xpt()`](https://crow16384.github.io/kstools/reference/ks_read_xpt.md)

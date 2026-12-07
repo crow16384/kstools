@@ -1,9 +1,9 @@
 # Load domain files and return them
 
 Reads one or more data files from `path` and returns them as
-[`tibble`](https://rdrr.io/pkg/tibble/man/tibble.html)s. A single-domain
-call returns a tibble; a multi-domain call returns a named list of
-tibbles (names are the lowercased domain names).
+[`tibble`](https://tibble.tidyverse.org/reference/tibble.html)s. A
+single-domain call returns a tibble; a multi-domain call returns a named
+list of tibbles (names are the lowercased domain names).
 
 ## Usage
 
@@ -89,7 +89,7 @@ argument (default from option `kstools.xpt.reader`, fallback `"haven"`):
 - `"haven"`:
 
   (default) use
-  [`haven::read_xpt()`](https://rdrr.io/pkg/haven/man/read_xpt.html).
+  [`haven::read_xpt()`](https://haven.tidyverse.org/reference/read_xpt.html).
 
 - `"internal"`:
 

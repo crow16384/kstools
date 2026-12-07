@@ -6,7 +6,7 @@
 GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](https://www.gnu.org/licenses/gpl-3.0.en.html)
 [![pkgdown
 site](https://img.shields.io/badge/pkgdown-site-2A7FFF)](https://crow16384.github.io/kstools/)
-[![Version](https://img.shields.io/badge/version-0.6.3-blue)](https://github.com/crow16384/kstools/releases/latest)
+[![Version](https://img.shields.io/badge/version-0.6.4-blue)](https://github.com/crow16384/kstools/releases/latest)
 
 Clinical and data science utilities for R.
 
@@ -28,7 +28,7 @@ From a local checkout (package root):
 From GitHub:
 
 \
-`remotes``::`[`install_github`](https://rdrr.io/pkg/remotes/man/install_github.html)`(``"crow16384/kstools"``)`
+`remotes``::`[`install_github`](https://remotes.r-lib.org/reference/install_github.html)`(``"crow16384/kstools"``)`
 
 ## Key Features
 
@@ -122,13 +122,13 @@ From the package root:
 
 \
 `# 1) Regenerate Rd files and NAMESPACE from roxygen comments`\
-`roxygen2``::`[`roxygenise`](https://rdrr.io/pkg/roxygen2/man/roxygenize.html)`(``)`\
+`roxygen2``::`[`roxygenise`](https://roxygen2.r-lib.org/reference/roxygenize.html)`(``)`\
 \
 `# 2) Build vignettes`\
-`devtools``::`[`build_vignettes`](https://rdrr.io/pkg/devtools/man/build_vignettes.html)`(``)`\
+`devtools``::`[`build_vignettes`](https://devtools.r-lib.org/reference/build_vignettes.html)`(``)`\
 \
 `# 3) Build package site (pkgdown)`\
-`pkgdown``::`[`build_site`](https://rdrr.io/pkg/pkgdown/man/build_site.html)`(``)`
+`pkgdown``::`[`build_site`](https://pkgdown.r-lib.org/reference/build_site.html)`(``)`
 
 The pkgdown configuration is in
 [\_pkgdown.yml](https://crow16384.github.io/kstools/_pkgdown.yml), and

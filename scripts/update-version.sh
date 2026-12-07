@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Update the package version in EVERY place it is stamped (kstools).
+# Update the package version and rebuild the published pkgdown site (kstools).
 # Adapted from norn's scripts/update-version.sh, itself adapted from Satis
 # (owner ruling 2026-10-31 / 2026-11-02: package versions are changed ONLY
 # through this repo script, never by hand-sed).
 #
 # Usage:
-#   ./scripts/update-version.sh <new-version>   # bump + stamp all carriers
+#   ./scripts/update-version.sh <new-version>   # bump + rebuild site
 #   ./scripts/update-version.sh                 # idempotent re-stamp at the
 #                                               # version already in DESCRIPTION
 # Accepted versions: X.Y.Z (release) and X.Y.Z.NNNN-style dev suffixes.
@@ -65,9 +65,8 @@ fi
 
 # --- 3. README carriers -------------------------------------------------------
 # 3a. version badge (owned by scripts/update_readme_version.R, marker block).
-if [[ -x scripts/update_readme_version.R || -f scripts/update_readme_version.R ]]; then
-    Rscript scripts/update_readme_version.R || true
-fi
+# A failed badge update must stop the release rather than print success.
+Rscript scripts/update_readme_version.R
 # 3b. plain header stamp (only if that line style exists).
 if grep -q "^> \*\*Version:\*\*" README.md 2>/dev/null; then
     perl -pi -e "s/^> \\*\\*Version:\\*\\*.*\$/> **Version:** $NEW_VERSION/" README.md
@@ -89,6 +88,17 @@ if [[ "$NEW_VERSION" != "$OLD_VERSION" ]]; then
         exit 1
     fi
     echo -e "${GREEN}Audit clean: no stale '$OLD_VERSION' carriers outside NEWS history.${NC}"
+fi
+
+# --- 5. rebuild the tracked site and verify its version -----------------------
+# GitHub Pages serves docs/, not README.md. Re-stamp mode also repairs a site
+# that was left behind by an earlier version bump.
+Rscript -e 'pkgdown::build_site()'
+if [[ ! -f docs/index.html ]] ||
+   ! grep -Fq "img.shields.io/badge/version-$NEW_VERSION-blue" docs/index.html ||
+   ! grep -Fq "title=\"\">$NEW_VERSION</small>" docs/index.html; then
+    echo -e "${RED}Error: docs/index.html does not show version $NEW_VERSION after pkgdown build.${NC}" >&2
+    exit 1
 fi
 
 echo -e "${GREEN}Version sync done: $NEW_VERSION${NC}"

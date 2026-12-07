@@ -45,17 +45,17 @@ ks_desc_coded(
 
 - id:
 
-  \<[`data-masking`](https://rdrr.io/pkg/dplyr/man/dplyr_data_masking.html)\>
+  \<[`data-masking`](https://dplyr.tidyverse.org/reference/dplyr_data_masking.html)\>
   Bare name of the column holding the unique subject identifier.
 
 - l1:
 
-  \<[`data-masking`](https://rdrr.io/pkg/dplyr/man/dplyr_data_masking.html)\>
+  \<[`data-masking`](https://dplyr.tidyverse.org/reference/dplyr_data_masking.html)\>
   Bare name of the top-level code column (e.g. `meddra_soc`).
 
 - l2:
 
-  \<[`data-masking`](https://rdrr.io/pkg/dplyr/man/dplyr_data_masking.html)\>
+  \<[`data-masking`](https://dplyr.tidyverse.org/reference/dplyr_data_masking.html)\>
   Bare name of the lower-level code column (e.g. `meddra_pt`).
 
 - tot_label:
@@ -65,8 +65,9 @@ ks_desc_coded(
 
 ## Value
 
-A [`tibble`](https://rdrr.io/pkg/tibble/man/tibble.html) with one row
-per display line, ordered by top-level code then lower-level code:
+A [`tibble`](https://tibble.tidyverse.org/reference/tibble.html) with
+one row per display line, ordered by top-level code then lower-level
+code:
 
 - `ord0`, `ord`:
 
