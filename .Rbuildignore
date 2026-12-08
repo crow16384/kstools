@@ -8,6 +8,7 @@
 ^.*\.Rcheck$
 ^\.\.Rcheck$
 ^\.positai$
+^\.codex$
 ^\.claude$
 ^src/.*\.o$
 ^src/.*\.so$
@@ -27,4 +28,5 @@
 ^src/\.cache$
 ^vignettes/\.quarto$
 ^scripts/sas$
+^scripts$
 ^design$

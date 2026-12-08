@@ -4,8 +4,8 @@
 # (Copilot, Claude, etc.) can call them directly during an interactive session.
 #
 # Usage:
-#   Rscript inst/mcp_server.R          # stdio transport (Claude Desktop / VS Code)
-#   Rscript inst/mcp_server.R --http   # HTTP transport on port 3131
+#   Rscript scripts/mcp_server.R          # stdio transport (Claude Desktop / VS Code)
+#   Rscript scripts/mcp_server.R --http   # HTTP transport on port 3131
 #
 # Requirements:
 #   pak::pkg_install("devOpifex/mcpr")
