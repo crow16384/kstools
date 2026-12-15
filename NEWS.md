@@ -1,3 +1,10 @@
+# kstools 0.6.5
+
+## New functions
+
+- `ks_cache_save()`, `ks_cache_restore()`, `ks_cache_list()`, and
+  `ks_cache_remove()` manage disk-backed object snapshots within an R session.
+
 # kstools 0.6.4
 
 ## Bug fixes

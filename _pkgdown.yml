@@ -90,9 +90,10 @@ reference:
       - ks_get_labels
 
   - title: Data Input and Export
-    desc: File readers, batch loaders, and report writers.
+    desc: File readers, batch loaders, report writers, and session snapshots.
     contents:
       - ks_get_data
+      - ks_cache_save
       - read.csv3
       - ks_batch_load
       - ks_batch_load_xlsx

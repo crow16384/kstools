@@ -6,7 +6,7 @@
 GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](https://www.gnu.org/licenses/gpl-3.0.en.html)
 [![pkgdown
 site](https://img.shields.io/badge/pkgdown-site-2A7FFF)](https://crow16384.github.io/kstools/)
-[![Version](https://img.shields.io/badge/version-0.6.4-blue)](https://github.com/crow16384/kstools/releases/latest)
+[![Version](https://img.shields.io/badge/version-0.6.5-blue)](https://github.com/crow16384/kstools/releases/latest)
 
 Clinical and data science utilities for R.
 
@@ -91,6 +91,14 @@ From GitHub:
 - [`ks_batch_load()`](https://crow16384.github.io/kstools/reference/ks_batch_load.md)
   and
   [`ks_batch_load_xlsx()`](https://crow16384.github.io/kstools/reference/ks_batch_load_xlsx.md)
+- [`ks_cache_save()`](https://crow16384.github.io/kstools/reference/ks_cache_save.md)
+  and
+  [`ks_cache_restore()`](https://crow16384.github.io/kstools/reference/ks_cache_save.md)
+  save and restore processed R objects within a session;
+  [`ks_cache_list()`](https://crow16384.github.io/kstools/reference/ks_cache_save.md)
+  and
+  [`ks_cache_remove()`](https://crow16384.github.io/kstools/reference/ks_cache_save.md)
+  manage snapshots.
 
 ### Utility Functions
 

@@ -26,7 +26,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">kstools</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.5</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -76,7 +76,9 @@
 need just <code>ADSL</code> and <code>ADAE</code>. Use
 <code><a href="../reference/ks_get_data.html">ks_get_data()</a></code> to load those domains by name. When several
 analyses read the same files in one R session, enable the in-memory
-cache to reuse the results.</p>
+cache to reuse the results. To set aside data you have already
+processed, save an object snapshot to the session’s temporary directory
+instead.</p>
 <div class="section level2">
 <h2 id="load-the-domains-you-need">Load the domains you need<a class="anchor" aria-label="anchor" href="#load-the-domains-you-need"></a>
 </h2>
@@ -224,7 +226,7 @@ the data they held when loaded. Assign the result of a new call to use
 the updated data.</p>
 </div>
 <div class="section level2">
-<h2 id="limit-memory-use">Limit memory use<a class="anchor" aria-label="anchor" href="#limit-memory-use"></a>
+<h2 id="limit-the-file-read-caches-memory-use">Limit the file-read cache’s memory use<a class="anchor" aria-label="anchor" href="#limit-the-file-read-caches-memory-use"></a>
 </h2>
 <p>The cache is local to the current R process and defaults to an
 estimated <strong>256 MiB</strong> of stored data objects. When an
@@ -237,6 +239,40 @@ held elsewhere in the script also use memory.</p>
 <span></span>
 <span><span class="co"># Release the cached entries at the end of the workflow.</span></span>
 <span><span class="fu"><a href="../reference/ks_get_data.html">ks_get_data_cache_clear</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="save-a-processed-object-for-later-in-the-session">Save a processed object for later in the session<a class="anchor" aria-label="anchor" href="#save-a-processed-object-for-later-in-the-session"></a>
+</h2>
+<p>The file-read cache holds imported datasets in memory so repeated
+calls can reuse them. An object snapshot does the opposite: it writes an
+object to disk so you can remove the variable without losing the result
+of your work.</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">adsl_ready</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="fu"><a href="../reference/ks_get_data.html">ks_get_data</a></span><span class="op">(</span><span class="va">adsl</span>, cache <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span>, <span class="va">AGE</span> <span class="op">&gt;=</span> <span class="fl">50</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/ks_cache_save.html">ks_cache_save</a></span><span class="op">(</span><span class="va">adsl_ready</span>, <span class="st">"adsl-ready"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/rm.html" class="external-link">rm</a></span><span class="op">(</span><span class="va">adsl_ready</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># See which snapshots are available.</span></span>
+<span><span class="fu"><a href="../reference/ks_cache_save.html">ks_cache_list</a></span><span class="op">(</span><span class="op">)</span><span class="op">$</span><span class="va">key</span></span>
+<span><span class="co">#&gt; [1] "adsl-ready"</span></span>
+<span></span>
+<span><span class="va">adsl_ready</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/ks_cache_save.html">ks_cache_restore</a></span><span class="op">(</span><span class="st">"adsl-ready"</span><span class="op">)</span></span>
+<span><span class="va">adsl_ready</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 3</span></span></span>
+<span><span class="co">#&gt;   USUBJID   TRT01A    AGE</span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> STUDY-002 Placebo    56</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> STUDY-004 Placebo    62</span></span>
+<span><span class="fu"><a href="../reference/ks_cache_save.html">ks_cache_remove</a></span><span class="op">(</span><span class="st">"adsl-ready"</span><span class="op">)</span></span></code></pre></div>
+<p>A snapshot is independent of its input files and the original
+variable name. Restoring it does not consume it, and deleting the
+snapshot does not remove any restored objects from memory. To replace a
+snapshot, save with <code>overwrite = TRUE</code>.
+<code><a href="../reference/ks_get_data.html">ks_get_data_cache_clear()</a></code> only clears the file-read cache;
+it does not delete snapshots.</p>
+<p>Snapshots are unencrypted RDS files in the session’s temporary
+directory. They are not available after restarting R. Use this cache for
+sensitive data only if temporary storage is approved for it.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

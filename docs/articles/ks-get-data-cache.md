@@ -4,7 +4,9 @@ In a clinical study with dozens of datasets, a safety analysis may need
 just `ADSL` and `ADAE`. Use
 [`ks_get_data()`](https://crow16384.github.io/kstools/reference/ks_get_data.md)
 to load those domains by name. When several analyses read the same files
-in one R session, enable the in-memory cache to reuse the results.
+in one R session, enable the in-memory cache to reuse the results. To
+set aside data you have already processed, save an object snapshot to
+the session’s temporary directory instead.
 
 ## Load the domains you need
 
@@ -136,7 +138,7 @@ Clearing the cache only drops its references. Objects already assigned
 in your script, such as `safety$adsl`, still contain the data they held
 when loaded. Assign the result of a new call to use the updated data.
 
-## Limit memory use
+## Limit the file-read cache’s memory use
 
 The cache is local to the current R process and defaults to an estimated
 **256 MiB** of stored data objects. When an insertion would exceed the
@@ -150,3 +152,39 @@ also use memory.
 \
 `# Release the cached entries at the end of the workflow.`\
 [`ks_get_data_cache_clear`](https://crow16384.github.io/kstools/reference/ks_get_data.md)`(``)`
+
+## Save a processed object for later in the session
+
+The file-read cache holds imported datasets in memory so repeated calls
+can reuse them. An object snapshot does the opposite: it writes an
+object to disk so you can remove the variable without losing the result
+of your work.
+
+\
+`adsl_ready`` ``<-`` `[`subset`](https://rdrr.io/r/base/subset.html)`(`[`ks_get_data`](https://crow16384.github.io/kstools/reference/ks_get_data.md)`(``adsl``, cache ``=`` ``FALSE``)``, ``AGE`` ``>=`` ``50``)`\
+[`ks_cache_save`](https://crow16384.github.io/kstools/reference/ks_cache_save.md)`(``adsl_ready``, ``"adsl-ready"``)`\
+[`rm`](https://rdrr.io/r/base/rm.html)`(``adsl_ready``)`\
+\
+`# See which snapshots are available.`\
+[`ks_cache_list`](https://crow16384.github.io/kstools/reference/ks_cache_save.md)`(``)``$``key`\
+`#> [1] "adsl-ready"`\
+\
+`adsl_ready`` ``<-`` `[`ks_cache_restore`](https://crow16384.github.io/kstools/reference/ks_cache_save.md)`(``"adsl-ready"``)`\
+`adsl_ready`\
+`#> ``# A tibble: 2 × 3`\
+`#>   USUBJID   TRT01A    AGE`\
+`#>   ``<chr>``     ``<chr>``   ``<int>`\
+`#> ``1`` STUDY-002 Placebo    56`\
+`#> ``2`` STUDY-004 Placebo    62`\
+[`ks_cache_remove`](https://crow16384.github.io/kstools/reference/ks_cache_save.md)`(``"adsl-ready"``)`
+
+A snapshot is independent of its input files and the original variable
+name. Restoring it does not consume it, and deleting the snapshot does
+not remove any restored objects from memory. To replace a snapshot, save
+with `overwrite = TRUE`.
+[`ks_get_data_cache_clear()`](https://crow16384.github.io/kstools/reference/ks_get_data.md)
+only clears the file-read cache; it does not delete snapshots.
+
+Snapshots are unencrypted RDS files in the session’s temporary
+directory. They are not available after restarting R. Use this cache for
+sensitive data only if temporary storage is approved for it.
