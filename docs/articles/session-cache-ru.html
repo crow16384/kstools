@@ -92,9 +92,12 @@
 <h2 id="как-получить-результат-после-удаления-переменных">Как получить результат после удаления переменных<a class="anchor" aria-label="anchor" href="#%D0%BA%D0%B0%D0%BA-%D0%BF%D0%BE%D0%BB%D1%83%D1%87%D0%B8%D1%82%D1%8C-%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82-%D0%BF%D0%BE%D1%81%D0%BB%D0%B5-%D1%83%D0%B4%D0%B0%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F-%D0%BF%D0%B5%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D1%85"></a>
 </h2>
 <p>Ниже — минимальный <code>00-init.r</code> с синтетическими данными
-участников исследования. Запустим его в отдельном окружении, чтобы
-имитировать очистку рабочего пространства, не удаляя переменные из
-<code>.GlobalEnv</code>.</p>
+участников исследования. В обычной работе достаточно вызвать
+<code>source(init_file)</code> (или <code>source("00-init.r")</code>: по
+умолчанию присваивания из скрипта попадут в <code>.GlobalEnv</code>,
+создавать окружение через <code><a href="https://rdrr.io/r/base/environment.html" class="external-link">new.env()</a></code> не нужно. Здесь
+отдельное окружение используется только для имитации очистки переменных
+скрипта без изменения настоящего рабочего пространства.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">init_file</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span>fileext <span class="op">=</span> <span class="st">".r"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/writeLines.html" class="external-link">writeLines</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
@@ -121,7 +124,20 @@
 <p>Кэш не подключает окружение через <code><a href="https://rdrr.io/r/base/attach.html" class="external-link">attach()</a></code> и не создаёт
 переменные сам. Если инициализация даёт несколько связанных объектов,
 верните именованный список и явно присвойте нужные компоненты там, где
-они используются.</p>
+они используются. Например, общая загрузка ADSL и ADVS может выглядеть
+так:</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">loaded</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/ks_session_cache.html">ks_session_cache</a></span><span class="op">(</span><span class="st">"demo-study/cut-01/domains"</span>, <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/message.html" class="external-link">message</a></span><span class="op">(</span><span class="st">"Building ADSL and ADVS"</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
+<span>    adsl <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>USUBJID <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"DEMO-001"</span>, <span class="st">"DEMO-002"</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>    advs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>USUBJID <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"DEMO-001"</span>, <span class="st">"DEMO-002"</span><span class="op">)</span>, AVAL <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">120</span>, <span class="fl">118</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">}</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Building ADSL and ADVS</span></span>
+<span></span>
+<span><span class="va">adsl</span> <span class="op">&lt;-</span> <span class="va">loaded</span><span class="op">$</span><span class="va">adsl</span>  <span class="co"># Используем только нужные компоненты</span></span>
+<span><span class="va">advs</span> <span class="op">&lt;-</span> <span class="va">loaded</span><span class="op">$</span><span class="va">advs</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="как-обновить-или-удалить-запись">Как обновить или удалить запись<a class="anchor" aria-label="anchor" href="#%D0%BA%D0%B0%D0%BA-%D0%BE%D0%B1%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D1%8C-%D0%B8%D0%BB%D0%B8-%D1%83%D0%B4%D0%B0%D0%BB%D0%B8%D1%82%D1%8C-%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C"></a>
@@ -130,7 +146,7 @@
 вы работаете с несколькими исследованиями или срезами данных, включите
 их идентификаторы в ключ. Кэш не отслеживает изменения кода или входных
 данных.</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">key</span> <span class="op">&lt;-</span> <span class="st">"demo-study/cut-01/adsl"</span></span>
 <span></span>
 <span><span class="co"># Обновляем результат: предположим, что в этом срезе исправили исходные данные.</span></span>

@@ -92,9 +92,12 @@ that builds the object does not.</p>
 <h2 id="reuse-a-result-after-clearing-variables">Reuse a result after clearing variables<a class="anchor" aria-label="anchor" href="#reuse-a-result-after-clearing-variables"></a>
 </h2>
 <p>Here is a minimal <code>00-init.r</code> using synthetic
-subject-level data. The example sources it into a dedicated environment
-so we can simulate clearing workspace variables without touching the
-actual global environment.</p>
+subject-level data. In normal use, run <code>source(init_file)</code>
+(or <code>source("00-init.r")</code>): by default, its assignments go to
+<code>.GlobalEnv</code>, so there is no need to create an environment
+with <code><a href="https://rdrr.io/r/base/environment.html" class="external-link">new.env()</a></code>. This example uses a dedicated environment
+only to simulate clearing script variables without touching the actual
+global environment.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">init_file</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span>fileext <span class="op">=</span> <span class="st">".r"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/writeLines.html" class="external-link">writeLines</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
@@ -121,7 +124,19 @@ actual global environment.</p>
 <p>No object is attached to the search path and the cache does not
 assign variables on its own. If initialization produces several related
 objects, return a named list and assign its components explicitly where
-needed.</p>
+needed. For example, a shared ADSL and ADVS load can look like this:</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">loaded</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/ks_session_cache.html">ks_session_cache</a></span><span class="op">(</span><span class="st">"demo-study/cut-01/domains"</span>, <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/message.html" class="external-link">message</a></span><span class="op">(</span><span class="st">"Building ADSL and ADVS"</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
+<span>    adsl <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>USUBJID <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"DEMO-001"</span>, <span class="st">"DEMO-002"</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>    advs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>USUBJID <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"DEMO-001"</span>, <span class="st">"DEMO-002"</span><span class="op">)</span>, AVAL <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">120</span>, <span class="fl">118</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">}</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Building ADSL and ADVS</span></span>
+<span></span>
+<span><span class="va">adsl</span> <span class="op">&lt;-</span> <span class="va">loaded</span><span class="op">$</span><span class="va">adsl</span>  <span class="co"># Assign only the components needed</span></span>
+<span><span class="va">advs</span> <span class="op">&lt;-</span> <span class="va">loaded</span><span class="op">$</span><span class="va">advs</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="refresh-or-clear-an-entry">Refresh or clear an entry<a class="anchor" aria-label="anchor" href="#refresh-or-clear-an-entry"></a>
@@ -129,7 +144,7 @@ needed.</p>
 <p>Keys identify results, not variable names. Include the study and data
 cut in keys if you work with several versions in the same R process. The
 cache does not detect changes to the code or inputs.</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">key</span> <span class="op">&lt;-</span> <span class="st">"demo-study/cut-01/adsl"</span></span>
 <span></span>
 <span><span class="co"># Replace the cached result explicitly; assume a source correction for this cut.</span></span>

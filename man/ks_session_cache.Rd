@@ -26,7 +26,10 @@ key is a no-op.
 }
 \description{
 Compute an R object on first use and return the cached value on subsequent
-calls with the same key. Assign the result explicitly wherever it is needed.
+calls with the same key. Assign the result explicitly wherever it is needed;
+the cache does not create variables in the caller's workspace. With the
+default \code{source()} settings, assignments in a script go to \code{.GlobalEnv}, so
+a separate environment is only needed when you want to isolate them.
 }
 \details{
 Entries live in memory while the package namespace is loaded. They

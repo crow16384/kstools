@@ -22,9 +22,11 @@ the expression that builds the object does not.
 
 ## Reuse a result after clearing variables
 
-Here is a minimal `00-init.r` using synthetic subject-level data. The example
-sources it into a dedicated environment so we can simulate clearing workspace
-variables without touching the actual global environment.
+Here is a minimal `00-init.r` using synthetic subject-level data. In normal
+use, run `source(init_file)` (or `source("00-init.r")`): by default, its
+assignments go to `.GlobalEnv`, so there is no need to create an environment
+with `new.env()`. This example uses a dedicated environment only to simulate
+clearing script variables without touching the actual global environment.
 
 ```{r init-script}
 init_file <- tempfile(fileext = ".r")
@@ -46,7 +48,21 @@ analysis$adsl
 
 No object is attached to the search path and the cache does not assign
 variables on its own. If initialization produces several related objects,
-return a named list and assign its components explicitly where needed.
+return a named list and assign its components explicitly where needed. For
+example, a shared ADSL and ADVS load can look like this:
+
+```{r named-list}
+loaded <- ks_session_cache("demo-study/cut-01/domains", {
+  message("Building ADSL and ADVS")
+  list(
+    adsl = data.frame(USUBJID = c("DEMO-001", "DEMO-002")),
+    advs = data.frame(USUBJID = c("DEMO-001", "DEMO-002"), AVAL = c(120, 118))
+  )
+})
+
+adsl <- loaded$adsl  # Assign only the components needed
+advs <- loaded$advs
+```
 
 ## Refresh or clear an entry
 
