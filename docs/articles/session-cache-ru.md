@@ -1,5 +1,8 @@
 # Повторное использование результатов в сессии R
 
+**Русский** ·
+[English](https://crow16384.github.io/kstools/articles/session-cache.md)
+
 Несколько аналитических скриптов могут использовать общий скрипт
 инициализации без повторного расчёта. Поместите вычисления внутрь
 [`ks_session_cache()`](https://crow16384.github.io/kstools/reference/ks_session_cache.md)

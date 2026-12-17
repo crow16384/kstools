@@ -1,0 +1,102 @@
+---
+title: "Начало работы с kstools"
+lang: ru
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Начало работы с kstools}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 4)
+```
+
+<div class="language-switch" role="navigation" aria-label="Выбор языка"><a href="getting-started.html" lang="en">English</a> · <strong lang="ru">Русский</strong></div>
+
+Пакет `kstools` содержит практические инструменты для клинической аналитики и
+анализа данных: описательную статистику, объединение оценок после множественной
+импутации, сравнение ROC-кривых, обработку SDTM/SUPP и загрузку данных.
+
+## Установка
+
+```{r eval=FALSE}
+# Установка исходного кода пакета из корневого каталога
+install.packages(".", repos = NULL, type = "source")
+
+# Установка с GitHub
+remotes::install_github("crow16384/kstools")
+```
+
+## Описательная статистика
+
+```{r}
+library(kstools)
+
+set.seed(42)
+adlb <- data.frame(
+  trt = rep(c("Препарат A", "Плацебо"), each = 50),
+  visit = rep(c("Неделя 4", "Неделя 12"), each = 25, times = 2),
+  aval = c(rnorm(50, 28, 8), rnorm(50, 32, 9))
+)
+
+ks_summary(adlb, aval, trt, visit)
+```
+
+## Объединение оценок по импутациям
+
+```{r}
+est <- c(0.345, 0.303, 0.298, 0.378)
+err <- c(0.056, 0.101, 0.099, 0.034)
+
+mianalyze(est, err)
+```
+
+## Сравнение площадей под ROC-кривой
+
+```{r}
+set.seed(123)
+n <- 120
+y <- rbinom(n, 1, 0.45)
+df <- data.frame(
+  y = y,
+  x1 = y + rnorm(n, sd = 0.8),
+  x2 = 0.7 * y + rnorm(n, sd = 0.9),
+  x3 = 0.5 * y + rnorm(n, sd = 1.0)
+)
+
+roc_out <- ks_roc(df, var = c("x1", "x2", "x3"), response = "y")
+roc_out$areas
+roc_out$contrasts
+```
+
+## Объединение дополнительных данных SDTM
+
+```{r}
+dm <- data.frame(
+  STUDYID = "S1",
+  USUBJID = c("01", "02", "03"),
+  AGE = c(34L, 52L, 47L),
+  stringsAsFactors = FALSE
+)
+
+suppdm <- data.frame(
+  STUDYID = "S1",
+  USUBJID = c("01", "02", "03"),
+  IDVAR = "",
+  IDVARVAL = "",
+  QNAM = "RACE2",
+  QLABEL = "Race (detail)",
+  QVAL = c("Asian", "White", "Asian"),
+  stringsAsFactors = FALSE
+)
+
+ks_supp_merge(dm, suppdm)
+```
+
+## Что дальше
+
+- См. виньетку «Анализ множественной импутации»: правила Рубина, степени
+  свободы Барнарда — Рубина `edf` и сравнение с SAS `PROC MIANALYZE`.
+- См. виньетку «Клинические рабочие процессы» с практическими примерами.
+- Изучите `inst/examples`: там находятся запускаемые примеры функций.

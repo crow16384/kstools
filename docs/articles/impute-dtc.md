@@ -1,5 +1,8 @@
 # Imputing Incomplete ISO 8601 Dates with ks_impute_dtc()
 
+**English** ·
+[Русский](https://crow16384.github.io/kstools/articles/impute-dtc-ru.md)
+
 \
 [`library`](https://rdrr.io/r/base/library.html)`(`[`kstools`](https://crow16384.github.io/kstools/)`)`\
 [`library`](https://rdrr.io/r/base/library.html)`(`[`dplyr`](https://dplyr.tidyverse.org)`, warn.conflicts ``=`` ``FALSE``)`

@@ -2,14 +2,19 @@ pandoc: '3.14'
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
+  clinical-workflows-ru: clinical-workflows-ru.html
   clinical-workflows: clinical-workflows.html
+  getting-started-ru: getting-started-ru.html
   getting-started: getting-started.html
+  impute-dtc-ru: impute-dtc-ru.html
   impute-dtc: impute-dtc.html
+  ks-get-data-cache-ru: ks-get-data-cache-ru.html
   ks-get-data-cache: ks-get-data-cache.html
+  mianalyze-ru: mianalyze-ru.html
   mianalyze: mianalyze.html
   session-cache-ru: session-cache-ru.html
   session-cache: session-cache.html
-last_built: 2026-12-17T17:44Z
+last_built: 2026-12-17T17:56Z
 urls:
   reference: https://crow16384.github.io/kstools/reference
   article: https://crow16384.github.io/kstools/articles

@@ -8,6 +8,8 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 
+<div class="language-switch" role="navigation" aria-label="Выбор языка"><strong lang="ru">Русский</strong> · <a href="session-cache.html" lang="en">English</a></div>
+
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
 library(kstools)

@@ -1,5 +1,8 @@
 # Multiple Imputation Analysis with `mianalyze()`
 
+**English** ·
+[Русский](https://crow16384.github.io/kstools/articles/mianalyze-ru.md)
+
 ![](mianalyze0.png)
 
 \
@@ -244,7 +247,7 @@ specified, and by `mianalyze(edf = ...)`.
 `  Estimate ``=`` ``out``$``Estimate``, Vw ``=`` ``out``$``Vw``, Vb ``=`` ``out``$``Vb``,`\
 `  Vt ``=`` ``out``$``Vt``, SE ``=`` ``out``$``StdErr`\
 `)`\
-[`rbind`](https://rdrr.io/r/base/cbind.html)`(``manual ``=`` ``manual``, mianalyze ``=`` ``pooled``)`\
+[`rbind`](https://amices.org/mice/reference/cbind.html)`(``manual ``=`` ``manual``, mianalyze ``=`` ``pooled``)`\
 `#>           Estimate        Vw       Vb       Vt         SE`\
 `#> manual       0.331 0.0060735 0.001426 0.007856 0.08863408`\
 `#> mianalyze    0.331 0.0060735 0.001426 0.007856 0.08863408`

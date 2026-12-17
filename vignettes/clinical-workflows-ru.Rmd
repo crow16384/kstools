@@ -1,0 +1,79 @@
+---
+title: "Клинические рабочие процессы"
+lang: ru
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Клинические рабочие процессы}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+<div class="language-switch" role="navigation" aria-label="Выбор языка"><a href="clinical-workflows.html" lang="en">English</a> · <strong lang="ru">Русский</strong></div>
+
+В этой виньетке показано, как сочетать функции `kstools` для решения
+типичных задач клинического программирования.
+
+```{r}
+library(kstools)
+```
+
+## 1. Сравнение частоты событий и долей
+
+```{r}
+ks_eairdiff_mn(n1 = 10, n2 = 5, T1 = 100, T2 = 100)
+
+ks_newcombe_hs(
+  x1 = 36L, n1 = 54L,
+  x2 = 41L, n2 = 56L
+)
+```
+
+Варианты для стратифицированных данных:
+
+```{r}
+ks_eairdiff_strata_mn(
+  n1 = c(10, 5), n2 = c(5, 3),
+  T1 = c(100, 80), T2 = c(100, 70)
+)
+
+ks_newcombe_hs_strata(
+  x1 = c(36L, 10L), n1 = c(54L, 30L),
+  x2 = c(41L, 8L),  n2 = c(56L, 30L)
+)
+```
+
+## 2. Схема рандомизации
+
+```{r}
+w <- ks_williams(
+  tmts_num = 4,
+  tmt_names = c("Drug1A", "Drug2B", "ActCtrl", "Placebo"),
+  sample_size = 24,
+  seed_num = 20260408
+)
+
+w$design
+head(w$schedule)
+```
+
+## 3. Загрузка данных
+
+```{r eval=FALSE}
+# Одновременная загрузка нескольких доменов из каталога RDS (именованный список)
+dat <- ks_get_data(dm, ae, adlb, path = "data/rds")
+dm  <- dat$dm
+
+# Поиск без учёта регистра тоже работает
+dm <- ks_get_data(DM, path = "data/rds")  # находит dm.rds, DM.RDS и т. п.
+
+# Или загрузка всех файлов указанного типа
+x <- ks_batch_load("data/rds", type = "rds")
+names(x)
+```
+
+Эти инструменты можно сочетать при создании воспроизводимых конвейеров
+проверки данных и подготовки отчётов.

@@ -1,5 +1,8 @@
 # Getting Started
 
+**English** ·
+[Русский](https://crow16384.github.io/kstools/articles/getting-started-ru.md)
+
 `kstools` provides practical helpers for clinical and data-science
 workflows: descriptive summaries, pooled estimators from multiple
 imputations, ROC comparison, SDTM/SUPP operations, and data-loading

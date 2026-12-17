@@ -44,13 +44,18 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/getting-started.html">Getting Started</a></li>
-    <li><a class="dropdown-item" href="../articles/mianalyze.html">Multiple Imputation Analysis</a></li>
-    <li><a class="dropdown-item" href="../articles/clinical-workflows.html">Clinical Workflows</a></li>
-    <li><a class="dropdown-item" href="../articles/ks-get-data-cache.html">Loading and Caching Study Datasets</a></li>
-    <li><a class="dropdown-item" href="../articles/session-cache.html">Reusing Analysis Results (English)</a></li>
-    <li><a class="dropdown-item" href="../articles/session-cache-ru.html">Повторное использование результатов (русский)</a></li>
-    <li><a class="dropdown-item" href="../articles/impute-dtc.html">Imputing Incomplete Dates</a></li>
+<li><a class="dropdown-item" href="../articles/getting-started.html">Getting Started · English</a></li>
+    <li><a class="dropdown-item" href="../articles/getting-started-ru.html">Начало работы · Русский</a></li>
+    <li><a class="dropdown-item" href="../articles/mianalyze.html">Multiple Imputation Analysis · English</a></li>
+    <li><a class="dropdown-item" href="../articles/mianalyze-ru.html">Анализ множественной импутации · Русский</a></li>
+    <li><a class="dropdown-item" href="../articles/clinical-workflows.html">Clinical Workflows · English</a></li>
+    <li><a class="dropdown-item" href="../articles/clinical-workflows-ru.html">Клинические рабочие процессы · Русский</a></li>
+    <li><a class="dropdown-item" href="../articles/ks-get-data-cache.html">Loading and Caching Study Datasets · English</a></li>
+    <li><a class="dropdown-item" href="../articles/ks-get-data-cache-ru.html">Загрузка и кэширование данных · Русский</a></li>
+    <li><a class="dropdown-item" href="../articles/session-cache.html">Reusing Analysis Results · English</a></li>
+    <li><a class="dropdown-item" href="../articles/session-cache-ru.html">Повторное использование результатов · Русский</a></li>
+    <li><a class="dropdown-item" href="../articles/impute-dtc.html">Imputing Incomplete Dates · English</a></li>
+    <li><a class="dropdown-item" href="../articles/impute-dtc-ru.html">Импутация неполных дат · Русский</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -80,7 +85,10 @@
 
 
 
-    <div class="quarto-figure quarto-figure-center">
+    <div class="language-switch" role="navigation" aria-label="Language selection">
+<strong lang="en">English</strong> · <a href="mianalyze-ru.html" lang="ru">Русский</a>
+</div>
+<div class="quarto-figure quarto-figure-center">
 <figure><p><img src="mianalyze0.png" class="quarto-figure quarto-figure-center" width="800"></p>
 </figure>
 </div>
@@ -331,7 +339,7 @@ flowchart TD
 <span>  Estimate <span class="op">=</span> <span class="va">out</span><span class="op">$</span><span class="va">Estimate</span>, Vw <span class="op">=</span> <span class="va">out</span><span class="op">$</span><span class="va">Vw</span>, Vb <span class="op">=</span> <span class="va">out</span><span class="op">$</span><span class="va">Vb</span>,</span>
 <span>  Vt <span class="op">=</span> <span class="va">out</span><span class="op">$</span><span class="va">Vt</span>, SE <span class="op">=</span> <span class="va">out</span><span class="op">$</span><span class="va">StdErr</span></span>
 <span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span>manual <span class="op">=</span> <span class="va">manual</span>, mianalyze <span class="op">=</span> <span class="va">pooled</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://amices.org/mice/reference/cbind.html" class="external-link">rbind</a></span><span class="op">(</span>manual <span class="op">=</span> <span class="va">manual</span>, mianalyze <span class="op">=</span> <span class="va">pooled</span><span class="op">)</span></span>
 <span><span class="co">#&gt;           Estimate        Vw       Vb       Vt         SE</span></span>
 <span><span class="co">#&gt; manual       0.331 0.0060735 0.001426 0.007856 0.08863408</span></span>
 <span><span class="co">#&gt; mianalyze    0.331 0.0060735 0.001426 0.007856 0.08863408</span></span></code></pre></div>

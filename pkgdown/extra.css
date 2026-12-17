@@ -4,3 +4,15 @@
 img[alt="kstools carpenter's tool tray logo"] {
   display: none;
 }
+
+/* Inline language selector on paired English and Russian articles. */
+.language-switch {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  margin: 0.5rem 0 1.25rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 0.35rem;
+  background: var(--bs-tertiary-bg);
+}

@@ -7,6 +7,8 @@ vignette: >
   %\VignetteEngine{quarto::html}
 ---
 
+<div class="language-switch" role="navigation" aria-label="Language selection"><strong lang="en">English</strong> · <a href="mianalyze-ru.html" lang="ru">Русский</a></div>
+
 ![](mianalyze0.png){fig-align="center" width="800"}
 
 ```{r}

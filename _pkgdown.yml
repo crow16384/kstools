@@ -28,20 +28,30 @@ navbar:
     articles:
       text: Articles
       menu:
-        - text: Getting Started
+        - text: Getting Started · English
           href: articles/getting-started.html
-        - text: Multiple Imputation Analysis
+        - text: Начало работы · Русский
+          href: articles/getting-started-ru.html
+        - text: Multiple Imputation Analysis · English
           href: articles/mianalyze.html
-        - text: Clinical Workflows
+        - text: Анализ множественной импутации · Русский
+          href: articles/mianalyze-ru.html
+        - text: Clinical Workflows · English
           href: articles/clinical-workflows.html
-        - text: Loading and Caching Study Datasets
+        - text: Клинические рабочие процессы · Русский
+          href: articles/clinical-workflows-ru.html
+        - text: Loading and Caching Study Datasets · English
           href: articles/ks-get-data-cache.html
-        - text: Reusing Analysis Results (English)
+        - text: Загрузка и кэширование данных · Русский
+          href: articles/ks-get-data-cache-ru.html
+        - text: Reusing Analysis Results · English
           href: articles/session-cache.html
-        - text: Повторное использование результатов (русский)
+        - text: Повторное использование результатов · Русский
           href: articles/session-cache-ru.html
-        - text: Imputing Incomplete Dates
+        - text: Imputing Incomplete Dates · English
           href: articles/impute-dtc.html
+        - text: Импутация неполных дат · Русский
+          href: articles/impute-dtc-ru.html
     news:
       text: Changelog
       href: news/index.html
@@ -136,9 +146,14 @@ articles:
     navbar: ~
     contents:
       - getting-started
+      - getting-started-ru
       - mianalyze
+      - mianalyze-ru
       - clinical-workflows
+      - clinical-workflows-ru
       - ks-get-data-cache
+      - ks-get-data-cache-ru
       - session-cache
       - session-cache-ru
       - impute-dtc
+      - impute-dtc-ru

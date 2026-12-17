@@ -1,5 +1,8 @@
 # Loading and Caching Study Datasets
 
+**English** ·
+[Русский](https://crow16384.github.io/kstools/articles/ks-get-data-cache-ru.md)
+
 In a clinical study with dozens of datasets, a safety analysis may need
 just `ADSL` and `ADAE`. Use
 [`ks_get_data()`](https://crow16384.github.io/kstools/reference/ks_get_data.md)

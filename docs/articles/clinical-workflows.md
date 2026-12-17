@@ -1,5 +1,8 @@
 # Clinical Workflows
 
+**English** ·
+[Русский](https://crow16384.github.io/kstools/articles/clinical-workflows-ru.md)
+
 This vignette shows practical combinations of `kstools` functions for
 common clinical programming tasks.
 

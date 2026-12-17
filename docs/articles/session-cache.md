@@ -1,5 +1,8 @@
 # Reusing Analysis Results in an R Session
 
+**English** ·
+[Русский](https://crow16384.github.io/kstools/articles/session-cache-ru.md)
+
 Several analysis scripts can share one initialization script without
 rebuilding its results. Put the expensive work inside
 [`ks_session_cache()`](https://crow16384.github.io/kstools/reference/ks_session_cache.md)
