@@ -80,7 +80,7 @@ SDTM helpers and supplemental-domain workflows.
 
 ## Data Input and Export
 
-File readers, batch loaders, report writers, and session snapshots.
+File readers, batch loaders, report writers, and session caches.
 
 - [`ks_get_data()`](https://crow16384.github.io/kstools/reference/ks_get_data.md)
   [`ks_get_data_cache_clear()`](https://crow16384.github.io/kstools/reference/ks_get_data.md)
@@ -91,6 +91,10 @@ File readers, batch loaders, report writers, and session snapshots.
   [`ks_cache_list()`](https://crow16384.github.io/kstools/reference/ks_cache_save.md)
   [`ks_cache_remove()`](https://crow16384.github.io/kstools/reference/ks_cache_save.md)
   : Save and restore objects during an R session
+
+- [`ks_session_cache()`](https://crow16384.github.io/kstools/reference/ks_session_cache.md)
+  [`ks_session_cache_clear()`](https://crow16384.github.io/kstools/reference/ks_session_cache.md)
+  : Reuse a computed value within an R session
 
 - [`read.csv3()`](https://crow16384.github.io/kstools/reference/read.csv3.md)
   : Read CSV file with column types and lengths in comments

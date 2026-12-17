@@ -5,7 +5,7 @@
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](https://www.gnu.org/licenses/gpl-3.0.en.html)
 [![pkgdown site](https://img.shields.io/badge/pkgdown-site-2A7FFF)](https://crow16384.github.io/kstools/)
 <!-- version-badge:start -->
-[![Version](https://img.shields.io/badge/version-0.6.5-blue)](https://github.com/crow16384/kstools/releases/latest)
+[![Version](https://img.shields.io/badge/version-0.6.6-blue)](https://github.com/crow16384/kstools/releases/latest)
 <!-- version-badge:end -->
 
 Clinical and data science utilities for R.
@@ -56,6 +56,7 @@ remotes::install_github("crow16384/kstools")
 - `ks_get_data()` and `read.csv3()`
 - `ks_batch_load()` and `ks_batch_load_xlsx()`
 - `ks_cache_save()` and `ks_cache_restore()` save and restore processed R objects within a session; `ks_cache_list()` and `ks_cache_remove()` manage snapshots.
+- `ks_session_cache()` computes a value once per key and keeps it in memory, even if caller variables are removed; `ks_session_cache_clear()` invalidates entries.
 
 ### Utility Functions
 

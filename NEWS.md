@@ -1,3 +1,14 @@
+# kstools 0.6.6
+
+## New functions
+
+- `ks_session_cache()` reuses computed values in memory across scripts in the
+  same R session; `ks_session_cache_clear()` invalidates entries explicitly.
+
+## Documentation
+
+- Added English and Russian vignettes on reusing computed results within an R session.
+
 # kstools 0.6.5
 
 ## New functions

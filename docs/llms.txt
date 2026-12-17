@@ -6,7 +6,7 @@
 GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](https://www.gnu.org/licenses/gpl-3.0.en.html)
 [![pkgdown
 site](https://img.shields.io/badge/pkgdown-site-2A7FFF)](https://crow16384.github.io/kstools/)
-[![Version](https://img.shields.io/badge/version-0.6.5-blue)](https://github.com/crow16384/kstools/releases/latest)
+[![Version](https://img.shields.io/badge/version-0.6.6-blue)](https://github.com/crow16384/kstools/releases/latest)
 
 Clinical and data science utilities for R.
 
@@ -99,6 +99,11 @@ From GitHub:
   and
   [`ks_cache_remove()`](https://crow16384.github.io/kstools/reference/ks_cache_save.md)
   manage snapshots.
+- [`ks_session_cache()`](https://crow16384.github.io/kstools/reference/ks_session_cache.md)
+  computes a value once per key and keeps it in memory, even if caller
+  variables are removed;
+  [`ks_session_cache_clear()`](https://crow16384.github.io/kstools/reference/ks_session_cache.md)
+  invalidates entries.
 
 ### Utility Functions
 
@@ -237,7 +242,7 @@ SDTM helpers and supplemental-domain workflows.
 
 ## Data Input and Export
 
-File readers, batch loaders, report writers, and session snapshots.
+File readers, batch loaders, report writers, and session caches.
 
 - [`ks_get_data()`](https://crow16384.github.io/kstools/reference/ks_get_data.md)
   [`ks_get_data_cache_clear()`](https://crow16384.github.io/kstools/reference/ks_get_data.md)
@@ -248,6 +253,10 @@ File readers, batch loaders, report writers, and session snapshots.
   [`ks_cache_list()`](https://crow16384.github.io/kstools/reference/ks_cache_save.md)
   [`ks_cache_remove()`](https://crow16384.github.io/kstools/reference/ks_cache_save.md)
   : Save and restore objects during an R session
+
+- [`ks_session_cache()`](https://crow16384.github.io/kstools/reference/ks_session_cache.md)
+  [`ks_session_cache_clear()`](https://crow16384.github.io/kstools/reference/ks_session_cache.md)
+  : Reuse a computed value within an R session
 
 - [`read.csv3()`](https://crow16384.github.io/kstools/reference/read.csv3.md)
   : Read CSV file with column types and lengths in comments
@@ -325,5 +334,9 @@ support.
   Workflows](https://crow16384.github.io/kstools/articles/clinical-workflows.md):
 - [Loading and Caching Study
   Datasets](https://crow16384.github.io/kstools/articles/ks-get-data-cache.md):
+- [Reusing Analysis Results in an R
+  Session](https://crow16384.github.io/kstools/articles/session-cache.md):
+- [Повторное использование результатов в сессии
+  R](https://crow16384.github.io/kstools/articles/session-cache-ru.md):
 - [Imputing Incomplete ISO 8601 Dates with
   ks_impute_dtc()](https://crow16384.github.io/kstools/articles/impute-dtc.md):

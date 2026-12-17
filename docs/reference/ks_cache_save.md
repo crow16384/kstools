@@ -67,6 +67,6 @@ rm(selected)
 selected <- ks_cache_restore("example-cars")
 ks_cache_list()
 #>            key bytes            modified
-#> 1 example-cars   608 2026-12-15 20:04:30
+#> 1 example-cars   608 2026-12-17 20:44:54
 ks_cache_remove("example-cars")
 ```

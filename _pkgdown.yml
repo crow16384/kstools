@@ -36,6 +36,10 @@ navbar:
           href: articles/clinical-workflows.html
         - text: Loading and Caching Study Datasets
           href: articles/ks-get-data-cache.html
+        - text: Reusing Analysis Results (English)
+          href: articles/session-cache.html
+        - text: Повторное использование результатов (русский)
+          href: articles/session-cache-ru.html
         - text: Imputing Incomplete Dates
           href: articles/impute-dtc.html
     news:
@@ -90,10 +94,11 @@ reference:
       - ks_get_labels
 
   - title: Data Input and Export
-    desc: File readers, batch loaders, report writers, and session snapshots.
+    desc: File readers, batch loaders, report writers, and session caches.
     contents:
       - ks_get_data
       - ks_cache_save
+      - ks_session_cache
       - read.csv3
       - ks_batch_load
       - ks_batch_load_xlsx
@@ -134,4 +139,6 @@ articles:
       - mianalyze
       - clinical-workflows
       - ks-get-data-cache
+      - session-cache
+      - session-cache-ru
       - impute-dtc

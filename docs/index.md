@@ -6,7 +6,7 @@
 GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](https://www.gnu.org/licenses/gpl-3.0.en.html)
 [![pkgdown
 site](https://img.shields.io/badge/pkgdown-site-2A7FFF)](https://crow16384.github.io/kstools/)
-[![Version](https://img.shields.io/badge/version-0.6.5-blue)](https://github.com/crow16384/kstools/releases/latest)
+[![Version](https://img.shields.io/badge/version-0.6.6-blue)](https://github.com/crow16384/kstools/releases/latest)
 
 Clinical and data science utilities for R.
 
@@ -99,6 +99,11 @@ From GitHub:
   and
   [`ks_cache_remove()`](https://crow16384.github.io/kstools/reference/ks_cache_save.md)
   manage snapshots.
+- [`ks_session_cache()`](https://crow16384.github.io/kstools/reference/ks_session_cache.md)
+  computes a value once per key and keeps it in memory, even if caller
+  variables are removed;
+  [`ks_session_cache_clear()`](https://crow16384.github.io/kstools/reference/ks_session_cache.md)
+  invalidates entries.
 
 ### Utility Functions
 
