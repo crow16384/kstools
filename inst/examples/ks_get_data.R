@@ -170,9 +170,9 @@ head(dm)
 
 
 ## 2. Load multiple domains in one call ----------------------------------------
-ks_get_data(ae, lb, path = rds_dir)
-nrow(ae)   # 3
-nrow(lb)   # 2
+dat <- ks_get_data(ae, lb, path = rds_dir)
+nrow(dat$ae)   # 3
+nrow(dat$lb)   # 2
 
 
 ## 3. Quoted strings work the same as bare names -------------------------------
